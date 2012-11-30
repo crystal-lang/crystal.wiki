@@ -1,4 +1,4 @@
-## Tipos nilable
+## Código eficiente para uniones que tienen a Nil y sólo otros ObjectType
 
 ## Punteros, buffers, malloc, etc.
 
@@ -6,7 +6,7 @@
 
 ## REPL
 
-## Bindings a C
+## Bindings a C: pointers a structs, a buffers, out, etc.
 
 ## Quedarse con bloques, closures
 
@@ -20,7 +20,7 @@
 
 ## Marcar funciones como void si su valor de retorno no se usa
 
-## Return
+## Return: en funciones que hacen yield y las cuales se invocan con un bloque
 
 ## Break
 
