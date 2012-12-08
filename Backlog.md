@@ -1,3 +1,5 @@
+## Tipos paramétricos
+
 ## Pattern matching
 
 ## Código eficiente para uniones que tienen a Nil y sólo otros ObjectType
