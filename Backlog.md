@@ -1,5 +1,6 @@
 * Tipos paramétricos
-* <s>Pattern matching</s>
+* <s>Restricciones de tipos</s>
+* Self type en restricciones
 * <s>Código eficiente para uniones que tienen a Nil y sólo otros ObjectType</s>
 * <s>Punteros, buffers, malloc, etc.</s>
 * Debugging
