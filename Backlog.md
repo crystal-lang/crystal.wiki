@@ -12,7 +12,7 @@
 * Determinar si una variable de instancia es constante, para poder inlinearla
 * Marcar funciones como void si su valor de retorno no se usa
 * <s>Return: en funciones que hacen yield y las cuales se invocan con un bloque</s>
-* Break
+* <s>Break</s>
 * Next
 * Threads
 * Primitivas de concurrencia
