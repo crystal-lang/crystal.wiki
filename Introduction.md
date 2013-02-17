@@ -176,7 +176,7 @@ Here, ```1``` is  an Int, so the ```a``` variable get's an Int type. To see it m
 $ bin/crystal one.cr -graph
 ```
 
-it should show a little nice graph showing that the ```a``` variable pointing to the ```Int``` type.
+it should show a little nice graph showing that the ```a``` variable points to the ```Int``` type.
 
 (In Linux it should generate a one.png file that you can open: you might get an error saying the `open` command is not found, because the Crystal developers use Mac)
 
