@@ -67,6 +67,7 @@ Let's see how the compiler implements the "puts" function. It's easy!
 If you have a C function you want to call, you can define a binding to it. For instance, the ```puts``` function is defined this way:
 
 ```c
+// The function puts() writes the string s, and a terminating newline character, to the stream stdout.
 int puts(const char *s);
 ```
 
