@@ -57,3 +57,93 @@ entry:
 </pre>
 
 It's basically calling the C function ```puts``` with ```"Hello World"```. Sweet, huh?
+
+Let's see how the compiler implements the "puts" function. It's easy!
+
+### C Bindings
+
+If you have a C function you want to call, you can define a binding to it. For instance, the ```puts``` function is defined this way:
+
+```c
+int puts(const char *s);
+```
+
+In Crystal you write it like this:
+
+```ruby
+lib C
+  fun puts(s : Char*) : Int
+end
+```
+
+First, all C bindings must be inside a ```lib``` declaration. If it's bound to ```libc```, just a name is enough. If you want to bind to another library, say libsqlite3, you would do so like this:
+
+```ruby
+lib LibSQLite3("sqlite3")
+  fun sqlite3_libversion : Char*
+end
+```
+
+Second, type names in Crystal are capitalised.
+
+Third, C bindings use the ```fun``` keyword, not the ```def``` keyword, to make it clear that it's a function, not a method, that we are declaring.
+
+Then you can invoke it like so:
+
+```ruby
+C.puts "Hello!"
+```
+
+So try compiling this program now:
+
+```ruby
+lib C
+  fun puts(s : Char*) : Int
+end
+
+C.puts "Hello!"
+```
+
+You might notice one thing: "Hello!" has a String type, but the C function expects a char pointer. Crystal automatically converts String types to char pointers for C functions. Internally, a String type is represented as a length and a char pointer, and it's that char pointer that it is passed.
+
+Let's define a wrapper for our C function. Let's call it ```my_puts``` instead of ```puts```:
+
+```ruby
+lib C
+  fun puts(s : Char*) : Int
+end
+
+def my_puts(string)
+  C.puts string
+end
+
+my_puts "Hello!"
+```
+
+Compiling it and running it should just work, and the generated ll code should still be a single ```puts```.
+
+What happens if instead of invoking ```my_puts``` with a String we invoke it with an ```Int```. Try it:
+
+```
+my_puts 1
+```
+
+You will get an error message like this:
+
+<pre>
+Error in /Users/asterite/Projects/crystal/hello.cr:9: instantiating 'my_puts(Int)'
+
+my_puts 1
+^~~~~~~
+
+in /Users/asterite/Projects/crystal/hello.cr:6: argument #1 to C.puts must be Char*, not Int
+
+  C.puts string
+         ^~~~~~
+</pre>
+
+This is a compile error. Great! Crystal is type safe. The ```puts``` method expects a Char pointer (or a String, as it will automatically be converted to a char pointer) but we gave it an Int instead and it refused to compile the program.
+
+To better understand how this works, we need to talk a bit about type inference.
+
+## Type inference
