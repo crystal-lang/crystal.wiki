@@ -441,7 +441,7 @@ Well, the sad truth is that our type inference algorithm is much slower if all c
 
 But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
 
-Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; it's age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
+Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; its age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
 
 Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. These are our generic classes.
 
