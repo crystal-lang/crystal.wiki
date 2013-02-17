@@ -235,7 +235,7 @@ Well, the answer is that two different ```id``` methods were actually invoked: o
 
 This is very different from, say, how the [Haxe programming language works](http://haxe.org/ref/type_infer#function-types-inference): there, once you invoke a function with a type, it will always have that type.
 
-If you know C++, D, you can think of the ```id``` function as a template. In Java or C# it would be a generic function.
+If you know C++ or [D](http://dlang.org/), you can think of the ```id``` function as a template. In Java or C# it would be a generic function.
 
 And, to tell you the truth, every ```def``` in Crystal can be thought as a C++ template, where all of the arguments' types are its template types.
 
