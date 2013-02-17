@@ -329,3 +329,47 @@ If you run ```-graph``` on this you will see that ```a``` can be an Int or a Dou
 This is what we love about Ruby: you write a method once, you don't specify any type, and as long as everything responds to the methods invoked everything will be fine. It's like Ruby is a specification language, where you define what should be done, and somewhere else you specify how it should be done. And so it is in Crystal.
 
 If you have union types in your code, it will be just a little less efficient. If you don't, we expect it to be as efficient as C (or as efficient as LLVM can get), because you don't have the overhead of that integer field indicating the runtime type. And we say so because an Int is represented as a C int. Try compiling this program, ```puts 1```, with optimisations and generating the ll code, and you'll see what we mean.
+
+## Defining classes
+
+But Int and Double (amongst some other) are built-in classes, defined by the compiler. They come with a bunch of primitive methods, not written in Crystal, but in ll (the language used by LLVM). Don't worry: these are very few. Most of the standard library is implemented in Crystal itself. This is because we believe in Crystal: we believe it's efficient enough, and if not, we'll optimise it.
+
+So let's define a class.
+
+```ruby
+class Point
+  def initialize(x, y)
+    @x = x
+    @y = y
+  end
+  
+  def x
+    @x
+  end
+ 
+  def y
+    @y
+  end
+end
+
+p = Point.new 1, 2
+puts p.x
+puts p.y
+```
+
+Again, very similar (no... this is exactly the same) as in Ruby (the difference is that we can compile it and it will execute faster).
+
+If you run ```-graph``` on it you will see the ```p``` variable points to ```Point```, which has ```@x``` and ```@y``` variables of type Int. We never had to specify the types of the Point class: the compiler inferred it for us.
+
+What happens if we create another Point with different types?
+
+```
+p1 = Point.new 1, 2
+p2 = Point.new 1.5, 2.5
+```
+
+Run a ```-graph``` on that.
+
+Probably something happened that you didn't expect: there's only one Point class, where both ```@x``` and ```@y``` have Int or Double type (that is, they are both a union of Int and Double).
+
+For a Point, this is not problematic. We usually construct a Point with arithmetic types, so having a single Point class where each member is always one arithmetic type that support the usual operations (+, -, *, /, and so on) is not a problem.
