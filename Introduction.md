@@ -486,7 +486,7 @@ puts p.value
 puts (p + 1).value 
 ```
 
-But since malloc allocates an array of memory, we would like to treat it as such, and so [we defined a bunch of convenience methods like ```[]``` and ```[]=```](https://github.com/manastech/crystal/blob/master/std/pointer.cr):
+But since malloc allocates an array of memory, we would like to treat it as such, and so [we defined a bunch of convenience methods](https://github.com/manastech/crystal/blob/master/std/pointer.cr) like ```[]``` and ```[]=```:
 
 ```ruby
 p = Pointer.malloc(10)
