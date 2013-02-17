@@ -359,6 +359,8 @@ puts p.y
 
 Again, very similar (no... this is exactly the same) as in Ruby (the difference is that we can compile it and it will execute faster).
 
+(by the way: there's ```attr_reader``` in Crystal, but we'll talk about it later)
+
 If you run ```-graph``` on it you will see the ```p``` variable points to ```Point```, which has ```@x``` and ```@y``` variables of type Int. We never had to specify the types of the Point class: the compiler inferred it for us.
 
 What happens if we create another Point with different types?
@@ -370,6 +372,74 @@ p2 = Point.new 1.5, 2.5
 
 Run a ```-graph``` on that.
 
-Probably something happened that you didn't expect: there's only one Point class, where both ```@x``` and ```@y``` have Int or Double type (that is, they are both a union of Int and Double).
+Probably something happened that you didn't expect: both ```p1``` and ```p2``` point to a single Point class, where both ```@x``` and ```@y``` have Int or Double type (that is, they are both a union of Int and Double).
 
-For a Point, this is not problematic. We usually construct a Point with arithmetic types, so having a single Point class where each member is always one arithmetic type that support the usual operations (+, -, *, /, and so on) is not a problem.
+For a Point, this is not problematic. We usually construct a Point with arithmetic types, so having a single Point class where each member is always an arithmetic type that supports the usual operations (+, -, *, /, and so on) is not a problem. It's not a problem if one point has Int type and another a Double type: methods on these types are compatible.
+
+But suppose we have a Box class. A box class is a container of another value, and you can ask for its contents with the ```contents``` methods.
+
+```ruby
+class Box
+  def initialize(contents)
+    @contents = contents
+  end
+
+  def contents
+    @contents
+  end
+end
+
+b1 = Box.new "hello"
+b2 = Box.new 1
+
+puts b1.contents.length
+puts b2.contents + 2
+```
+
+According to our last explanation, both b1 and b2 point to a single Box class, where the ```@contents``` variable has a type of union of Int and String.
+
+If you compile this program you'll get an error: undefined method 'length' for Int.
+
+This is correct: since ```@contents``` can be both an Int or a String, and an Int doesn't have a 'length' property, an error is given.
+
+What we would like is to have a different Box class for each type we use.
+
+BIG NOTE: the following is subject to change. This is the current syntax, but we are not sure about it.
+
+In order to do that, we mark the class as generic:
+
+```ruby
+generic class Box
+  def initialize(contents)
+    @contents = contents
+  end
+
+  def contents
+    @contents
+  end
+end
+
+b1 = Box.new "hello"
+b2 = Box.new 1
+
+puts b1.contents.length
+puts b2.contents + 2
+```
+
+Now it compiles fine, and the graph shows two different Box types.
+
+This is a difference from Ruby. If you want this behaviour, you have to tell the compiler a class is generic.
+
+But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class?". "In Ruby I was happier... I didn't need to do this...". Why not make all classes generic?
+
+Well, the sad truth is that our type inference algorithm is much slower for a generic class.
+
+But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
+
+Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; it's age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
+
+Now think of Array, and Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. These are our generic classes.
+
+This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree), then all you have to do is put the "generic" keyword. Not a big deal.
+
+(Again, this is all subject to change. If you have lots of array instantiations in your program it will be very slow to compile, so we still have to find a way to make it faster. A solution is to specify types (generic types, say T) for method declarations... maybe... we are still not sure...)
