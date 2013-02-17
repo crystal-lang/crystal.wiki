@@ -122,6 +122,12 @@ my_puts "Hello!"
 
 Compiling it and running it should just work, and the generated ll code should still be a single ```puts```.
 
+Oh, by the way, if you just want to execute the program without having to compile it first, you can use the ```-run``` switch:
+
+```
+$ bin/crystal hello.cr -run
+```
+
 What happens if instead of invoking ```my_puts``` with a String we invoke it with an ```Int```. Try it:
 
 ```
@@ -229,3 +235,43 @@ If you know C++, D, you can think of the ```id``` function as a template. In Jav
 And, to tell you the truth, every ```def``` in Crystal can be thought as a C++ template, where all of the arguments' types are its template types.
 
 This is why we got an "instantiation error" when we passed an Int to ```my_puts```: it was being instantiated with an Int type, but it found an error while invoking ```C.puts```.
+
+We answered the first two question. So what about classes?
+
+## Classes and methods
+
+In Crystal, like in Ruby, everything is an Object. You can invoke methods on an Int, and you can add methods to it.
+
+Let's try that right away:
+
+```ruby
+class Int
+  def show_who_i_am
+     puts "I'm an Int with a value of #{self}!"
+  end
+end
+
+42.show_who_i_am
+```
+
+This is very, very similar to Ruby (except Ruby has no Int type, it's called Fixnum, but we prefer Int. Crystal also has a Long type. And maybe in the future you will be able to create an integer type with arbitrary bits...).
+
+This is what we mean when we say everything is an Object: you can invoke methods on it (send messages to it, if you prefer so) and you can extend it with your own methods.
+
+Let's change the program a little bit:
+
+```ruby
+class Int
+  def show_who_i_am
+     puts "I'm an Int with a value of #{self}!"
+  end
+end
+
+def show(value)
+  value.show_who_i_am
+end
+
+show 42
+```
+
+Still, the same output.
