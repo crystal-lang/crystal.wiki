@@ -448,4 +448,22 @@ This is good news, because these classes will already be in the standard library
 
 (Again, this is all subject to change. If you have lots of array instantiations in your program it will be very slow to compile, so we still have to find a way to make it faster. A solution is to specify types (generic types, say T) for method declarations... maybe... we are still not sure...)
 
-And speaking of generic classes, did you know that the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is fully implemented in Crystal? 
+And speaking of generic classes, did you know that the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is fully implemented in Crystal? Let's see how...
+
+## Pointers
+
+Crystal provides you a class, oh, what a class, with great power. And, as you guessed, with great power comes great responsibility. It's the Pointer class.
+
+The Pointer class is a low-level class that deals with memory. In a future we might force you to mark sections of code as unsafe if you use a Pointer class, and also if you use C bindings. But for now you can be happy you don't have to do it.
+
+Let's see a sample usage:
+
+```ruby
+# Ask memory for 10... what?
+p = Pointer.malloc(10)
+
+# Ah... 10 Ints
+p.value = 1
+
+puts p.value
+```
