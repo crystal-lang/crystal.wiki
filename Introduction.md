@@ -443,7 +443,7 @@ But there are good news. Think about the classes you write. Which of them always
 
 Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; its age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
 
-Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. These are our generic classes.
+Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. And they can have very different types each time you use them. Ladies and gentlemen, these are our generic classes.
 
 This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree, or a linked list (but, then again, these will probably be included in the standard library)), then all you have to do is put the "generic" keyword. Not a big deal.
 
