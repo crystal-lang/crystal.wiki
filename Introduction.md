@@ -165,7 +165,7 @@ Here, ```1``` is  an Int, so the ```a``` variable get's an Int type. To see it m
 $ bin/crystal one.cr -graph
 ```
 
-it should show a little nice graph showing that the ```a``` variable points to the ```Int``` type.
+it should show a little nice graph showing that the ```a``` variable pointing to the ```Int``` type.
 
 (In Linux it should generate a one.png file that you can open: you might get an error saying the `open` command is not found, because the Crystal developers use Mac)
 
@@ -221,6 +221,8 @@ b_id = id(b)
 If you run a graph on that code you will see that ```a``` and ```a_id``` have an Int type, and ```b``` and ```b_id``` have a String type. How come?
 
 Well, the answer is that two different ```id``` methods were actually invoked: one for the Int type and another for the String type. If you compile with the ```-ll``` switch you will see an "id<Int>:Int" function and an "id<String>:String" function.
+
+This is very different from, say, how the [Haxe programming language works](http://haxe.org/ref/type_infer#function-types-inference): there, once you invoke a function with a type, it will always have that type.
 
 If you know C++, D, you can think of the ```id``` function as a template. In Java or C# it would be a generic function.
 
