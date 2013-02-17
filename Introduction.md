@@ -333,7 +333,7 @@ If you have union types in your code, it will be just a little less efficient. I
 
 ## Defining classes
 
-But Int and Double (amongst some other) are built-in classes, defined by the compiler. They come with a bunch of primitive methods, not written in Crystal, but in ll (the language used by LLVM). Don't worry: these are very few. Most of the standard library is implemented in Crystal itself. This is because we believe in Crystal: we believe it's efficient enough, and if not, we'll optimise it.
+But Int and Double (among some other) are built-in classes, defined by the compiler. They come with a bunch of primitive methods, not written in Crystal, but in ll (the language used by LLVM). Don't worry: these are very few. Most of the standard library is implemented in Crystal itself. This is because we believe in Crystal: we believe it's efficient enough, and if not, we'll optimise it.
 
 So let's define a class.
 
