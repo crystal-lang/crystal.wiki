@@ -4,7 +4,7 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 
 ## Installation
 
-(Sorry, this guide is only for Mac owners, but for Linux it should be similar. No Windows for now (or ever?))
+(Sorry, this instructions are only for Mac owners, but for Linux it should be similar. No Windows for now (or ever?))
 
 1. Get Ruby >= 1.9
 1. Install LLVM as a shared library: <code>brew install llvm --shared</code>
