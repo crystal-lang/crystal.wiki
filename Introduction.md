@@ -161,7 +161,7 @@ To better understand how this works, we need to talk a bit about type inference.
 
 Some programming languages implements what it's called "local type inference": types are inferred inside a function or a method, but you still have to specify some types, like class members and function arguments.
 
-Crystal implements a "global type inference" algorithm: you never, ever, have to specify a type. There is one exception: C bindings. But this one is easy for the programmer: just copy the function signature from the C header file and translate it to Crystal. We can't infer the types of the C bindings (well, we could if you gave us the source code of the header file, but it's not like you spend your whole life writing C bindings, so for now this is not a big deal).
+Crystal implements a "global type inference" algorithm: types are inferred across the whole program, and you never, ever, have to specify a type. There is one exception: C bindings. But this one is easy for the programmer: just copy the function signature from the C header file and translate it to Crystal. We can't infer the types of the C bindings (well, we could if you gave us the source code of the header file, but it's not like you spend your whole life writing C bindings, so for now this is not a big deal).
 
 Let's start with a small example:
 
