@@ -402,9 +402,13 @@ If you compile this program you'll get an error: undefined method 'length' for I
 
 This is correct: since ```@contents``` can be both an Int or a String, and an Int doesn't have a 'length' property, an error is given.
 
+But... but... in Ruby this executes just fine! (try it)
+
+"Oh... maybe I don't like Crystal anymore..." is what you might be thinking right now. Patience!
+
 What we would like is to have a different Box class for each type we use.
 
-BIG NOTE: the following is subject to change. This is the current syntax, but we are not sure about it.
+*BIG NOTE: the following is subject to change. This is the current syntax, but we are not sure about it.*
 
 In order to do that, we mark the class as generic:
 
@@ -432,14 +436,16 @@ This is a difference from Ruby. If you want this behaviour, you have to tell the
 
 But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class?". "In Ruby I was happier... I didn't need to do this...". Why not make all classes generic?
 
-Well, the sad truth is that our type inference algorithm is much slower for a generic class.
+Well, the sad truth is that our type inference algorithm is much slower if all classes were generic.
 
 But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
 
 Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; it's age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
 
-Now think of Array, and Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. These are our generic classes.
+Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. These are our generic classes.
 
-This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree), then all you have to do is put the "generic" keyword. Not a big deal.
+This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree, or a linked list (but, then again, these will probably be included in the standard library)), then all you have to do is put the "generic" keyword. Not a big deal.
 
 (Again, this is all subject to change. If you have lots of array instantiations in your program it will be very slow to compile, so we still have to find a way to make it faster. A solution is to specify types (generic types, say T) for method declarations... maybe... we are still not sure...)
+
+And speaking of generic classes, did you know that the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is fully implemented in Crystal? 
