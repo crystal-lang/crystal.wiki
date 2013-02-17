@@ -201,3 +201,29 @@ Try generating a graph for that. You will see that the ```a``` variable has two 
 Internally we call it a Union type of Int and String.
 
 Technical note: if we'd implemented [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form) there would probably be two ```a``` variables, each with a different type, and the above would not be true. We'll probably implement it one day, but for now we are trying to implement more important stuff. You'll still get a union if you write ```a = condition ? 1 : "hello"```.
+
+We'll talk more about union types in a minute. Let's answer the second question first.
+
+Let's define a very simple function, the identity function:
+
+```ruby
+def id(x)
+  x
+end
+
+a = 1
+a_id = id(a)
+
+b = "hello"
+b_id = id(b)
+```
+
+If you run a graph on that code you will see that ```a``` and ```a_id``` have an Int type, and ```b``` and ```b_id``` have a String type. How come?
+
+Well, the answer is that two different ```id``` methods were actually invoked: one for the Int type and another for the String type. If you compile with the ```-ll``` switch you will see an "id<Int>:Int" function and an "id<String>:String" function.
+
+If you know C++, D, you can think of the ```id``` function as a template. In Java or C# it would be a generic function.
+
+And, to tell you the truth, every ```def``` in Crystal can be thought as a C++ template, where all of the arguments' types are its template types.
+
+This is why we got an "instantiation error" when we passed an Int to ```my_puts```: it was being instantiated with an Int type, but it found an error while invoking ```C.puts```.
