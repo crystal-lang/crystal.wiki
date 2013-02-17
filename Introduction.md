@@ -463,7 +463,7 @@ Let's see a sample usage:
 # Ask memory for ten elements of... what?... and gives you a pointer to the first element.
 p = Pointer.malloc(10)
 
-# Ah... it was ten Ints! And we are setting the first one to be an Int.
+# Ah... it was ten Ints! And we are setting the first one to be 1.
 p.value = 1
 
 # And now we print it. This prints "1".
