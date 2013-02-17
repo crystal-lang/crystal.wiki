@@ -307,5 +307,21 @@ def show(value)
   value.show_who_i_am
 end
 
-show 42
+show 42.5
 ```
+
+Now it works. Remember that ```show``` is now instantiated with a Double, and the ```show_who_i_am``` method is defined for Double, so it works.
+
+Having a method be instantiated for every type is usually something good. The compiler can better optimise the code if it knows exactly the types used.
+
+What if we invoke ```show``` with a variable where the compiler can't be sure what's _exactly_ the type?
+
+```
+# ...
+a = ARGV.length == 0 ? 42 : 42.5
+show a
+```
+
+If you run ```-graph``` on this you will see that ```a``` can be an Int or a Double. Nonetheless, the program compiles just fine, because both Int and Double have a ```show_who_i_am``` method. At runtime, the ```a``` variable stores not only the value of the variable (42 or 42.5), but also which type it holds (FYI this is represented as an integer, so it's efficient: it's like having a C union).
+
+This is what we love about Ruby: you write a method once, you don't specify any type, and as long as everything responds to the methods invoked everything will be fine. It's like Ruby is a specification language, where you define what should be done, and somewhere else you specify how it should be done. And so it is in Crystal.
