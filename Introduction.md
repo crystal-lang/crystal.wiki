@@ -13,7 +13,7 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 1. Get the project: <code>git clone git://github.com/manastech/crystal.git</code>
 1. ```cd``` to the project's directory
 1. Execute: ```bundle```
-1. Check if it works: ```bin/crystal -e 'puts "Hello!"'```. It should print "Hello World!".
+1. Check if it works: ```bin/crystal -e 'puts "Hello!"'```. It should print "Hello!".
 
 ## Hello World
 
