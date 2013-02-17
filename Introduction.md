@@ -1,4 +1,6 @@
-Here's a brief overview of some of the core features of Crystal.
+Here's a rather long overview of some of the core features of Crystal.
+
+It's mean to be read from start to beginning, to get a grasp of what Crystal is all about.
 
 _This guide is mainly intended for people who already know Ruby: it doesn't explain the languages' grammar and all of it's specification; just how it's different from Ruby and what are its main goals._
 
@@ -254,7 +256,7 @@ end
 42.show_who_i_am
 ```
 
-This is very, very similar to Ruby (except Ruby has no Int type, it's called Fixnum, but we prefer Int. Crystal also has a Long type. And maybe in the future you will be able to create an integer type with arbitrary bits...).
+This is very, very similar to Ruby (except Ruby has no Int type, it's called Fixnum, but we prefer Int. Crystal also has a Long type. And maybe in the future you will be able to create an integer type with arbitrary bits...). And, yes, Crystal has string interpolation. We can't live without it :-)
 
 This is what we mean when we say everything is an Object: you can invoke methods on it (send messages to it, if you prefer so) and you can extend it with your own methods.
 
@@ -282,6 +284,28 @@ Let's invoke show with another type:
 show 45.2 # This has a Double type 
 ```
 
-You will get an error saying ```undefined method 'show_who_i_am' for Double``` while instantiating ```show(Double)```.
+You will get a _compile_ error saying ```undefined method 'show_who_i_am' for Double``` while instantiating ```show(Double)```.
 
-This is good. In Ruby, you would get that same error but in runtime. Getting errors like this at compile time is always better, because you don't have to wait to run your program until it happens (imagine this happens after a long time after the program started executing...) 
+This is good. In Ruby, you would get that same error but in runtime. Getting errors like this at compile time is always better, because you don't have to wait to run your program until it happens (imagine this happens after a long time after the program started executing...)
+
+Le'ts "fix" this program:
+
+```ruby
+class Int
+  def show_who_i_am
+     puts "I'm an Int with a value of #{self}!"
+  end
+end
+
+class Double
+  def show_who_i_am
+     puts "I'm a Double with a value of #{self}!"
+  end
+end
+
+def show(value)
+  value.show_who_i_am
+end
+
+show 42
+```
