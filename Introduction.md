@@ -459,11 +459,40 @@ The Pointer class is a low-level class that deals with memory. In a future we mi
 Let's see a sample usage:
 
 ```ruby
-# Ask memory for 10... what?
+# Ask memory for ten elements of... what?... and gives you a pointer to the first element.
 p = Pointer.malloc(10)
 
-# Ah... 10 Ints
+# Ah... it was ten Ints! And we are setting the first one to be an Int.
 p.value = 1
 
+# And now we print it. This prints "1".
 puts p.value
+```
+
+So, ```malloc``` comes from C. We ask for some memory and we get a pointer to it. In the first line of this code it is not clear what type we want for the memory, but since we set the first element to an Int the compiler understands it's memory for an Int. This comes along with the "never specify a type" philosophy.
+
+Try it with ```-ll -O3``` and you will see the generated ll code does exactly that.
+
+What if we assign more than one type to the pointer's value? Simple: the type will be a union of the types used.
+
+As in C, we can use the ```+``` operator to move accross the memory pointed by the pointer:
+
+```ruby
+p = Pointer.malloc(10)
+p.value = 1
+(p + 1).value = 2
+
+puts p.value
+puts (p + 1).value 
+```
+
+But since malloc allocates an array of memory, we would like to treat it as such, and so [https://github.com/manastech/crystal/blob/master/std/pointer.cr](we defined a bunch of convenience methods like ```[]``` and ```[]=```):
+
+```ruby
+p = Pointer.malloc(10)
+p[0] = 1
+p[1] = 2
+
+puts p[0]
+puts p[1]
 ```
