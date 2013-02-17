@@ -275,3 +275,13 @@ show 42
 ```
 
 Still, the same output.
+
+Let's invoke show with another type:
+
+```
+show 45.2 # This has a Double type 
+```
+
+You will get an error saying ```undefined method 'show_who_i_am' for Double``` while instantiating ```show(Double)```.
+
+This is good. In Ruby, you would get that same error but in runtime. Getting errors like this at compile time is always better, because you don't have to wait to run your program until it happens (imagine this happens after a long time after the program started executing...) 
