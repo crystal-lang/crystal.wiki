@@ -147,3 +147,57 @@ This is a compile error. Great! Crystal is type safe. The ```puts``` method expe
 To better understand how this works, we need to talk a bit about type inference.
 
 ## Type inference
+
+Some programming languages implements what it's called "local type inference": types are inferred inside a function or a method, but you still have to specify some types, like class members and function arguments.
+
+Crystal implements a "global type inference" algorithm: you never, ever, have to specify a type. There is one exception: C bindings. But this one is easy for the programmer: just copy the function signature from the C header file and translate it to Crystal. We can't infer the types of the C bindings (well, we could if you gave us the source code of the header file, but it's not like you spend your whole life writing C bindings, so for now this is not a big deal).
+
+Let's start with a small example:
+
+```ruby
+# in file one.cr
+a = 1
+```
+
+Here, ```1``` is  an Int, so the ```a``` variable get's an Int type. To see it more clearly, compile the program like so:
+
+```sh
+$ bin/crystal one.cr -graph
+```
+
+it should show a little nice graph showing that the ```a``` variable points to the ```Int``` type.
+
+(In Linux it should generate a one.png file that you can open: you might get an error saying the `open` command is not found, because the Crystal developers use Mac)
+
+The graph switch shows a graph with the types of the variables declared in the global scope, like in the previous program. For now this is just a debug tool for us, the Crystal developers, but you can use it to impress your friends. :-P
+
+Likewise, functions and methods are also have their types inferred:
+
+```ruby
+def one
+  1
+end
+
+a = one
+```
+
+Here, ```a``` still has the ```Int``` type.
+
+The questions you might have by now are these:
+
+1. What happens if I assign more than one type to a variable?
+1. What happens if I define a method that receives an argument and pass two different types?
+1. Can we talk about classes already?
+
+Let's try the first one:
+
+```ruby
+a = 1
+a = "hello"
+```
+
+Try generating a graph for that. You will see that the ```a``` variable has two arrows: one points to an Int, another one points to a String. This means that ```a``` can have both the Int type and the String type _at compile time_. At runtime, in every single moment it will only have one type, of course.
+
+Internally we call it a Union type of Int and String.
+
+Technical note: if we'd implemented [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form) there would probably be two ```a``` variables, each with a different type, and the above would not be true. We'll probably implement it one day, but for now we are trying to implement more important stuff. You'll still get a union if you write ```a = condition ? 1 : "hello"```.
