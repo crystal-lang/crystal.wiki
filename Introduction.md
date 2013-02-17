@@ -325,3 +325,5 @@ show a
 If you run ```-graph``` on this you will see that ```a``` can be an Int or a Double. Nonetheless, the program compiles just fine, because both Int and Double have a ```show_who_i_am``` method. At runtime, the ```a``` variable stores not only the value of the variable (42 or 42.5), but also which type it holds (FYI this is represented as an integer, so it's efficient: it's like having a C union).
 
 This is what we love about Ruby: you write a method once, you don't specify any type, and as long as everything responds to the methods invoked everything will be fine. It's like Ruby is a specification language, where you define what should be done, and somewhere else you specify how it should be done. And so it is in Crystal.
+
+If you have union types in your code, it will be just a little less efficient. If you don't, we expect it to be as efficient as C (or as efficient as LLVM can get), because you don't have the overhead of that integer field indicating the runtime type. And we say so because an Int is represented as a C int. Try compiling this program, ```puts 1```, with optimisations and generating the ll code, and you'll see what we mean.
