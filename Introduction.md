@@ -530,6 +530,6 @@ b[0] = 2.3
 
 Thanks to type inference being also in Pointer, the first fixed size array (a) will have it's @buffer type be a Pointer of Int, while the second (b) will be a Pointer of Double. The first will allocate 10 integers (40 bytes) and the second 10 doubles (80 bytes).
 
-And that's how the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) is purely implemented in Crystal.
+And that's how the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is entirely implemented in Crystal.
 
 (To be continued... time to sleep...)
