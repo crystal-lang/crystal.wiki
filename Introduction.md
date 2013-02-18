@@ -449,7 +449,7 @@ This is good news, because these classes will already be in the standard library
 
 (Again, this is all subject to change. If you have lots of array instantiations in your program it will be very slow to compile, so we still have to find a way to make it faster. A solution is to specify types (generic types, say T) for method declarations... maybe... we are still not sure...)
 
-And speaking of generic classes, did you know that the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is fully implemented in Crystal? Let's see how...
+And speaking of generic classes, did you know that the Array class is fully implemented in Crystal? Let's see how...
 
 ## Pointers
 
@@ -497,5 +497,39 @@ p[1] = 2
 puts p[0]
 puts p[1]
 ```
+
+But... pointers are very low-level, why the need to also use type inference there? Let's implement a very basic fixed size array which checks for index bounds (a pointer doesn't check this: it's unsafe).
+
+```ruby
+generic class FixedSizeArray
+  def initialize(size)
+    @buffer = Pointer.malloc(size)
+  end
+
+  def []=(index, value)
+    raise "Index out of bounds" if index < 0 || index > size
+    @buffer[index] = value
+  end 
+
+  def [](index)
+    raise "Index out of bounds" if index < 0 || index > size
+    @buffer[index]
+  end
+end
+```
+
+Now we can use it like this:
+
+```ruby
+a = FixedSizeArray.new 10
+a[0] = 1
+
+b = FixedSizeArray.new 10
+b[0] = 2.3
+```
+
+Thanks to type inference being also in Pointer, the first fixed size array (a) will have it's @buffer type be a Pointer of Int, while the second (b) will be a Pointer of Double. The first will allocate 10 integers (40 bytes) and the second 10 doubles (80 bytes).
+
+And that's how the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) is purely implemented in Crystal.
 
 (To be continued... time to sleep...)
