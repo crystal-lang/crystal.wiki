@@ -1,6 +1,6 @@
 Here's a rather long overview of some of the core features of Crystal.
 
-It's mean to be read from start to beginning, to get a grasp of what Crystal is all about.
+It's meant to be read from start to beginning, to get a grasp of what Crystal is all about.
 
 _This guide is mainly intended for people who already know Ruby: it doesn't explain the languages' grammar and all of it's specification; just how it's different from Ruby and what are its main goals. Nevertheless, if you are proficient in programming languages you will understand all of it._
 
