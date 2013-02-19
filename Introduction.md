@@ -8,12 +8,21 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 
 (Sorry, this instructions are only for Mac owners, but for Linux it should be similar. No Windows for now (or ever?))
 
-1. Get Ruby >= 1.9
-1. Install LLVM as a shared library: <code>brew install llvm --shared</code>
-1. Get the project: <code>git clone git://github.com/manastech/crystal.git</code>
-1. ```cd``` to the project's directory
-1. Execute: ```bundle```
-1. Check if it works: ```bin/crystal -e 'puts "Hello!"'```. It should print "Hello!".
+* Get Ruby >= 1.9
+* Install LLVM 3.1 as a shared library:
+
+<pre>
+$ cd /usr/local
+$ git checkout -b llvm-3.1 7d15192b9e42a71be3a6aae1bc16961358e8633e
+$ brew install llvm --shared
+$ git checkout master
+$ git branch -d llvm-3.1
+</pre>
+
+* Get the project: <code>git clone git://github.com/manastech/crystal.git</code>
+* ```cd``` to the project's directory
+* Execute: ```bundle```
+* Check if it works: ```bin/crystal -e 'puts "Hello!"'```. It should print "Hello!".
 
 ## Hello World
 
