@@ -39,3 +39,7 @@ Files involved:
 
 * [lexer.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/lexer.rb)
 * [token.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/token.rb)
+
+** Parsing
+
+This is where tokens are grouped to form bigger expressions, like class declarations, if expressions and so on. Each of these is called an [AST](http://en.wikipedia.org/wiki/Abstract_syntax_tree) node.
