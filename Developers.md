@@ -51,3 +51,7 @@ Files involved:
 
 * [parser.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/parser.rb)
 * [ast.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/ast.rb)
+
+## Type inference
+
+This is where everything gets a type: class references are bound to class definitions, method calls are bound to method definitions and so on.
