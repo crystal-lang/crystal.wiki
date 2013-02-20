@@ -21,12 +21,13 @@ Each directory serves a purpose:
 
 ## The phases
 
-The compiler goes through 5 phases to compile a program:
+The compiler goes through 6 phases to compile a program:
 
 1. Lexing
 1. Parsing
 1. Type inference
 1. Fix empty types
+1. Unification
 1. Codegen
 
 ## Lexing
@@ -43,3 +44,10 @@ Files involved:
 ## Parsing
 
 This is where tokens are grouped to form bigger expressions, like class declarations, if expressions and so on. Each of these is called an [AST](http://en.wikipedia.org/wiki/Abstract_syntax_tree) node.
+
+No parser generator is used: it is written by hand. We believe Ruby is expressive enough to not have to use a parser generator.
+
+Files involved:
+
+* [parser.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/parser.rb)
+* [ast.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/ast.rb)
