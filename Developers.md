@@ -31,3 +31,11 @@ The compiler goes through 5 phases to compile a program:
 
 ## Lexing
 
+This is where [sequences of characters are converted to tokens](http://en.wikipedia.org/wiki/Lexical_analysis) (like "if", 123 and "+=").
+
+This is done using regular expressions. This could be optimised, but for now it's enough (and it'll probably be gone once the compiler is fully [bootstrapped](http://en.wikipedia.org/wiki/Bootstrapping_(compilers))).
+
+Files involved:
+
+* [lexer.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/lexer.rb)
+* [token.rb](https://github.com/manastech/crystal/blob/master/lib/crystal/token.rb)
