@@ -169,3 +169,9 @@ c = foo(g) # Caches by the first instantiation of Generic, gets bound to Generic
 d = foo(h) # Caches by the second instantiation of Generic, gets bound to Generic#@x which is Char
 e = foo(g) # Found in cache
 ```
+
+Note that in the last example "a" and "b" will have a Union[Int, Char] type, but "c" will have an Int type and "d" will have a Char type, because two different instantiations of Generic are found in the code.
+
+In this way, the order of the algorithm is more or less bound to the number of instantiations found in the program multiplied by the number of method calls. This is why where there are many generic instantiations (Arrays and Hashes, for example) the compilation will get slower.
+
+We still have to find a way to improve this. Using another, more efficient caching strategy is hard, but if you find one, let us know! :-)
