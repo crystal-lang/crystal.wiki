@@ -1,4 +1,14 @@
-Here's a rather long overview of some of the core features of Crystal.
+Crystal is a programming language with the following goals:
+
+* Have the same syntax as Ruby, or at least as similar as possible.
+* Never have to specify the type of a variable or method argument.
+* Be able to call C code by writing bindings to it in Crystal.
+* Have compile-time evaluation and generation of code, to avoid boilerplate code.
+* Compile to efficient native code.
+
+## About this introduction
+
+This is a rather long overview of some of the core features of Crystal.
 
 It's meant to be read from start to beginning, to get a grasp of what Crystal is all about.
 
