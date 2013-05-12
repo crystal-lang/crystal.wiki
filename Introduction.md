@@ -515,12 +515,10 @@ So, ```malloc``` comes from C. We ask for ten ints.
 
 Try it with ```-ll -O3``` and you will see the generated ll code does exactly that.
 
-What if we assign more than one type to the pointer's value? Simple: the type will be a union of the types used.
-
 As in C, we can use the ```+``` operator to move accross the memory pointed by the pointer:
 
 ```ruby
-p = Pointer.malloc(10)
+p = Pointer(Int).malloc(10)
 p.value = 1
 (p + 1).value = 2
 
@@ -531,7 +529,7 @@ puts (p + 1).value
 But since malloc allocates an array of memory, we would like to treat it as such, and so [we defined a bunch of convenience methods](https://github.com/manastech/crystal/blob/master/std/pointer.cr) like ```[]``` and ```[]=```:
 
 ```ruby
-p = Pointer.malloc(10)
+p = Pointer(Int).malloc(10)
 p[0] = 1
 p[1] = 2
 
@@ -539,15 +537,15 @@ puts p[0]
 puts p[1]
 ```
 
-But... pointers are very low-level, why the need to also use type inference there? Let's implement a very basic fixed size array which checks for index bounds (a pointer doesn't check this: it's unsafe).
+Let's implement a very basic fixed size array which checks for index bounds (a pointer doesn't check this: it's unsafe).
 
 ```ruby
-generic class FixedSizeArray
+class FixedSizeArray(T)
   def initialize(size)
-    @buffer = Pointer.malloc(size)
+    @buffer = Pointer(T).malloc(size)
   end
 
-  def []=(index, value)
+  def []=(index, value : T)
     raise "Index out of bounds" if index < 0 || index > size
     @buffer[index] = value
   end 
@@ -562,14 +560,12 @@ end
 Now we can use it like this:
 
 ```ruby
-a = FixedSizeArray.new 10
+a = FixedSizeArray(Int).new 10
 a[0] = 1
 
-b = FixedSizeArray.new 10
+b = FixedSizeArray(Double).new 10
 b[0] = 2.3
 ```
-
-Thanks to type inference being also in Pointer, the first fixed size array (a) will have it's @buffer type be a Pointer of Int, while the second (b) will be a Pointer of Double. The first will allocate 10 integers (40 bytes) and the second 10 doubles (80 bytes).
 
 And that's how the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is entirely implemented in Crystal.
 
