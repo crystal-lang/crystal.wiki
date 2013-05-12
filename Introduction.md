@@ -428,13 +428,11 @@ But... but... in Ruby this executes just fine! (try it)
 
 What we would like is to have a different Box class for each type we use.
 
-*BIG NOTE: the following is subject to change. This is the current syntax, but we are not sure about it.*
-
-In order to do that, we mark the class as generic:
+In order to do that, we mark the class as generic and indicate which variables change on each instantiation:
 
 ```ruby
-generic class Box
-  def initialize(contents)
+class Box(T)
+  def initialize(contents : T)
     @contents = contents
   end
 
@@ -443,30 +441,54 @@ generic class Box
   end
 end
 
-b1 = Box.new "hello"
-b2 = Box.new 1
+b1 = Box(String).new "hello"
+b2 = Box(Int).new 1
 
 puts b1.contents.length
 puts b2.contents + 2
 ```
 
+We are basically saying that the Box type can be of a type T, and that when you call initialize on in, the contents arguments must match the type T (it could be a subclass of T).
+
 Now it compiles fine, and the graph shows two different Box types.
 
 This is a difference from Ruby. If you want this behaviour, you have to tell the compiler a class is generic.
 
-But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class?". "In Ruby I was happier... I didn't need to do this...". Why not make all classes generic?
+But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class? Now I want an Int Box". "In Ruby I was happier... I didn't need to do this...". Why not make every new instantiation of a class have their instance variables types be inferred as the program is written?
 
-Well, the sad truth is that our type inference algorithm is much slower if all classes were generic.
+The answer is that if every new instantiation of a class was different from every other instantiation, the type inference phase becomes exponential. We would have to way a very, very, veeeeeeery long time for the program to compile.
 
 But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
 
 Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; its age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
 
-Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. And they can have very different types each time you use them. Ladies and gentlemen, these are our generic classes.
+Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. And they can have very different types each time you use them. These are our generic classes.
 
-This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree, or a linked list (but, then again, these will probably be included in the standard library)), then all you have to do is put the "generic" keyword. Not a big deal.
+This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree, or a linked list (but, then again, these will probably be included in the standard library)), then all you have to do is put the type variables and the restrictions. Not a big deal.
 
-(Again, this is all subject to change. If you have lots of array instantiations in your program it will be very slow to compile, so we still have to find a way to make it faster. A solution is to specify types (generic types, say T) for method declarations... maybe... we are still not sure...)
+Another good news is that you'll probably be able to just do:
+
+```ruby
+box = Box.new "hello"
+```
+
+and have the compiler infer it to be a Box(String).
+
+Yet another good news is that arrays and hash literals have their types automatically inferred:
+
+```ruby
+a = [1, 2, 3] # Gives an Array(Int)
+h = {a: 1}    # Gives a Hash(Symbol, Int)
+``` 
+
+But when the literals are empty, of when you want to force the types, you have to do it manually:
+
+```ruby
+a = [] of Int
+h = {} of Symbol => Int
+```
+
+Not a very big deal. Those are the only places were you'd have to specify a type.
 
 And speaking of generic classes, did you know that the Array class is fully implemented in Crystal? Let's see how...
 
@@ -479,17 +501,17 @@ The Pointer class is a low-level class that deals with memory. In a future we mi
 Let's see a sample usage:
 
 ```ruby
-# Ask memory for ten elements of... what?... and gives you a pointer to the first element.
-p = Pointer.malloc(10)
+# Ask memory for ten ints and gives you a pointer to the first element.
+p = Pointer(Int).malloc(10)
 
-# Ah... it was ten Ints! And we are setting the first one to be 1.
+# We are setting the first one to be 1.
 p.value = 1
 
 # And now we print it. This prints "1".
 puts p.value
 ```
 
-So, ```malloc``` comes from C. We ask for some memory and we get a pointer to it. In the first line of this code it is not clear what type we want for the memory, but since we set the first element to an Int the compiler understands it's memory for an Int. This comes along with the "never specify a type" philosophy.
+So, ```malloc``` comes from C. We ask for ten ints.
 
 Try it with ```-ll -O3``` and you will see the generated ll code does exactly that.
 
