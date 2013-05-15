@@ -466,13 +466,13 @@ Now think of Box, Array, Hash and Set. These are container classes. They hold va
 
 This is good news, because these classes will already be in the standard library, so you won't have to mark them as generic. And if you do have to write one of these classes (suppose you want to write a red black tree, or a linked list (but, then again, these will probably be included in the standard library)), then all you have to do is put the type variables and the restrictions. Not a big deal.
 
-Another good news is that you'll probably be able to just do:
+Another good news is that you can just do:
 
 ```ruby
 box = Box.new "hello"
 ```
 
-and have the compiler infer it to be a Box(String).
+and have the compiler infer it to be a Box(String), so most of time the burden of generic classes boils down to writing them, not using them.
 
 Yet another good news is that arrays and hash literals have their types automatically inferred:
 
