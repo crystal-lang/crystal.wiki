@@ -456,7 +456,7 @@ This is a difference from Ruby. If you want this behaviour, you have to tell the
 
 But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class? Now I want an Int Box". "In Ruby I was happier... I didn't need to do this...". Why not make every new instantiation of a class have their instance variables types be inferred as the program is written?
 
-The answer is that if every new instantiation of a class was different from every other instantiation, the type inference phase becomes exponential. We would have to way a very, very, veeeeeeery long time for the program to compile.
+The answer is that if every new instantiation of a class was different from every other instantiation, the type inference phase becomes exponential. You would have to wait a very, very, veeeeeeery long time for the program to compile (and believe us: we tried *hard* to make it fast).
 
 But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
 
