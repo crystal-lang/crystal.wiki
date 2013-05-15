@@ -481,7 +481,7 @@ a = [1, 2, 3] # Gives an Array(Int)
 h = {a: 1}    # Gives a Hash(Symbol, Int)
 ```
 
-But when the literals are empty, of when you want to force the types, you have to do it manually:
+But when the literals are empty, or when you want to force the types, you have to do it manually:
 
 ```ruby
 a = [] of Int
