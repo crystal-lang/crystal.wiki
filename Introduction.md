@@ -488,7 +488,7 @@ a = [] of Int
 h = {} of Symbol => Int
 ```
 
-Not a very big deal. Those are the only places were you'd have to specify a type.
+Not a very big deal. Those are the only places where you'd have to specify a type.
 
 And speaking of generic classes, did you know that the Array class is fully implemented in Crystal? Let's see how...
 
