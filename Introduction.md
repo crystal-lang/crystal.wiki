@@ -479,7 +479,7 @@ Yet another good news is that arrays and hash literals have their types automati
 ```ruby
 a = [1, 2, 3] # Gives an Array(Int)
 h = {a: 1}    # Gives a Hash(Symbol, Int)
-``` 
+```
 
 But when the literals are empty, of when you want to force the types, you have to do it manually:
 
