@@ -24,31 +24,6 @@ foo = ...
 assert foo.is_a?(ExpectedType)
 ```
 
-## Always have Nil in reference types
-
-The following code wrongly prints 1:
-
-```ruby
-class Foo
-  attr_accessor :next
-end
-
-class Bar; end
-
-a = Foo.new
-a.next = a
-
-b = Foo.new
-
-if b.next
-  puts 1
-else
-  puts 2
-end
-```
-
-This is because both a and b are inferred to be of type Foo<next: self>. Nowhere in the code there's a "nil" expression, but "next" can obviously be nil. Maybe making all types nilable will solve this.
-
 ## Checking for var, or nil?, automatically tells the compiler the var is not nil
 
 ```ruby
