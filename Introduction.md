@@ -542,16 +542,17 @@ Let's implement a very basic fixed size array which checks for index bounds (a p
 ```ruby
 class FixedSizeArray(T)
   def initialize(size)
+    @size = size
     @buffer = Pointer(T).malloc(size)
   end
 
   def []=(index, value : T)
-    raise "Index out of bounds" if index < 0 || index > size
+    raise "Index out of bounds" if index < 0 || index > @size
     @buffer[index] = value
   end 
 
   def [](index)
-    raise "Index out of bounds" if index < 0 || index > size
+    raise "Index out of bounds" if index < 0 || index > @size
     @buffer[index]
   end
 end
@@ -622,5 +623,47 @@ entry:
 </pre>
 
 It's printing 45 right away: no loops, no function pointers.
+
+## Block specification
+
+Recall our FixedSizedArray. Let's try to implement the <code>map</code> method.
+
+```ruby
+class FixedSizeArray(T)
+  def map
+    ary = FixedSizeArray(???).new(@size)
+    @size.times do |i|
+      ary[i] = yield @buffer[i]
+    end
+    ary
+  end
+end
+
+f = FixedSizeArray(Int).new(10)
+g = f.map { |i| i.to_f }
+h = f.map { |i| i.to_s }
+```
+
+Can you see the problem? FixedSizeArray is a generic class, so every time we want to create an instance of it we have to say what type is T. The problem of implementing <code>map</code> is that we don't know the type of the value returned by the block given to map. Worse, the block given to map can have different types depending on the block. We somehow need this type...
+
+To solve this, you can specify what types are yielded and name the type that is returned by the block, like 
+this:
+
+```ruby
+class FixedSizeArray(T)
+  # This yields a value of type T and the block returns a value of type U
+  def map(&block : T -> U)
+    ary = FixedSizeArray(U).new(@size)
+    @size.times do |i|
+      ary[i] = yield @buffer[i]
+    end
+    ary
+  end
+end
+```
+
+Here U will get the type of the block passed to map, so we can use it to instantiate a FixedSizeArray of that type. Problem solved :-)
+
+
 
 (To be continued... time to sleep...)
