@@ -511,7 +511,7 @@ p.value = 1
 puts p.value
 ```
 
-So, ```malloc``` comes from C. We ask for ten ints.
+So, ```malloc``` comes from C. We ask for ten ints, then assign the first one to 1 and then print its value.
 
 Try it with ```-ll -O3``` and you will see the generated ll code does exactly that.
 
@@ -568,5 +568,59 @@ b[0] = 2.3
 ```
 
 And that's how the [Array](https://github.com/manastech/crystal/blob/master/std/array.cr) class is entirely implemented in Crystal.
+
+## Blocks
+
+One of the coolest features of Ruby is blocks, and Crystal has them too.
+
+Let's write a basic program with blocks
+
+```ruby
+def foo
+  yield 1
+  yield 2
+  yield 3
+end
+
+foo do |x|
+  puts x
+end
+```
+
+The best thing about blocks in Crystal is that, when you don't keep a reference to them the block gets inlined. So the above code is exactly the same as this one:
+
+```ruby
+puts 1
+puts 2
+puts 3
+```
+
+You can try more complex things to see this is true:
+
+```ruby
+a = 0
+10.times do |i|
+  a += i
+end
+puts a
+```
+
+Compiling the above program with optimizations gives the following llvm code:
+
+<pre>
+; ModuleID = 'Crystal'
+
+@str = private constant [8 x i8] c"\03\00\00\00%d\0A\00"
+
+declare i8 @printf(i8*, ...)
+
+define i32 @main(i32 %argc, i8** %argv) {
+entry:
+  %0 = tail call i8 (i8*, ...)* @printf(i8* getelementptr inbounds ([8 x i8]* @str, i64 0, i64 4), i32 45)
+  ret i32 0
+}
+</pre>
+
+It's printing 45 right away: no loops, no function pointers.
 
 (To be continued... time to sleep...)
