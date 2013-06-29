@@ -94,7 +94,7 @@ In Crystal you write it like this:
 
 ```ruby
 lib C
-  fun puts(s : Char*) : Int
+  fun puts(s : Char*) : Int32
 end
 ```
 
@@ -122,7 +122,7 @@ So try compiling this program now:
 
 ```ruby
 lib C
-  fun puts(s : Char*) : Int
+  fun puts(s : Char*) : Int32
 end
 
 C.puts "Hello!"
@@ -134,7 +134,7 @@ Let's define a wrapper for our C function. Let's call it ```my_puts``` instead o
 
 ```ruby
 lib C
-  fun puts(s : Char*) : Int
+  fun puts(s : Char*) : Int32
 end
 
 def my_puts(string)
@@ -152,7 +152,7 @@ Oh, by the way, if you just want to execute the program without having to compil
 $ bin/crystal hello.cr -run
 ```
 
-What happens if instead of invoking ```my_puts``` with a String we invoke it with an ```Int```. Try it:
+What happens if instead of invoking ```my_puts``` with a String we invoke it with an ```Int32```. Try it:
 
 ```
 my_puts 1
@@ -161,18 +161,18 @@ my_puts 1
 You will get an error message like this:
 
 <pre>
-Error in /Users/asterite/Projects/crystal/hello.cr:9: instantiating 'my_puts(Int)'
+Error in /Users/asterite/Projects/crystal/hello.cr:9: instantiating 'my_puts(Int32)'
 
 my_puts 1
 ^~~~~~~
 
-in /Users/asterite/Projects/crystal/hello.cr:6: argument #1 to C.puts must be Char*, not Int
+in /Users/asterite/Projects/crystal/hello.cr:6: argument #1 to C.puts must be Char*, not Int32
 
   C.puts string
          ^~~~~~
 </pre>
 
-This is a compile error. Great! Crystal is type safe. The ```puts``` method expects a Char pointer (or a String, as it will automatically be converted to a char pointer) but we gave it an Int instead and it refused to compile the program.
+This is a compile error. Great! Crystal is type safe. The ```puts``` method expects a Char pointer (or a String, as it will automatically be converted to a char pointer) but we gave it an Int32 instead and it refused to compile the program.
 
 To better understand how this works, we need to talk a bit about type inference.
 
@@ -189,15 +189,15 @@ Let's start with a small example:
 a = 1
 ```
 
-Here, ```1``` is  an Int, so the ```a``` variable get's an Int type. To see it more clearly, compile the program like so:
+Here, ```1``` is  an Int32, so the ```a``` variable get's an Int32 type. To see it more clearly, compile the program like so:
 
 ```sh
 $ bin/crystal one.cr -graph
 ```
 
-it should show a little nice graph showing that the ```a``` variable points to the ```Int``` type.
+it should show a little nice graph showing that the ```a``` variable points to the ```Int32``` type.
 
-(In Linux it should generate a one.png file that you can open: you might get an error saying the `open` command is not found, because the Crystal developers use Mac)
+(In Linux it should generate a one.png file that you can open; on a Mac it will open it automatically)
 
 The graph switch shows a graph with the types of the variables declared in the global scope, like in the previous program. For now this is just a debug tool for us, the Crystal developers, but you can use it to impress your friends. :-P
 
@@ -211,7 +211,7 @@ end
 a = one
 ```
 
-Here, ```a``` still has the ```Int``` type.
+Here, ```a``` still has the ```Int32``` type.
 
 The questions you might have by now are these:
 
@@ -226,9 +226,17 @@ a = 1
 a = "hello"
 ```
 
-Try generating a graph for that. You will see that the ```a``` variable has two arrows: one points to an Int, another one points to a String. This means that ```a``` can have both the Int type and the String type _at compile time_. At runtime, in every single moment it will only have one type, of course.
+Try generating a graph for that. You will see a graph with two variables, "a" and "a:1", where "a" points to Int32 and "b" points to String. This is because Crystal applies [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form) to the code.
 
-Internally we call it a Union type of Int and String.
+So let's try this instead:
+
+```ruby
+a = ARGV.empty? ? 1 : "hello"
+```
+
+Now you will see that the ```a``` variable has two arrows: one points to an Int32, another one points to a String. This means that ```a``` can have both the Int32 type and the String type _at compile time_. At runtime, in every single moment it will only have one type, of course.
+
+Internally we call it a Union type of Int32 and String.
 
 Technical note: if we'd implemented [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form) there would probably be two ```a``` variables, each with a different type, and the above would not be true. We'll probably implement it one day, but for now we are trying to implement more important stuff. You'll still get a union if you write ```a = condition ? 1 : "hello"```.
 
@@ -248,9 +256,9 @@ b = "hello"
 b_id = id(b)
 ```
 
-If you run a graph on that code you will see that ```a``` and ```a_id``` have an Int type, and ```b``` and ```b_id``` have a String type. How come?
+If you run a graph on that code you will see that ```a``` and ```a_id``` have an Int32 type, and ```b``` and ```b_id``` have a String type. How come?
 
-Well, the answer is that two different ```id``` methods were actually invoked: one for the Int type and another for the String type. If you compile with the ```-ll``` switch you will see an "id<Int>:Int" function and an "id<String>:String" function.
+Well, the answer is that two different ```id``` methods were actually invoked: one for the Int32 type and another for the String type. If you compile with the ```-ll``` switch you will see an "id<Int32>:Int32" function and an "id<String>:String" function.
 
 This is very different from, say, how the [Haxe programming language works](http://haxe.org/ref/type_infer#function-types-inference): there, once you invoke a function with a type, it will always have that type.
 
@@ -258,36 +266,36 @@ If you know C++ or [D](http://dlang.org/), you can think of the ```id``` functio
 
 And, to tell you the truth, every ```def``` in Crystal can be thought as a C++ template, where all of the arguments' types are its template types.
 
-This is why we got an "instantiation error" when we passed an Int to ```my_puts```: it was being instantiated with an Int type, but it found an error while invoking ```C.puts```.
+This is why we got an "instantiation error" when we passed an Int32 to ```my_puts```: it was being instantiated with an Int32 type, but it found an error while invoking ```C.puts```.
 
 We answered the first two question. So what about classes?
 
 ## Classes and methods
 
-In Crystal, like in Ruby, everything is an Object. You can invoke methods on an Int, and you can add methods to it.
+In Crystal, like in Ruby, everything is an Object. You can invoke methods on an Int32, and you can add methods to it.
 
 Let's try that right away:
 
 ```ruby
-class Int
+class Int32
   def show_who_i_am
-     puts "I'm an Int with a value of #{self}!"
+     puts "I'm an Int32 with a value of #{self}!"
   end
 end
 
 42.show_who_i_am
 ```
 
-This is very, very similar to Ruby (except Ruby has no Int type, it's called Fixnum, but we prefer Int. Crystal also has a Long type. And maybe in the future you will be able to create an integer type with arbitrary bits...). And, yes, Crystal has string interpolation. We can't live without it :-)
+This is very, very similar to Ruby (except Ruby has no Int32 type, it's called Fixnum, but we prefer Int32. Crystal also has an Int64 type. And maybe in the future you will be able to create an integer type with arbitrary bits...). And, yes, Crystal has string interpolation. We can't live without it :-)
 
 This is what we mean when we say everything is an Object: you can invoke methods on it (send messages to it, if you prefer so) and you can extend it with your own methods.
 
 Let's change the program a little bit:
 
 ```ruby
-class Int
+class Int32
   def show_who_i_am
-     puts "I'm an Int with a value of #{self}!"
+     puts "I'm an Int32 with a value of #{self}!"
   end
 end
 
@@ -303,25 +311,25 @@ Still, the same output.
 Let's invoke show with another type:
 
 ```
-show 45.2 # This has a Double type 
+show 45.2 # This has a Float64 type 
 ```
 
-You will get a _compile_ error saying ```undefined method 'show_who_i_am' for Double``` while instantiating ```show(Double)```.
+You will get a _compile_ error saying ```undefined method 'show_who_i_am' for Float64``` while instantiating ```show(Float64)```.
 
 This is good. In Ruby, you would get that same error but in runtime. Getting errors like this at compile time is always better, because you don't have to wait to run your program until it happens (imagine this happens after a long time after the program started executing...)
 
 Le'ts "fix" this program:
 
 ```ruby
-class Int
+class Int32
   def show_who_i_am
-     puts "I'm an Int with a value of #{self}!"
+     puts "I'm an Int32 with a value of #{self}!"
   end
 end
 
-class Double
+class Float64
   def show_who_i_am
-     puts "I'm a Double with a value of #{self}!"
+     puts "I'm a Float64 with a value of #{self}!"
   end
 end
 
@@ -332,7 +340,7 @@ end
 show 42.5
 ```
 
-Now it works. Remember that ```show``` is now instantiated with a Double, and the ```show_who_i_am``` method is defined for Double, so it works.
+Now it works. Remember that ```show``` is now instantiated with a Float64, and the ```show_who_i_am``` method is defined for Float64, so it works.
 
 Having a method be instantiated for every type is usually something good. The compiler can better optimise the code if it knows exactly the types used.
 
@@ -344,15 +352,15 @@ a = ARGV.length == 0 ? 42 : 42.5
 show a
 ```
 
-If you run ```-graph``` on this you will see that ```a``` can be an Int or a Double. Nonetheless, the program compiles just fine, because both Int and Double have a ```show_who_i_am``` method. At runtime, the ```a``` variable stores not only the value of the variable (42 or 42.5), but also which type it holds (FYI this is represented as an integer, so it's efficient: it's like having a C union).
+If you run ```-graph``` on this you will see that ```a``` can be an Int32 or a Float64. Nonetheless, the program compiles just fine, because both Int32 and Float64 have a ```show_who_i_am``` method. At runtime, the ```a``` variable stores not only the value of the variable (42 or 42.5), but also which type it holds (FYI this is represented as an integer, so it's efficient: it's like having a C union).
 
 This is what we love about Ruby: you write a method once, you don't specify any type, and as long as everything responds to the methods invoked everything will be fine. It's like Ruby is a specification language, where you define what should be done, and somewhere else you specify how it should be done. And so it is in Crystal.
 
-If you have union types in your code, it will be just a little less efficient. If you don't, we expect it to be as efficient as C (or as efficient as LLVM can get), because you don't have the overhead of that integer field indicating the runtime type. And we say so because an Int is represented as a C int. Try compiling this program, ```puts 1```, with optimisations and generating the ll code, and you'll see what we mean.
+If you have union types in your code, it will be just a little less efficient. If you don't, we expect it to be as efficient as C (or as efficient as LLVM can get), because you don't have the overhead of that integer field indicating the runtime type. And we say so because an Int32 is represented as a C int. Try compiling this program, ```puts 1```, with optimisations and generating the ll code, and you'll see what we mean.
 
 ## Defining classes
 
-But Int and Double (among some other) are built-in classes, defined by the compiler. They come with a bunch of primitive methods, not written in Crystal, but in ll (the language used by LLVM). Don't worry: these are very few. Most of the standard library is implemented in Crystal itself. This is because we believe in Crystal: we believe it's efficient enough, and if not, we'll optimise it.
+But Int32 and Float64 (among some other) are built-in classes, defined by the compiler. They come with a bunch of primitive methods, not written in Crystal, but in ll (the language used by LLVM). Don't worry: these are very few. Most of the standard library is implemented in Crystal itself. This is because we believe in Crystal: we believe it's efficient enough, and if not, we'll optimise it.
 
 So let's define a class.
 
@@ -381,7 +389,7 @@ Again, very similar (no... this is exactly the same) as in Ruby (the difference 
 
 (by the way: there's ```attr_reader``` in Crystal, but we'll talk about it later)
 
-If you run ```-graph``` on it you will see the ```p``` variable points to ```Point```, which has ```@x``` and ```@y``` variables of type Int. We never had to specify the types of the Point class: the compiler inferred it for us.
+If you run ```-graph``` on it you will see the ```p``` variable points to ```Point```, which has ```@x``` and ```@y``` variables of type Int32. We never had to specify the types of the Point class: the compiler inferred it for us.
 
 What happens if we create another Point with different types?
 
@@ -392,9 +400,11 @@ p2 = Point.new 1.5, 2.5
 
 Run a ```-graph``` on that.
 
-Probably something happened that you didn't expect: both ```p1``` and ```p2``` point to a single Point class, where both ```@x``` and ```@y``` have Int or Double type (that is, they are both a union of Int and Double).
+Probably something happened that you didn't expect: both ```p1``` and ```p2``` point to a single Point class, where both ```@x``` and ```@y``` have Int32 or Float64 type (that is, they are both a union of Int32 and Float64).
 
-For a Point, this is not problematic. We usually construct a Point with arithmetic types, so having a single Point class where each member is always an arithmetic type that supports the usual operations (+, -, *, /, and so on) is not a problem. It's not a problem if one point has Int type and another a Double type: methods on these types are compatible.
+For a Point, this is not problematic. We usually construct a Point with arithmetic types, so having a single Point class where each member is always an arithmetic type that supports the usual operations (+, -, *, /, and so on) is not a problem. It's not a problem if one point has Int32 type and another a Float64 type: methods on these types are compatible.
+
+Note: in the future a union of numeric types will just yield the biggest numeric type to avoid useless slow unions for numeric operations.
 
 But suppose we have a Box class. A box class is a container of another value, and you can ask for its contents with the ```contents``` methods.
 
@@ -416,11 +426,11 @@ puts b1.contents.length
 puts b2.contents + 2
 ```
 
-According to our last explanation, both b1 and b2 point to a single Box class, where the ```@contents``` variable has a type of union of Int and String.
+According to our last explanation, both b1 and b2 point to a single Box class, where the ```@contents``` variable has a type of union of Int32 and String.
 
-If you compile this program you'll get an error: undefined method 'length' for Int.
+If you compile this program you'll get an error: undefined method 'length' for Int32.
 
-This is correct: since ```@contents``` can be both an Int or a String, and an Int doesn't have a 'length' property, an error is given.
+This is correct: since ```@contents``` can be both an Int32 or a String, and an Int32 doesn't have a 'length' property, an error is given.
 
 But... but... in Ruby this executes just fine! (try it)
 
@@ -442,7 +452,7 @@ class Box(T)
 end
 
 b1 = Box(String).new "hello"
-b2 = Box(Int).new 1
+b2 = Box(Int32).new 1
 
 puts b1.contents.length
 puts b2.contents + 2
@@ -454,13 +464,13 @@ Now it compiles fine, and the graph shows two different Box types.
 
 This is a difference from Ruby. If you want this behaviour, you have to tell the compiler a class is generic.
 
-But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class? Now I want an Int Box". "In Ruby I was happier... I didn't need to do this...". Why not make every new instantiation of a class have their instance variables types be inferred as the program is written?
+But... why? Why let the programmer worry about this? Why let him have to tell the compiler "I want a different class for every type I give to the class? Now I want an Int32 Box". "In Ruby I was happier... I didn't need to do this...". Why not make every new instantiation of a class have their instance variables types be inferred as the program is written?
 
 The answer is that if every new instantiation of a class was different from every other instantiation, the type inference phase becomes exponential. You would have to wait a very, very, veeeeeeery long time for the program to compile (and believe us: we tried *hard* to make it fast).
 
 But there are good news. Think about the classes you write. Which of them always have instance variables of the same kind of classes? Which of them have instance variables of very different classes?
 
-Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; its age will be an Int; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
+Think of an ActiveRecord::Base class: its attributes always have the same kind of types. Think of a Person class: its name will be a String; its age will be an Int32; its address will be a String (or an Address object with some subclasses, but all of them an Address subtype).
 
 Now think of Box, Array, Hash and Set. These are container classes. They hold values, and later they give them back, and every time you use them they must preserve exactly the same type as the one you used to construct them, or the one you used to push values inside them. And they can have very different types each time you use them. These are our generic classes.
 
@@ -477,15 +487,15 @@ and have the compiler infer it to be a Box(String), so most of time the burden o
 Yet another good news is that arrays and hash literals have their types automatically inferred:
 
 ```ruby
-a = [1, 2, 3] # Gives an Array(Int)
-h = {a: 1}    # Gives a Hash(Symbol, Int)
+a = [1, 2, 3] # Gives an Array(Int32)
+h = {a: 1}    # Gives a Hash(Symbol, Int32)
 ```
 
 But when the literals are empty, or when you want to force the types, you have to do it manually:
 
 ```ruby
-a = [] of Int
-h = {} of Symbol => Int
+a = [] of Int32
+h = {} of Symbol => Int32
 ```
 
 Not a very big deal. Those are the only places where you'd have to specify a type.
@@ -502,7 +512,7 @@ Let's see a sample usage:
 
 ```ruby
 # Ask memory for ten ints and gives you a pointer to the first element.
-p = Pointer(Int).malloc(10)
+p = Pointer(Int32).malloc(10)
 
 # We are setting the first one to be 1.
 p.value = 1
@@ -518,7 +528,7 @@ Try it with ```-ll -O3``` and you will see the generated ll code does exactly th
 As in C, we can use the ```+``` operator to move accross the memory pointed by the pointer:
 
 ```ruby
-p = Pointer(Int).malloc(10)
+p = Pointer(Int32).malloc(10)
 p.value = 1
 (p + 1).value = 2
 
@@ -529,7 +539,7 @@ puts (p + 1).value
 But since malloc allocates an array of memory, we would like to treat it as such, and so [we defined a bunch of convenience methods](https://github.com/manastech/crystal/blob/master/std/pointer.cr) like ```[]``` and ```[]=```:
 
 ```ruby
-p = Pointer(Int).malloc(10)
+p = Pointer(Int32).malloc(10)
 p[0] = 1
 p[1] = 2
 
@@ -561,10 +571,10 @@ end
 Now we can use it like this:
 
 ```ruby
-a = FixedSizeArray(Int).new 10
+a = FixedSizeArray(Int32).new 10
 a[0] = 1
 
-b = FixedSizeArray(Double).new 10
+b = FixedSizeArray(Float64).new 10
 b[0] = 2.3
 ```
 
