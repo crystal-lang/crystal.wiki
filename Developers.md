@@ -1,5 +1,7 @@
 This page gives an overview of the compiler's code.
 
+Note: this is a bit outdated.
+
 ## Ruby and Crystal
 
 The main compiler is currently implemented in Ruby. The reason behind this is that later it'll be easier to port it to Crystal because the languages are very similar (albeit not the same).
