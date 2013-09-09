@@ -16,19 +16,25 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 
 ## Installation
 
-(Sorry, this instructions are only for Mac owners, but for Linux it should be similar. No Windows for now (or ever?))
+(Sorry, this instructions are only for Mac owners, but for Linux it should be similar. No Windows for now)
 
 * Get Ruby >= 1.9
 * Install LLVM 3.3 as a shared library:
 
-<pre>
-$ brew install llvm --shared
-</pre>
+In Mac OSX:
+
+``` 
+brew install llvm --with-clang
+```
+
+In Debian/Ubuntu (in other distributions this might be similar), read this: http://llvm.org/apt/
+
+In both cases, check that llvm tools like llc, and clang, have version 3.3. You can do `llc --version` and `clang --version` to find out.
 
 * Get the project: <code>git clone git://github.com/manastech/crystal.git</code>
-* ```cd``` to the project's directory
-* Execute: ```bundle```
-* Check if it works: ```bin/crystal -e 'puts "Hello!"'```. It should print "Hello!".
+* `cd` to the project's directory
+* Execute: `bundle`
+* Check if it works: `bin/crystal -e 'puts "Hello!"'`. It should print "Hello!".
 
 ## Hello World
 
