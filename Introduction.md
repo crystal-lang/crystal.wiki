@@ -24,7 +24,7 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 In Mac OSX:
 
 ``` 
-brew install llvm --with-clang
+brew install llvm33 --with-clang
 ```
 
 In Debian/Ubuntu (in other distributions this might be similar), read this: http://llvm.org/apt/
