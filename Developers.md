@@ -58,7 +58,7 @@ Files involved:
 
 This is where everything gets a type: class references are bound to class definitions, method calls are bound to method definitions and so on.
 
-The algorithm used is the [http://www.daimi.au.dk/~madst/tool/tool2004/papers/cartesian.pdf](Cartesian Product Algorithm) by Agesen.
+The algorithm used is the [Cartesian Product Algorithm](http://www.daimi.au.dk/~madst/tool/tool2004/papers/cartesian.pdf) by Agesen.
 
 Basically, you treat almost every AST node as a node in a directed graph.
 
