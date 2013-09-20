@@ -27,7 +27,19 @@ In Mac OSX:
 brew install llvm33 --with-clang
 ```
 
-In Debian/Ubuntu (in other distributions this might be similar), read this: http://llvm.org/apt/
+In Debian/Ubuntu (in other distributions this might be similar), read this: http://llvm.org/apt/ on how to add the repository for your release. And just install the llvm-3.3 package. Additionaly you'll need to install libunwind7-dev or libunwind8-dev it depends on your release. 
+
+```bash
+sudo apt-get install ruby1.9.3 build-essential git libpcre3-dev
+sudo apt-get install llvm-3.3
+sudo apt-get install libunwind7-dev # first try to apt-cache search libunwind, to figure out the exact name
+```
+
+In Arch Linux:
+
+```bash
+pacman -S ruby git llvm libunwind
+```
 
 In both cases, check that llvm tools like llc, and clang, have version 3.3. You can do `llc --version` and `clang --version` to find out.
 
