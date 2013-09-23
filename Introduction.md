@@ -23,6 +23,8 @@ _This guide is mainly intended for people who already know Ruby: it doesn't expl
 
 In Mac OSX:
 
+You'll need to install the Command Line Tools provided by XCode. Then:
+
 ``` 
 brew install llvm33 --with-clang
 ```
