@@ -29,6 +29,12 @@ You'll need to install the Command Line Tools provided by XCode. Then:
 brew install llvm33 --with-clang
 ```
 
+Or, to install a patched llvm that raises either Ruby or Crystal exceptions to make it easy to debug llvm code generation:
+
+```
+brew install --with-clang https://gist.github.com/waj/3967832/raw/llvm33.rb	
+```
+
 In Debian/Ubuntu (in other distributions this might be similar), read this: http://llvm.org/apt/ on how to add the repository for your release. And just install the llvm-3.3 package. Additionaly you'll need to install libunwind7-dev or libunwind8-dev it depends on your release. 
 
 ```bash
