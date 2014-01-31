@@ -1,12 +1,28 @@
 This page gives an overview of the compiler's code.
 
-Note: this is a bit outdated.
+Note: this may be a bit outdated.
+
+## Specs
+
+You can run all the specs with:
+
+``` bash
+bin/crystal --run spec/all_spec.cr
+```
+
+This will take somewhere around a minute or 2 to run.
+
+You can run an individual spec with:
+
+``` bash
+bin/crystal --run spec/std/string_spec.cr
+```
+
+These will generally take less than 1 second to run.
 
 ## Ruby and Crystal
 
-The main compiler is currently implemented in Ruby. The reason behind this is that later it'll be easier to port it to Crystal because the languages are very similar (albeit not the same).
-
-A new compiler is being written in Crystal but it is still in it's early stages of development.
+The main compiler was originally implemented in Ruby, but has now been ported to self-hosting Crystal.
 
 ## Directory structure
 
@@ -14,12 +30,11 @@ Each directory serves a purpose:
 
 * **bin**: contains two Ruby executables
   * crystal: the main compiler
-  * icr: (interactive crystal), a toy [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
-* **bootstrap**: the code for the alternative compiler, written in Crystal (still in baby stage)
-* **lib**: the code for the main compiler (written in Ruby)
-* **samples**: some sample programs, like Fibonacci, Mandelbrot and a simple http server
-* **spec**: tests for the main compiler
-* **std**: the standard library 
+  * icr: (interactive crystal), a toy [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (currently not available)
+* **src/compiler**: the code for the main compiler
+* **src**: code for the standard library
+* **samples**: some sample programs, like Fibonacci, Mandelbrot and a simple HTTP server
+* **spec**: tests for the main compiler and standard library
 
 ## The phases
 
