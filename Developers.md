@@ -20,6 +20,14 @@ bin/crystal --run spec/std/string_spec.cr
 
 These will generally take less than 1 second to run.
 
+## Recompiling
+
+To recompile the compiler:
+
+``` bash
+bin/crystal src/compiler/crystal.cr -o deps/crystal 
+```
+
 ## Ruby and Crystal
 
 The main compiler was originally implemented in Ruby, but has now been ported to self-hosting Crystal.
