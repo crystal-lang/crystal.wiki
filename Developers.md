@@ -36,9 +36,10 @@ The main compiler was originally implemented in Ruby, but has now been ported to
 
 Each directory serves a purpose:
 
-* **bin**: contains two Ruby executables
-  * crystal: the main compiler
+* **bin**: contains three Bash scripts
+  * crystal: wrapper script to launch the platform specific main compiler 
   * icr: (interactive crystal), a toy [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) (currently not available)
+  * release: a release script that builds and releases crystal for all platforms
 * **src/compiler**: the code for the main compiler
 * **src**: code for the standard library
 * **samples**: some sample programs, like Fibonacci, Mandelbrot and a simple HTTP server
