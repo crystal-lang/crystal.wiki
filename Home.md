@@ -1,1 +1,14 @@
 Welcome to the crystal wiki!
+
+# Wiki
+
+* [Introduction](Introduction) 
+* [Developers](Developers)
+
+# Website
+
+* [http://crystal-lang.org](http://crystal-lang.org)
+
+# Google Group
+
+* [Google Group](https://groups.google.com/forum/?fromgroups#!forum/crystal-lang)
