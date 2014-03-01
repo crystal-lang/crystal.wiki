@@ -16,3 +16,8 @@ Welcome to the crystal wiki!
 # IRC 
 
 * channel #crystal-lang at irc.freenode.net
+
+# Editor support
+
+* Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal)
+* Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
