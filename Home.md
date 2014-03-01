@@ -12,3 +12,7 @@ Welcome to the crystal wiki!
 # Google Group
 
 * [Google Group](https://groups.google.com/forum/?fromgroups#!forum/crystal-lang)
+
+# IRC 
+
+* channel #crystal-lang at irc.freenode.net
