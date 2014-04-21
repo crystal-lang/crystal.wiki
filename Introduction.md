@@ -216,7 +216,7 @@ a = 1
 a = "hello"
 ```
 
-Try generating a graph for that. You will see a graph with two variables, "a" and "a:1", where "a" points to Int32 and "b" points to String. This is because Crystal transforms your code to [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form).
+Try generating a graph for that. You will see a graph with two variables, "a" and "a:1", where "a" points to Int32 and "a:1" points to String. This is because Crystal transforms your code to [SSA](http://en.wikipedia.org/wiki/Static_single_assignment_form).
 
 So let's try this instead:
 
