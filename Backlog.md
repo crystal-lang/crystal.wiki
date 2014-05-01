@@ -14,8 +14,8 @@
 * Marcar funciones como void si su valor de retorno no se usa
 * <s>Return: en funciones que hacen yield y las cuales se invocan con un bloque</s>
 * <s>Break</s>
-* Next
-* Threads
+* <s>Next</s>
+* <s>Threads</s>
 * Primitivas de concurrencia
 * Iteradores lazy
 * Metaprogramación
