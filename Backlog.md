@@ -7,7 +7,7 @@
 * REPL
 * <s>Bindings a C: pointers a structs, a buffers, out, etc.</s>
 * Quedarse con bloques, closures
-* GC
+* <s>GC</s>
 * Alocar en el stack cuando sea posible
 * No usar puntero a puntero si no es necesario
 * Determinar si una variable de instancia es constante, para poder inlinearla
