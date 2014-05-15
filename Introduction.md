@@ -100,7 +100,7 @@ Second, type names in Crystal are capitalised.
 
 Third, C bindings use the ```fun``` keyword, not the ```def``` keyword, to make it clear that it's a function, not a method, that we are declaring.
 
-Finally, you can specify structs and typedefs in a lib declaration (like [here](https://github.com/manastech/crystal/blob/master/std/socket.cr) and [here](https://github.com/manastech/crystal/blob/master/std/file.cr), but we won't talk about this now... and we are still missing a way to define callbacks). 
+Finally, you can specify structs and typedefs in a lib declaration (like [here](https://github.com/manastech/crystal/blob/master/src/socket.cr) and [here](https://github.com/manastech/crystal/blob/master/src/file.cr), but we won't talk about this now... and we are still missing a way to define callbacks). 
 
 Then you can invoke it like so:
 
