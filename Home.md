@@ -1,10 +1,5 @@
 Welcome to the crystal wiki!
 
-# Wiki
-
-* [Introduction](Introduction) 
-* [Developers](Developers)
-
 # Website
 
 * [http://crystal-lang.org](http://crystal-lang.org)
