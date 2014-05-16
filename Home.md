@@ -16,3 +16,7 @@ Welcome to the crystal wiki!
 
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
+
+# Official Documentation
+
+* [http://crystal-lang.org/docs.html](http://crystal-lang.org/docs.html) (in progress)
