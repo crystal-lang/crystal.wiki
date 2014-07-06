@@ -6,7 +6,7 @@
 * Debugging
 * REPL
 * <s>Bindings a C: pointers a structs, a buffers, out, etc.</s>
-* Quedarse con bloques, closures
+* <s>Quedarse con bloques, closures</s>
 * <s>GC</s>
 * Alocar en el stack cuando sea posible
 * No usar puntero a puntero si no es necesario
@@ -18,5 +18,5 @@
 * <s>Threads</s>
 * Primitivas de concurrencia
 * Iteradores lazy
-* Metaprogramación
-* Fibers
+* <s>Metaprogramación</s>
+* <s>Fibers</s>
