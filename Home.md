@@ -19,4 +19,4 @@ Welcome to the crystal wiki!
 
 # Official Documentation
 
-* [http://crystal-lang.org/docs.html](http://crystal-lang.org/docs/) (in progress)
+* [http://crystal-lang.org/docs/](http://crystal-lang.org/docs/) (in progress)
