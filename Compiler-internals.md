@@ -33,4 +33,56 @@ Let's take a look at what [Program#infer_type(node)](https://github.com/manastec
 
 The first and most important thing it does is to create a [TypeVisitor](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L16) to traverse that AST node. This makes use of the [Visitor Pattern](http://en.wikipedia.org/wiki/Visitor_pattern), which is one that is heavily used across the compiler and it's one of the most useful ways to deal with an AST node in a generic way. Because of Crystal's multi-dispatch feature implementing the Visitor Pattern is very easy, as no manual [double-dispatch](http://en.wikipedia.org/wiki/Double_dispatch) is needed.
 
+The `TypeVisitor` does many things:
+
+* It declares types and methods
+* It binds AST nodes between each other to propagate type information
+* It analyzes variable types and their flow
+
+### Type and methods declaration
+
+When the user writes this:
+
+```crystal
+class Foo
+  class Bar
+  	def baz
+    	1
+  	end
+  end
+end
+```
+
+we want a `Foo` class to be declared (or reopened), a `Bar` class to be declared (or reopened) inside it, and a `baz` method inside it to be declared (or redefined).
+
+For this, the `TypeVisitor` has a [stack of types](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L61). The stack starts with a single element, `@mod`.
+
+Note: throughout the code the word `mod` will be a synonym of the `Program`, as it is the global **mod**ule that's always accessible. In some other cases `program` is used. The word `mod` comes from old times and we could change it now to `program`, only `mod` is very short and convenient.
+
+Back to the stack of types, the stack starts with the `Program`. That means that when a type is defined, it will be defined in that type (the Program). Then when processing the class' body, this new type is [pushed](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1307) to the stack so new types will be defined underneath it. After processing the class' body the stack is popped. You can see this in action in [visit(node : ClassDef](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1212). In that method there is a lot more code than just that, but it's mostly validations (for example: superclass mistmach, reopening a type as a module, namespace not found, etc), dealing with definition of generic types, running hooks ([inherited](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1309)).
+
+A similar process happens in other definitions: [Module](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1344), [Enum](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1344), [Lib](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1344), [Alias](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1380), [Include](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1395), [Extend](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L1407), [Def](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L465) and [Macro](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L491).
+
+### AST nodes binding
+
+To understand this section better we **highly** recommend you to read [this blog post](http://crystal-lang.org/2013/09/23/type-inference-part-1.html) and [this other one](http://crystal-lang.org/2014/04/27/type-inference-rules.html).
+
+In short, the whole type inference algorithm is based on binding AST nodes to each other. When you bind a node A to B, A's type gets B's type. If B's type changes, A's type changes as well. If A is bound to another node C, A's type will be the union of B's type and C's type.
+
+Every ASTNode has a [bind_to](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L39) method to bind itself to one or more nodes. When you bind a node A to a node B, B is added to A's [dependencies](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L58) and at the same time [B is added A as an observer](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L42). The result is that A's dependencies will be [B], and B's observers will be [A].
+
+After a node is bound to others, its type is recomputed by doing a [type merge of the dependencies' types](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L65). How types are merged is explained in the appendix. After the new type is computed it is [propagated](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L72) to [suscribed observers](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L114) by invoking their [update](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L115) method. The [update](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L121) method does or more or less the same thing: compute the [new type based on the dependencies](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L127), only this information is not yet propagated. The node is marked as [dirty](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L134) and after all observers are updated [propagate](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/ast.cr#L117) is invoked on them. This makes the propagation happen in small steps, preventing extra propagations.
+
+Note: the above code is in the `semantic/ast.cr` file. There's also `syntax/ast.cr`, which defines the AST nodes and their properties. Everything under the `semantic` directory has something to do with the semantic stage, and it can (and does, a lot) reopen AST nodes to add more funcionality. This allows grouping funcionality in different files without having a huge `ast.cr` file with all the funcionality mixed.
+
+Where is `bind_to` used? Let's see what happens when you write something like this:
+
+```crystal
+a = 1
+```
+
+This is an Assign node, so the `TypeVisitor` will [visit](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L326) it. Since the target (the left-hand side) is a Var, [this method](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L331) will be invoked. First, [the value is visited](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L334). In this case it's a [NumberLiteral](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L2740). Assigning a type to a NumberLiteral is easy: if it's an Int32 literal [the type will be Int32](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L2744). These types are well known, already defined (as we saw before) and accessed via the `mod` variable, which is the always-present Program. This is one of the few cases where bindings are not used. Other cases are [Nil](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L2733), [Bool](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L2737), [Char](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L2757) and other primitive types.
+
+Going back to the [type_assign](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L331) method we can see that (amongst many other things) [the target is effectively bound to the value](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L339). [The node is also bound to the value](https://github.com/manastech/crystal/blob/76aa6556805f26dda30ec20686970ea8846f7cec/src/compiler/crystal/semantic/type_inference.cr#L340) because the Assign's node type is that of the value.
+
 **To be continued...**
