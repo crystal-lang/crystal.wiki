@@ -1,5 +1,3 @@
-# Compiler internals
-
 Here we explain how the compiler works. We link to the relevant code whenever possible, but since code changes we will use [this version](https://github.com/manastech/crystal/tree/76aa6556805f26dda30ec20686970ea8846f7cec), which is a recent one and where later changes have a low impact on the general algorithm.
 
 
