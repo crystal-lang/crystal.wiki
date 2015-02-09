@@ -11,7 +11,7 @@ deps do
 end
 ```
 
-This will instruct `crystal deps install` to pull the github repo "manastech/crystal" to `libs/mtfrank` and "manastech/crystal_redis" to `libs/redis`.  `crystal deps` actively removes crystal[-\_] prefixes and [-\_]crystal suffixes.
+This will instruct `crystal deps install` to clone the github repo "manastech/crystal" to `libs/mtfrank` and "manastech/crystal_redis" to `libs/redis`.  `crystal deps` actively removes crystal[-\_] prefixes and [-\_]crystal suffixes.
 
 You would then be able to require these libs in your project like:
 
