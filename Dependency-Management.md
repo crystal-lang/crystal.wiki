@@ -13,6 +13,13 @@ end
 
 This will instruct `crystal deps install` to pull the github repo "manastech/crystal" to `libs/mtfrank` and "manastech/crystal_redis" to `libs/redis`.  `crystal deps` actively removes crystal[-\_] prefixes and [-\_]crystal suffixes.
 
+You would then be able to include this libs in your project like:
+
+```
+require "mtfrank/frank"
+require "redis"
+```
+
 Path dependencies are also valid.  For example:
 
 `  path "~/working/crystal-oauth"`
