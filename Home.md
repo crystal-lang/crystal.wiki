@@ -14,6 +14,7 @@ Welcome to the crystal wiki!
 
 # Editor support
 
+* Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
 
