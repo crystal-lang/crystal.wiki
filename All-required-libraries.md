@@ -1,0 +1,31 @@
+This is a list of known required libraries needed to run Crystal's specs.
+
+## Ubuntu
+
+```
+sudo apt-get install libbsd-dev
+sudo apt-get install libedit-dev
+sudo apt-get install libevent-core-2.0-5
+sudo apt-get install libevent-extra-2.0-5
+sudo apt-get install libevent-openssl-2.0-5
+sudo apt-get install libevent-pthreads-2.0-5
+sudo apt-get install libevent-dev
+sudo apt-get install libgc-dev
+sudo apt-get install libpcl1
+sudo apt-get install libpcl1-dev
+sudo apt-get install libunwind8
+sudo apt-get install libunwind8-dev
+sudo apt-get install libgmpxx4ldbl
+sudo apt-get install libgmp-dev
+sudo apt-get install libxml2-dev
+```
+
+## Mac OSX (with homebrew)
+
+```
+brew install libevent
+brew install bdw-gc
+brew install libpcl 
+brew install gmp
+brew install libxml2
+```
