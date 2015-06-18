@@ -20,6 +20,8 @@ sudo apt-get install libgmp-dev
 sudo apt-get install libxml2-dev
 ```
 
+You will also need LLVM >= 3.5
+
 ## Mac OSX (with homebrew)
 
 ```
@@ -28,4 +30,6 @@ brew install bdw-gc
 brew install libpcl 
 brew install gmp
 brew install libxml2
+brew install llvm
+brew link llvm --force
 ```
