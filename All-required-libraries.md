@@ -26,6 +26,7 @@ You will also need LLVM >= 3.5
 
 ```
 brew install libevent
+brew install libyaml
 brew install bdw-gc
 brew install libpcl 
 brew install gmp
