@@ -22,6 +22,18 @@ sudo apt-get install libxml2-dev
 
 You will also need LLVM >= 3.5
 
+## Fedora
+
+```
+sudo dnf install -y libxml2-devel
+sudo dnf install -y gmp-devel
+sudo dnf install -y libevent-devel
+sudo dnf install -y pcl-devel
+sudo dnf install -y pcllib-devel
+sudo dnf install -y gc-devel
+sudo dnf install -y libunwind-devel
+sudo dnf install -y libbsd-devel
+```
 ## Mac OSX (with homebrew)
 
 ```
