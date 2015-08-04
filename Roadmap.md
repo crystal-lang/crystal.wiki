@@ -30,7 +30,7 @@ Stuff that has to do with where and how Crystal runs.
 - [x] [Fix wrong assumptions about C types](https://github.com/manastech/crystal/issues/823)
 - [x] Fix broken specs (BigInt, etc.)
 - [x] Add to [omnibus](https://github.com/manastech/omnibus-crystal)
-- [ ] Add Vagrant config
+- [x] Add Vagrant config
 - [ ] Find out a way to automatically run specs for 32 bits (travis doesn't support it)
 
 ## Tools
