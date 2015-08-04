@@ -27,10 +27,10 @@ Stuff that has to do with where and how Crystal runs.
 
 ### 32-bits support
 
-- [ ] [Fix wrong assumptions about C types](https://github.com/manastech/crystal/issues/823)
-- [ ] Fix broken specs (BigInt, etc.)
+- [x] [Fix wrong assumptions about C types](https://github.com/manastech/crystal/issues/823)
+- [x] Fix broken specs (BigInt, etc.)
+- [x] Add to [omnibus](https://github.com/manastech/omnibus-crystal)
 - [ ] Fix fibers/scheduler
-- [ ] Add to [omnibus](https://github.com/manastech/omnibus-crystal)
 - [ ] Add Vagrant config
 - [ ] Find out a way to automatically run specs for 32 bits (travis doesn't support it)
 
