@@ -10,3 +10,13 @@ Apart from the "Crystal has Ruby-inspired syntax" reason, there are more reasons
 1. Assuming one day we have a REPL, in which you tend to write code quickly, it's tedious and bug-prone to match indentation, because whitespace is basically invisible.
 
 Because of all the above reasons, know that the `end` keyword is here forever: there's no point in trying to suggest changing the language to an indentation-based one.
+
+## Why don't you add syntax for XYZ?
+
+Before suggesting syntax additions, ask this question:
+
+* Can it be currently done with the current syntax?
+
+If the answer is "yes", there's probably no need to add new syntax for something that can be already done. Adding syntax means we have to be sure it doesn't conflict with the existing syntax. all users will have to learn something new, and it needs to be documented.
+
+Maybe the current syntax is long to write or involves a couple of composed methods, but we should favor method composition instead of specific rules for specific problems.
