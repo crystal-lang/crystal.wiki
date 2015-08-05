@@ -72,10 +72,10 @@ This argless version also executes `crystal deps`, so that doing `crystal build/
 ### Docs generator
 
 - [ ] Improve the docs viewer
-  - [ ] Don't use HTML frames
   - [ ] Nicer style
   - [ ] Allow searching
   - [ ] Show inherited methods from superclasses and included modules
+  - [ ] (optional) Don't use HTML frames because they are [deprecated/discouraged](https://html.spec.whatwg.org/multipage/obsolete.html)
 - [ ] Support inter-linking between docs (we can start with http://www.docrystal.org/)
 - [ ] Allow specifying a different README for the docs (so that we can, for example, have a better intro for the standard library)
 
