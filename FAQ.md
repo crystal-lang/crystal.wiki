@@ -20,3 +20,85 @@ Before suggesting syntax additions, ask this question:
 If the answer is "yes", there's probably no need to add new syntax for something that can be already done. Adding syntax means we have to be sure it doesn't conflict with the existing syntax. all users will have to learn something new, and it needs to be documented.
 
 Maybe the current syntax is long to write or involves a couple of composed methods, but we should favor method composition instead of specific rules for specific problems.
+
+## Why trailing while/until is not supported, unlike Ruby?
+
+In Ruby a trailing `while` comes in two flavors:
+
+```ruby
+# This one first checks <condition> and then executes <code>
+<code> while <condition>
+
+# This one first executes <code> and then checks <condition>
+begin
+  <code>
+end while <condition>
+```
+
+We find this logic confusing, and even [Matz regrets](http://blade.nagaokaut.ac.jp/cgi-bin/scat.rb/ruby/ruby-core/6745) it.
+
+We had four options:
+
+1. Keep the same semantic as Ruby.
+1. Unify the semantic of both constructs.
+1. Disallow the second construct (which Matz seems to regret)
+1. Disallow both constructs.
+
+We didn't want Option 1 because that would be to keep a mistake.
+
+Option 2 is the worst choice because it will be surprising for those who come from Ruby: their code will compile fine but behave in a different way.
+
+Option 3 sounds good, but for someone learning Crystal without previous Ruby experience, we think it might be confusing. Imagine you don't know Ruby's semantic and you see this:
+
+```crystal
+<code> if <condition>
+```
+
+Here, it doesn't make sense to execute `<code>` without first checking `<condition>`. However, if we change the `if` to a `while`:
+
+```crystal
+<code> while <condition>
+```
+
+there are now two possibilities: execute `<code>` and then check the `<condition>` (in a loop), or check the `<condition>` and then execute `<code>` (in a loop). And `<code>` comes before `<condition>`, so you might consider that possibility.
+
+So, to remove all ambiguity, so that programmers don't have to stop thinking about what happens first, we decided to go with Option 4.
+
+You can always replace this:
+
+```ruby
+# Ruby
+<code> while <condition>
+```
+
+with this:
+
+```crystal
+# Crystal and Ruby
+while <condition>
+  <code> 
+end
+```
+
+and this:
+
+```ruby
+# Ruby
+begin
+  <code>
+end while <condition>
+```
+
+with this:
+
+```crystal
+# Crystal and Ruby
+loop do
+  <code> 
+  break if <condition>
+end
+```
+
+`while` is used much less frequently than `if`, so we think this is the correct choice.
+
+As a bonus, the compiler's code and logic becomes simpler, because there's only one mode of operation for `while`, and there are less things to learn.
