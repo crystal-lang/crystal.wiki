@@ -15,7 +15,11 @@ Stuff that has to do with the language syntax, semantic and runtime.
 - [ ] Add concurrency primitives like `WorkGroup`
 - [ ] Implement context switch in assembly
   - [ ] For 32 bits
-  - [ ] For 64 bits 
+  - [ ] For 64 bits
+
+### Handle stack overflows
+
+- [ ] Stack overflows should be detected and shown (https://github.com/manastech/crystal/issues/271)
 
 ### Process execution
 
