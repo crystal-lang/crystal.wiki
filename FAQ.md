@@ -95,7 +95,7 @@ with this:
 # Crystal and Ruby
 loop do
   <code> 
-  break if <condition>
+  break unless <condition>
 end
 ```
 
