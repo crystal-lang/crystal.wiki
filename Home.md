@@ -17,6 +17,7 @@ Welcome to the crystal wiki!
 * Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
+* Emacs: [emacs-crystal-mode](https://github.com/jpellerin/emacs-crystal-mode)
 
 # Official Documentation
 
