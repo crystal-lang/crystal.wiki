@@ -23,7 +23,7 @@ Stuff that has to do with the language syntax, semantic and runtime.
 
 ### Process execution
 
-- [ ] Decide how to execute external processes (`Process.run`). There are already [three](https://github.com/manastech/crystal/pull/984) [different](https://github.com/manastech/crystal/pull/382) [pull requests](https://github.com/manastech/crystal/pull/379) about this.
+- [x] Decide how to execute external processes (`Process.run`). There are already [three](https://github.com/manastech/crystal/pull/984) [different](https://github.com/manastech/crystal/pull/382) [pull requests](https://github.com/manastech/crystal/pull/379) about this.
 
 ## Platform
 
