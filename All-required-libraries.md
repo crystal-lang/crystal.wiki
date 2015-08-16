@@ -2,6 +2,8 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 ## Ubuntu
 
+You will need **LLVM >= 3.5** and also:
+
 ```
 sudo apt-get install libbsd-dev
 sudo apt-get install libedit-dev
@@ -19,8 +21,6 @@ sudo apt-get install libgmpxx4ldbl
 sudo apt-get install libgmp-dev
 sudo apt-get install libxml2-dev
 ```
-
-You will also need LLVM >= 3.5
 
 ## Fedora
 
