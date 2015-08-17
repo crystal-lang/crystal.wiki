@@ -20,6 +20,7 @@ sudo apt-get install libunwind8-dev
 sudo apt-get install libgmpxx4ldbl
 sudo apt-get install libgmp-dev
 sudo apt-get install libxml2-dev
+sudo apt-get install libyaml-dev
 ```
 
 ## Fedora
