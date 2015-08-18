@@ -10,7 +10,7 @@ Stuff that has to do with the language syntax, semantic and runtime.
 
 - [ ] [Define how to do channel select](https://github.com/manastech/crystal/issues/688)
 - [ ] Fix/check `IO.select`
-- [ ] Fix/check `Process.run`
+- [ ] Fix/check `Process.run` (waitpid must not block)
 - [ ] Run fibers on multiple threads, with a single IO loop and job stealing
 - [ ] Add concurrency primitives like `WorkGroup`
 - [ ] Implement context switch in assembly
