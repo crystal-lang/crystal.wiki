@@ -21,6 +21,7 @@ sudo apt-get install libgmpxx4ldbl
 sudo apt-get install libgmp-dev
 sudo apt-get install libxml2-dev
 sudo apt-get install libyaml-dev
+sudo apt-get install readline-dev
 ```
 
 ## Fedora
