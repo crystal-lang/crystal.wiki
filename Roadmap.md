@@ -35,7 +35,7 @@ Stuff that has to do with where and how Crystal runs.
 - [x] Fix broken specs (BigInt, etc.)
 - [x] Add to [omnibus](https://github.com/manastech/omnibus-crystal)
 - [x] Add Vagrant config
-- [ ] Find out a way to automatically run specs for 32 bits (travis doesn't support it)
+- [x] Find out a way to automatically run specs for 32 bits (travis doesn't support it)
 
 ## Tools
 
