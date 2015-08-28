@@ -35,7 +35,26 @@ sudo dnf install -y pcllib-devel
 sudo dnf install -y gc-devel
 sudo dnf install -y libunwind-devel
 sudo dnf install -y libbsd-devel
+sudo dnf install -y libyaml-devel
+sudo dnf install -y readline-devel
+sudo dnf install -y libedit-devel
+sudo dnf install -y llvm-static
 ```
+
+You will also need a version of the library GC compiled from source because of [this](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c) commit:
+
+```
+git clone git://github.com/ivmai/bdwgc.git
+cd bdwgc
+git clone git://github.com/ivmai/libatomic_ops.git
+autoreconf -vif
+automake --add-missing
+./configure
+make
+make check
+sudo make install
+```
+
 ## Mac OSX (with homebrew)
 
 ```
