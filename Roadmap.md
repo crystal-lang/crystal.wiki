@@ -41,7 +41,7 @@ Stuff that has to do with where and how Crystal runs.
 
 Built-in tools integrated to the `crystal` command.
 
-### Package manager
+### [Package manager](https://github.com/manastech/crystal/issues/1357)
 
 Crystal will provide a built-in package manager. We really want this to be the **only** package manager so it's easier to build a collaborative community.
 
