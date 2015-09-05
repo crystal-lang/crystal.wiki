@@ -27,18 +27,7 @@ sudo apt-get install readline-dev
 ## Fedora
 
 ```
-sudo dnf install -y libxml2-devel
-sudo dnf install -y gmp-devel
-sudo dnf install -y libevent-devel
-sudo dnf install -y pcl-devel
-sudo dnf install -y pcllib-devel
-sudo dnf install -y gc-devel
-sudo dnf install -y libunwind-devel
-sudo dnf install -y libbsd-devel
-sudo dnf install -y libyaml-devel
-sudo dnf install -y readline-devel
-sudo dnf install -y libedit-devel
-sudo dnf install -y llvm-static
+sudo dnf -y install libxml2-devel gmp-devel libevent-devel pcl-devel pcllib-devel gc-devel libunwind-devel libbsd-devel libyaml-devel readline-devel libedit-devel llvm-static
 ```
 
 You will also need a version of the library GC compiled from source because of [this](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c) commit:
