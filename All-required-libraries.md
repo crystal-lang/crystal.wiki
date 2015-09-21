@@ -16,7 +16,6 @@ sudo apt-get install \
   libgc-dev \
   libgmp-dev \
   libgmpxx4ldbl \
-  libpcl1 \
   libpcl1-dev \
   libxml2-dev \
   libyaml-dev \
