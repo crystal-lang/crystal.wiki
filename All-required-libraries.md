@@ -17,6 +17,7 @@ sudo apt-get install \
   libgmp-dev \
   libgmpxx4ldbl \
   libpcl1-dev \
+  libssl-dev \
   libxml2-dev \
   libyaml-dev \
   readline-dev
@@ -34,6 +35,7 @@ sudo dnf -y install \
   libxml2-devel \
   libyaml-devel \
   llvm-static \
+  openssl-devel \
   pcl-devel \
   pcllib-devel \
   readline-devel
