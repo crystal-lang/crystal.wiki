@@ -18,8 +18,6 @@ sudo apt-get install \
   libgmpxx4ldbl \
   libpcl1 \
   libpcl1-dev \
-  libunwind8 \
-  libunwind8-dev \
   libxml2-dev \
   libyaml-dev \
   readline-dev
@@ -34,7 +32,6 @@ sudo dnf -y install \
   libbsd-devel \
   libedit-devel \
   libevent-devel \
-  libunwind-devel \
   libxml2-devel \
   libyaml-devel \
   llvm-static \
