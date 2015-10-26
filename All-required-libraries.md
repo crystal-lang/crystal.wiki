@@ -20,7 +20,7 @@ sudo apt-get install \
   libssl-dev \
   libxml2-dev \
   libyaml-dev \
-  readline-dev
+  libreadline-dev
 ```
 
 ## Fedora
