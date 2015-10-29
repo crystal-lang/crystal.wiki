@@ -2,7 +2,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 ## Ubuntu
 
-You will need **LLVM >= 3.5** and also:
+You will need **LLVM >= 3.5, < 3.7** (see [#1614](https://github.com/manastech/crystal/issues/1614)) and also:
 
 ```
 sudo apt-get install \
