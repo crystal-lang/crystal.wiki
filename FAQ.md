@@ -115,3 +115,11 @@ end
 is ambiguous: is `String` an argument type restriction, or the method's return type? Even if we always associate to the left, it's confusing because one usually scans past the last colon to check the return type, and here you can't do that.
 
 The second reason is that it makes `def`s have a single, unified style across a project, and between projects. In our experience leaving the parentheses off leads to some discussions between members of a project. These discussions disappear if there is only one way to do it.
+
+## Why are aliases discouraged?
+
+Ruby has many aliases: `length`, `size` and `count` for Array, Hash, String and Enumerable. There's also `map`/`collect`, `find`/`detect`, `select`/`find_all`, etc. In our opinion, this is bad:
+* Having more than one way to do a single thing implies learning more: you have to know all of the aliases to potentially understand code, because someone else might use an alias you don't use.
+* If you want to implement a type similar to Array, you have to define all of the aliases for someone's code to work. In Crystal, where implementing efficient containers is possible (in Ruby too, but you probably have to do it in C), this is very important to make it easy to do this.
+* In a dynamically typed language, that alias definition must exist in memory for no real reason. In a statically typed language that alias must exist somewhere, slowing down (a bit) the semantic and codegen phase, and ending with a (slightly) bigger executable.
+* It opens up the door for useless discussion: should `length` be preferred over `count`?
