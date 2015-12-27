@@ -102,3 +102,16 @@ end
 `while` is used much less frequently than `if`, so we think this is the correct choice.
 
 As a bonus, the compiler's code and logic becomes simpler, because there's only one mode of operation for `while`, and there are less things to learn.
+
+## Why are parentheses mandatory for `def` arguments?
+
+The main reason is that this:
+
+```crystal
+def method arg : String
+end
+```
+
+is ambiguous: is `String` an argument type restriction, or the method's return type? Even if we always associate to the left, it's confusing because one usually scans past the last colon to check the return type, and here you can't do that.
+
+The second reason is that it makes `def`s have a single, unified style across a project, and between projects. In our experience leaving the parentheses off leads to some discussions between members of a project. These discussions disappear if there is only one way to do it.
