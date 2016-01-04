@@ -2,7 +2,7 @@
 
 Apart from the "Crystal has Ruby-inspired syntax" reason, there are more reasons:
 
-1. If you copy and paste a snippet of code, you have to manually re-indent the code for it to work. This slows you down if you just wanted to do a quick test.
+1. If you copy and paste a snippet of code, you have to manually re-indent the code for it to work. This slows you down if you just wanted to do a quick test. And, since Crystal has a built-in formatter, it can re-indent the code automatically for you.
 1. If you want to comment some code, for example comment an `if` condition, you have to re-indent its body. Later you want to uncomment the `if` and you'll need to re-indent the body. This slows you down and it's cumbersome.
 1. Macros become harder to write. Consider the [json_mapping](https://github.com/manastech/crystal/blob/a6c204bb91ae8f9327d7b2b3ebcd9fb7a51aabeb/src/json/mapping.cr#L58-L143) macro. It defines `def`s, uses `case ... when ... else ... end` without having to bother whether the generated code will be indented. Without `end`, the user would have to correctly indent the lines that would be generated.
 1. If you want a template language like ERB or ECR for a language that doesn't care about whitespace, you'll have to put those `end` to signal where conditions/loops/blocks end.
