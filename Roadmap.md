@@ -10,12 +10,12 @@ Stuff that has to do with the language syntax, semantic and runtime.
 
 - [ ] [Define how to do channel select](https://github.com/manastech/crystal/issues/688)
 - [ ] Fix/check `IO.select`
-- [ ] Fix/check `Process.run` (waitpid must not block)
+- [x] Fix/check `Process.run` (waitpid must not block)
 - [ ] Run fibers on multiple threads, with a single IO loop and job stealing
 - [ ] Add concurrency primitives like `WorkGroup`
-- [ ] Implement context switch in assembly
-  - [ ] For 32 bits
-  - [ ] For 64 bits
+- [x] Implement context switch in assembly
+  - [x] For 32 bits
+  - [x] For 64 bits
 
 ### Handle stack overflows
 
@@ -75,11 +75,11 @@ This argless version also executes `crystal deps`, so that doing `crystal build/
 
 ### Docs generator
 
-- [ ] Improve the docs viewer
+- [x] Improve the docs viewer
   - [x] Nicer style
   - [x] Allow searching types
-  - [ ] Allow searching methods
-  - [ ] Show inherited methods from superclasses and included modules
+  - [x] Allow searching methods
+  - [x] Show inherited methods from superclasses and included modules
   - [x] Don't use HTML frames because they are [deprecated/discouraged](https://html.spec.whatwg.org/multipage/obsolete.html) (optional) 
 - [ ] Support inter-linking between docs (we can start with http://www.docrystal.org/)
 - [ ] Allow specifying a different README for the docs (so that we can, for example, have a better intro for the standard library)
@@ -94,14 +94,14 @@ Stuff provided by the standard library. If you wish to tackle some of these, ple
 
 Some types listed here might already exist but have incomplete functionality, or must be reviewed (we might need to mark this in the code somehow, similar to how, for example, Rust does it.)
 
-- [ ] zlib (integrate [@datanoise's](https://github.com/datanoise/zlib.cr), eventually)
+- [x] zlib (integrate [@datanoise's](https://github.com/datanoise/zlib.cr), eventually)
 - [ ] openssl (integrate [@datanoise's](https://github.com/datanoise/openssl.cr), eventually)
 - [ ] File
 - [ ] FileUtils
-- [ ] IO timeout
+- [x] IO timeout
 - [ ] Encoding support
-- [ ] HTTP::Client streaming
-- [ ] HTTP::Server streaming
+- [x] HTTP::Client streaming
+- [x] HTTP::Server streaming
 - [ ] WebSocket
 - [ ] Time
 - [ ] TimeSpan
@@ -113,5 +113,5 @@ Some types listed here might already exist but have incomplete functionality, or
 - [ ] DB interface
 - [ ] Random interface
 - [ ] SecureRandom
-- [ ] JSON
+- [x] JSON
 - [ ] XML
