@@ -58,6 +58,7 @@ sudo make install
 ## Mac OSX (with homebrew)
 
 ```
+xcode-select --install
 brew install \
   bdw-gc \
   gmp \
