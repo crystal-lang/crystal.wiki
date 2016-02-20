@@ -99,7 +99,7 @@ Some types listed here might already exist but have incomplete functionality, or
 - [ ] File
 - [ ] FileUtils
 - [x] IO timeout
-- [ ] Encoding support
+- [x] Encoding support
 - [x] HTTP::Client streaming
 - [x] HTTP::Server streaming
 - [ ] WebSocket
