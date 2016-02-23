@@ -1,8 +1,24 @@
 This is a list of known required libraries needed to run Crystal's specs.
 
-## Ubuntu
+## Linux
 
-You will need **LLVM >= 3.5, < 3.7** (see [#1614](https://github.com/manastech/crystal/issues/1614)) and also:
+You will need **LLVM >= 3.5, < 3.7** (see [#1614](https://github.com/manastech/crystal/issues/1614)).
+
+You will also need a version of the [BOEHM GC](http://www.hboehm.info/gc/) library compiled from source because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c):
+
+```
+git clone git://github.com/ivmai/bdwgc.git
+cd bdwgc
+git clone git://github.com/ivmai/libatomic_ops.git
+autoreconf -vif
+automake --add-missing
+./configure
+make
+make check
+sudo make install
+```
+
+### Ubuntu
 
 ```
 sudo apt-get install \
@@ -13,7 +29,6 @@ sudo apt-get install \
   libevent-extra-2.0-5 \
   libevent-openssl-2.0-5 \
   libevent-pthreads-2.0-5 \
-  libgc-dev \
   libgmp-dev \
   libgmpxx4ldbl \
   libpcl1-dev \
@@ -23,7 +38,7 @@ sudo apt-get install \
   libreadline-dev
 ```
 
-## Fedora
+### Fedora
 
 ```
 sudo dnf -y install \
@@ -39,20 +54,6 @@ sudo dnf -y install \
   pcl-devel \
   pcllib-devel \
   readline-devel
-```
-
-You will also need a version of the library GC compiled from source because of [this](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c) commit:
-
-```
-git clone git://github.com/ivmai/bdwgc.git
-cd bdwgc
-git clone git://github.com/ivmai/libatomic_ops.git
-autoreconf -vif
-automake --add-missing
-./configure
-make
-make check
-sudo make install
 ```
 
 ## Mac OSX (with homebrew)
