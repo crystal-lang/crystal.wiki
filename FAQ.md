@@ -1,3 +1,13 @@
+## Why isn't there Windows support?
+
+Windows support will eventually come. The reasons it's not currently supported are:
+
+1. Windows APIs are different than linux/mac, which are mostly POSIX-compliant.
+2. None of the core developers use Windows so there's no "dog-fooding" need for it. Core developers use mac/linux, either as desktop machines or servers.
+3. Travis doesn't support Windows, so even if we add basic support for it, if the language and standard library continue evolving and we don't have a reliable way to test that Windows support doesn't break then it's not of much use.
+
+We repeat: Windows support will definitely come in the future, but right now it's more likely to come in the form of a PR contributed to the project.
+
 ## Why isn't the language indentation based?
 
 Apart from the "Crystal has Ruby-inspired syntax" reason, there are more reasons:
