@@ -22,3 +22,8 @@ Welcome to the crystal wiki!
 # Official Documentation
 
 * [http://crystal-lang.org/docs/](http://crystal-lang.org/docs/) (in progress)
+
+# CI integrations
+
+* [Travis](https://docs.travis-ci.com/user/languages/crystal/)
+* [CircleCI](https://gist.github.com/mverzilli/2e078b58a3a48b084beda385e8d5a9a3)
