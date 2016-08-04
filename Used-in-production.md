@@ -3,3 +3,7 @@ Crystal is still changing and growing rapidly. Here we collect the brave folk th
 #### Gaming
 
 * [Neopoly GmbH](https://www.neopoly.de) - Online games and services.
+
+#### Software Development
+
+* [Manas](http://manas.com.ar) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
