@@ -31,6 +31,18 @@ If the answer is "yes", there's probably no need to add new syntax for something
 
 Maybe the current syntax is long to write or involves a couple of composed methods, but we should favor method composition instead of specific rules for specific problems.
 
+## Language X has feature Y. Why don't you have such feature?
+
+If language X is not similar to Crystal (for example, language X has no mutable data, or is purely functional) then chances are that feature Y exists in language X because without it programming would be tedious or maybe impossible. In this case chances of adding Y to Crystal are null.
+
+Some examples:
+* Making the GC optional: impossible, the whole language needs to change.
+* Making all data immutable by default: impossible, the whole language and standard library needs to change.
+* Adding Elixir's pipe operator (`|>`): in OOP languages we have methods and `self`. See [#1388](https://github.com/crystal-lang/crystal/issues/1388).
+* Adding Elixir/Erlang guards: not really needed, use `if`, `is_a?` or type restrictions.
+
+Please don't insist on these things because they will never, ever happen.
+
 ## Why trailing while/until is not supported, unlike Ruby?
 
 In Ruby a trailing `while` comes in two flavors:
