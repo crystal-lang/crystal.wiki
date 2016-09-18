@@ -4,7 +4,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 You will need LLVM 3.5, 3.6 or 3.8 (3.7 is not supported)
 
-You will also need a version of the [BOEHM GC](http://www.hboehm.info/gc/) library compiled from source because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c):
+You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c). You may install the latest master:
 
 ```
 git clone git://github.com/ivmai/bdwgc.git
@@ -31,7 +31,6 @@ sudo apt-get install \
   libevent-pthreads-2.0-5 \
   libgmp-dev \
   libgmpxx4ldbl \
-  libpcl1-dev \
   libssl-dev \
   libxml2-dev \
   libyaml-dev \
@@ -42,7 +41,6 @@ sudo apt-get install \
 
 ```
 sudo dnf -y install \
-  gc-devel \
   gmp-devel \
   libbsd-devel \
   libedit-devel \
@@ -51,8 +49,6 @@ sudo dnf -y install \
   libyaml-devel \
   llvm-static \
   openssl-devel \
-  pcl-devel \
-  pcllib-devel \
   readline-devel
 ```
 
@@ -64,7 +60,6 @@ brew install \
   bdw-gc \
   gmp \
   libevent \
-  libpcl \
   libxml2 \
   libyaml \
   llvm
