@@ -2,7 +2,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 ## Linux
 
-You will need LLVM 3.5, 3.6 or 3.8 (3.7 is not supported)
+You will need LLVM 3.5, 3.6, 3.8 or 3.9 (3.7 is not supported)
 
 You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c). You may install the latest master:
 
