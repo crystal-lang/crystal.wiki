@@ -1,15 +1,16 @@
 This is a list of known required libraries needed to run Crystal's specs.
 
-## Linux
+## General
 
 You will need LLVM 3.5, 3.6, 3.8 or 3.9 (3.7 is not supported)
 
-You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c). You may install the latest master:
+You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c). 
+If your distro does not have a package, one way is to install the latest master (you may need autoreconf, automake, libtool, make, g++ and diff packages):
 
 ```
-git clone git://github.com/ivmai/bdwgc.git
+git clone https://github.com/ivmai/bdwgc.git
 cd bdwgc
-git clone git://github.com/ivmai/libatomic_ops.git
+git clone https://github.com/ivmai/libatomic_ops.git
 autoreconf -vif
 automake --add-missing
 ./configure
@@ -17,6 +18,13 @@ make
 make check
 sudo make install
 ```
+
+### Cygwin
+
+On cygwin, make sure to install and run pkg-config once before autoreconf to avoid "syntax error near unexpected token ATOMIC_OPS"
+Also, install libatomic_ops-dev package instead of git cloning it inline, as above, as there is some problem with its configure and line endings.
+
+Also install other dependency libraries from setup.exe as needed.
 
 ### Ubuntu
 
