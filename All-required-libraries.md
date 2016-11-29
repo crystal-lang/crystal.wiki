@@ -19,12 +19,14 @@ make check
 sudo make install
 ```
 
+To build crystal, a requisite is to have a working version of crystal itself also previously installed, see one of the non "from sources" option or use [cross compilation](https://crystal-lang.org/docs/syntax_and_semantics/cross-compilation.html) to bootstrap a compiler for that OS.
+
 ### Cygwin
 
 On cygwin, make sure to install and run pkg-config once before autoreconf to avoid "syntax error near unexpected token ATOMIC_OPS"
 Also, install libatomic_ops-dev package instead of git cloning it inline, as above, as there is some problem with its configure and line endings.
 
-Also install other dependency libraries from setup.exe as needed.
+Also install other dependency libraries from setup.exe as needed.  Cygwin is a work in progress please update this space if you get it to work there.
 
 ### Ubuntu
 
