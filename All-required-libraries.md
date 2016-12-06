@@ -40,7 +40,8 @@ sudo apt-get install \
   libreadline-dev \
   automake \
   libtool \
-  git
+  git \
+  llvm
 ```
 
 You will likely have to install bdw gc from source, above.
@@ -76,7 +77,8 @@ brew link llvm --force
 
 ### Cygwin
 
-On cygwin, make sure to install and run pkg-config once before autoreconf to avoid "syntax error near unexpected token ATOMIC_OPS"
-Also, install libatomic_ops-dev package instead of git cloning it inline, as above, as there is some problem with its configure and line endings (?)
+On cygwin, make sure to install and run pkg-config once before the bdw autoreconf to avoid "syntax error near unexpected token ATOMIC_OPS" failure.
+
+Also, install libatomic_ops-dev package instead of git cloning and building it inline, as above, as there is some problem with its configure and line endings (?)
 
 Also install other dependency libraries from setup.exe as needed.  Cygwin is a work in progress please update this space if you get it to work...
