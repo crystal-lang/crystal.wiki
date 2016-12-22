@@ -61,6 +61,16 @@ sudo dnf -y install \
   readline-devel
 ```
 
+Fedora 25 (current version as of writing) only packages Boehm GC 7.4. You can pull the 7.6 packages from Fedora Rawhide with:
+
+```
+sudo dnf install fedora-repos-rawhide
+sudo dnf install gc gc-devel # get all dependencies from Fedora 25
+sudo dnf install gc gc-devel --enablerepo=rawhide --best --allowerasing # upgrade only gc and gc-devel to the version in Rawhide
+```
+
+This will not upgrade any other part of your system to Fedora Rawhide.
+
 ## Mac OSX (with homebrew)
 
 ```
