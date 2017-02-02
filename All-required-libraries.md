@@ -44,7 +44,7 @@ sudo apt-get install \
   llvm
 ```
 
-You will likely have to install bdw gc from source, above.
+You will likely have to install bdw gc from source, above, and/or possibly the libpcre3-dev package.
 
 ### Fedora
 
