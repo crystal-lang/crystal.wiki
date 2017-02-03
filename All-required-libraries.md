@@ -42,7 +42,8 @@ sudo apt-get install \
   libtool \
   git \
   llvm \
-  libpcre3-dev -y
+  libpcre3-dev \
+  gcc -y
 ```
 
 You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.
