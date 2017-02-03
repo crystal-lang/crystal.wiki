@@ -41,10 +41,11 @@ sudo apt-get install \
   automake \
   libtool \
   git \
-  llvm
+  llvm \
+  libpcre3-dev -y
 ```
 
-You will likely have to install bdw gc from source, above, and/or possibly the libpcre3-dev package.
+You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.
 
 ### Fedora
 
@@ -84,3 +85,5 @@ brew install \
   llvm
 brew link llvm --force
 ```
+
+No boehm gc from source needed.
