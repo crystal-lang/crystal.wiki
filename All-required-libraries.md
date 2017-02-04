@@ -43,7 +43,7 @@ sudo apt-get install \
   git \
   llvm \
   libpcre3-dev \
-  gcc -y
+  build-essential -y
 ```
 
 You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.
