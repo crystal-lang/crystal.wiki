@@ -14,6 +14,6 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
 
-* [Manas](http://manas.com.ar) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
+* [Manas](https://manas.tech/) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
 
 * [Protel](http://www.protel.com.tr/en) - Changing the game in POS Systems and Hospitality.
