@@ -1,4 +1,4 @@
-This roadmap defines the things that we definitely want to have in the language and plan to do. 
+This roadmap defines the things that we want to have in the language and plan to do. 
 
 ## Language
 Stuff that has to do with the language syntax, semantic and runtime.
