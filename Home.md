@@ -1,16 +1,12 @@
 Welcome to the crystal wiki!
 
-# Website
+# Links
 
-* [http://crystal-lang.org](http://crystal-lang.org)
-
-# Google Group
-
-* [Google Group](https://groups.google.com/forum/?fromgroups#!forum/crystal-lang)
-
-# IRC 
-
-* channel #crystal-lang at irc.freenode.net
+* [Official website](https://crystal-lang.org)
+* [List of community channels](https://crystal-lang.org/community/)
+* [Book](http://crystal-lang.org/docs)
+* [API reference](https://crystal-lang.org/api)
+* [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 
 # Editor support
 
@@ -20,13 +16,9 @@ Welcome to the crystal wiki!
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
 * Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal) and [vscode-crystal-ide](https://github.com/kofno/crystal-ide)
-
-
-# Official Documentation
-
-* [http://crystal-lang.org/docs/](http://crystal-lang.org/docs/) (in progress)
+* And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
 
 # CI integrations
 
 * [Travis](https://docs.travis-ci.com/user/languages/crystal/)
-* [CircleCI](https://gist.github.com/mverzilli/2e078b58a3a48b084beda385e8d5a9a3)
+* [CircleCI](https://manas.tech/blog/2016/06/13/using-circleci-for-your-crystal-projects.html)
