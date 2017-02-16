@@ -1,5 +1,3 @@
-# Roadmap
-
 This roadmap defines the things that we definitely want to have in the language and plan to do. 
 
 ## Language
