@@ -16,6 +16,7 @@ Welcome to the crystal wiki!
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
 * Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal) and [vscode-crystal-ide](https://github.com/kofno/crystal-ide)
+* TextMate: [Crystal.bundle](https://github.com/huacnlee/Crystal.tmbundle)
 * And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
 
 # CI integrations
