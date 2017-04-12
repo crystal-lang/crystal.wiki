@@ -12,4 +12,11 @@ Crystal does support `include` and `extend`. But all code included or extended m
 
 But all is not lost for the intrepid metaprogrammer! Crystal still has powerful facilities for compile-time code generation. We just need to adjust our Ruby techniques a bit to work under the Crystal environment.
 
-### Topic
+### Overriding #new via `extend`
+Sample code + explanation.
+
+### Generating Methods via `method_missing` Macro
+Sample code + explanation
+
+### How to Mimic `send` Using `record`s and Generated Lookup Tables
+Sample code + explanation
