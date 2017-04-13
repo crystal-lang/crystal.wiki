@@ -21,5 +21,57 @@ Sample code + explanation
 ### How to Mimic `send` Using `record`s and Generated Lookup Tables
 Sample code + explanation
 
+### Crystal Approach to `alias_method`
+Sometimes we want to reopen a class and redefine a previously defined method to have some new behavior. Plus, we probably want the original method to still be accessible too. In Ruby, we use `alias_method` for this purpose. Example:
+```ruby
+class Klass
+  def salute
+    puts "Aloha!"
+  end
+end
+
+Klass.new.salute # => Aloha!
+
+class Klass
+  def salute_with_log
+    puts "Calling method..."
+    salute_without_log
+    puts "... Method called"
+  end
+
+  alias_method :salute_without_log, :salute
+  alias_method :salute, :salute_with_log
+end
+
+Klass.new.salute # => Calling method...\nAloha!\n... Method called
+```
+Performing the same work in Crystal is fairly straight forward. Crystal provides a method called `previous_def` which can access the previously defined version of the method. To make the same example work in Crystal, it would look similar to this:
+```crystal
+class Klass
+  def salute
+    puts "Aloha!"
+  end
+end
+
+# Reopen the class...
+class Klass
+  def salute
+    puts "Calling method..."
+    previous_def
+  end
+end
+
+# Reopen it again for kicks!
+class Klass
+  def salute
+    previous_def
+    puts "... Method called"
+  end
+end
+
+Klass.new.salute # => Calling method...\nAloha!\n... Method called
+```
+Each time we reopen the class `previous_def` is set to the prior method definition so we can use this to build an alias method chain at compile time much like in Ruby.
+
 ### General Resources
 Ary Borenszweig (@asterite on gitter) gave a talk at a conference in 2016 covering macros. It can be [seen here](https://vimeo.com/190927958).
