@@ -43,7 +43,7 @@ p foo.class # => Bar
 ```
 As seen in the example above, the `Foo` instance calls its normal constructor. When we `extend` it and override `new` we can inject all sorts of things into the process. The above example shows minimal interference and just allocates an instance of the object and initializes it. This instance is returned back from the constructor.
 
-In the next example, we override `new` and return a completely difference kind of class!
+In the next example, we override `new` and return a completely different kind of class!
 ```ruby
 class Bar
   def initialize(foo)
@@ -88,7 +88,6 @@ end
 
 class Foo
   extend ClassMethods
-
   @number : Int32
 
   def initialize(number)
@@ -103,7 +102,7 @@ puts foo.class
 ```
 This example makes use of the `macro extended` hook. This hook is called whenever a class body executes the `extend` method. We are able to use this macro to write a replacement `new` method.
 
-(Need clarity on the method signature details. Removing the @number declaration causes the override to silently fail. Adding "number : Int32" to the Foo class initialize signature also causes the override to fail. There are some subtleties here with method overloads that I am missing. Need more experimentation. Examples above still work though...)
+(Need clarity on the method signature details. Removing the @number type declaration Foo  causes the override to silently fail. Adding "number : Int32" to the Foo class initialize signature also causes the override to fail. There are some subtleties here with method overloads that I am missing. Need more experimentation. Examples above still work though...)
 
 ### Generating Methods via `method_missing` Macro
 Sample code + explanation
