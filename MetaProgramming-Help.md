@@ -20,3 +20,6 @@ Sample code + explanation
 
 ### How to Mimic `send` Using `record`s and Generated Lookup Tables
 Sample code + explanation
+
+### General Resources
+Ary Borenszweig (@asterite on gitter) gave a talk at a conference in 2016 covering macros. It can be [seen here](https://vimeo.com/190927958).
