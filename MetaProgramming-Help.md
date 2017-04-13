@@ -13,7 +13,97 @@ Crystal does support `include` and `extend`. But all code included or extended m
 But all is not lost for the intrepid metaprogrammer! Crystal still has powerful facilities for compile-time code generation. We just need to adjust our Ruby techniques a bit to work under the Crystal environment.
 
 ### Overriding #new via `extend`
-Sample code + explanation.
+In Ruby we can do some powerful things by overriding the `new` method on a class.
+```ruby
+module ClassMethods
+  def new(*args)
+    puts "Calling overridden new method with args #{args.inspect}"
+    # Can do arbitrary setup or calculations here...
+    instance = allocate
+    instance.send(:initialize, *args) # need to use #send since #initialize is private
+    instance
+  end
+end
+
+class Foo
+  def initialize(name)
+    puts "Calling Foo.new with arg #{name}"
+  end
+end
+
+foo = Foo.new('Quxo') # => Calling Foo.new with arg Quxo
+p foo.class # => Foo
+
+class Foo
+  extend ClassMethods
+end
+
+foo = Foo.new('Quxo') # => Calling overridden method.
+p foo.class # => Bar
+```
+As seen in the example above, the `Foo` instance calls its normal constructor. When we `extend` it and override `new` we can inject all sorts of things into the process. The above example shows minimal interference and just allocates an instance of the object and initializes it. This instance is returned back from the constructor.
+
+In the next example, we override `new` and return a completely difference kind of class!
+```ruby
+class Bar
+  def initialize(foo)
+    puts "This arg was an instance of class #{foo.class}"
+  end
+end
+
+module ClassMethods
+  def new(*args)
+    puts "Calling overridden new method with args #{args.inspect}"
+    Bar.new(allocate) # return a completely different class instance
+  end
+end
+
+class Foo
+  extend ClassMethods
+
+  def initialize(name)
+    puts "Calling Foo.new with arg #{name}"
+  end
+end
+
+foo = Foo.new('Quxo') # => Calling overridden method.
+p foo.class # => Bar
+```
+This allows for very powerful meta programming at runtime. We can wrap a class in another class as a proxy and return a reference to this new proxy object.
+
+Is the same kind of magic possible with Crystal? I wouldn't have written this section if it were impossible. But it does have some caveats that we'll get to later.
+
+Here's the original class in Crystal and the expected behavior.
+```crystal
+module ClassMethods
+  macro extended
+   def self.new(number : Int32)
+     puts "Calling overridden new added from extend hook, arg is #{number}"
+     instance = allocate
+     instance.initialize(number)
+     instance
+   end
+ end
+end
+
+class Foo
+  extend ClassMethods
+
+  @number : Int32
+
+  def initialize(number)
+    puts "Foo.initialize called with number #{number}"
+    @number = number
+  end
+end
+
+foo = Foo.new(5)
+puts foo.class
+# Foo.new("string")
+```
+This example makes use of the `macro extended` hook. This hook is called whenever a class body executes the `extend` method. We are able to use this macro to write a replacement `new` method.
+
+(Need clarity on the method signature details. Removing the @number declaration causes the override to silently fail. Adding "number : Int32" to the Foo class initialize signature also causes the override to fail. There are some subtleties here with method overloads that I am missing. Need more experimentation. Examples above still work though...)
 
 ### Generating Methods via `method_missing` Macro
 Sample code + explanation
