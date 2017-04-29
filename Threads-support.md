@@ -30,9 +30,19 @@ You can now build crystal as usual. On my system, that'd give:
 LLVM_CONFIG=/usr/local/Cellar/llvm/4.0.0_1/bin/llvm-config make debug=1
 ```
 
+## Concurrency related build options
+
+### Thread count
+
+You can configure the number of system threads used by the scheduler to schedule Fibers using the `--threads N` option when running or building your program.
+
+### Enabling concurrency debug
+
+You can enable verbose debug output from the fiber scheduler by enabling the `concurrency_debug` flag. To do so, build or run your code with the `-Dconcurrency_debug` option.
+
 ## Random notes
 
-Some notes from @mverzilli on gitter:
+### Some notes from @mverzilli on gitter:
 
 > Most of the work is on the branch “thread-support”. There are (almost) all the necessary fixes to support multiple threads in the stdlib. It’s almost usable, but the scheduler isn’t reentrant-safe. The scheduler makes some memory allocations that may trigger GC collection. If the GC collects FileDescriptors, it ends up calling finalize on them, which reschedules their pending readers and writers (if any). That’s where the scheduler reentry happens, which derives in memory allocations, which causes a deadlock in the GC mutex.
 > For that reason, and in attempt to take step back, work with simpler concepts and reduce complexity, we spend the ‘single-msqueue’ branch. That’s basically a rework of the scheduler. Fundamentally, it implements a single queue of runnable from where all threads consume. The event loop runs on its own thread just like in the thread-support branch. It’s all very early stages. We still haven’t correctly implemented wait for the worker threads (there are a couple of usleep() here and there).
