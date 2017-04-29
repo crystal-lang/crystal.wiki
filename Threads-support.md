@@ -32,10 +32,6 @@ LLVM_CONFIG=/usr/local/Cellar/llvm/4.0.0_1/bin/llvm-config make debug=1
 
 ## Concurrency related build options
 
-### Thread count
-
-You can configure the number of system threads used by the scheduler to schedule Fibers using the `--threads N` option when running or building your program.
-
 ### Enabling concurrency debug
 
 You can enable verbose debug output from the fiber scheduler by enabling the `concurrency_debug` flag. To do so, build or run your code with the `-Dconcurrency_debug` option.
