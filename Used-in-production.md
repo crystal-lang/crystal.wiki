@@ -20,4 +20,4 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Duo Design](https://www.duodesign.co.uk/) - Web and application design and development from Manchester.
 
-* [Level UP Solutions](https://www.levups.com) - Web application design and development in France.
+* [Level UP Solutions](https://www.levups.com) - E-commerce application design, development and consulting in France.
