@@ -22,16 +22,16 @@ Allow the compiler to re-use information from previous compilations, by defining
 
 ## Standard library
 Implement the missing or review the existing following modules from the standard library:
-- OpenSSL
+- OpenSSL (e.g. certificates)
 - File, FileUtils
 - HTTP/2
 - WebSocket
-- Time, TimeSpan, TZ support
+- Time, Time::Span, TZ support
 - Logger
 - FTP
 - SMTP
-- Random
-- SecureRandom
+- ~~Random~~
+- ~~SecureRandom~~
 - XML
 - Test mocks
 
