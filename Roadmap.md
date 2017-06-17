@@ -56,6 +56,7 @@ Ideas to be developed as Crystal shards, including entire implementations, bindi
 - [ ] GraphQL server
 - [ ] RethinkDB driver
 - [ ] ElasticSearch API wrapper
+- [ ] Maxmind GeoIP parser or binding
 - [ ] GRPC protocol implementation
 - [ ] DSL for writing Ruby extensions
 - [ ] GNUPlot (or similar) bindings
