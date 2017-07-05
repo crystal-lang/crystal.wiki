@@ -23,3 +23,7 @@ Welcome to the crystal wiki!
 
 * [Travis](https://docs.travis-ci.com/user/languages/crystal/)
 * [CircleCI](https://manas.tech/blog/2016/06/13/using-circleci-for-your-crystal-projects.html)
+
+# Working together
+
+* [Merging PRs](https://github.com/crystal-lang/crystal/wiki/MergingPRs)
