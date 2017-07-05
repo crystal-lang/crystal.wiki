@@ -26,4 +26,4 @@ Welcome to the crystal wiki!
 
 # Working together
 
-* [Merging PRs](https://github.com/crystal-lang/crystal/wiki/MergingPRs)
+* [Merging PRs](https://github.com/crystal-lang/crystal/wiki/Merging-PRs)
