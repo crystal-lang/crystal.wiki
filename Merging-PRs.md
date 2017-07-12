@@ -3,6 +3,8 @@
 1. Do not directly commit to `master`, always create a branch.
 2. If a crystal-lang org member creates a PR, at least **one** other member has to approve it before it is merged. In most of these cases the approver will just merge it. In some cases they may not feel sure to merge even when it looks good to them: in those cases it is totally ok to leave the PR approved and ask for another member to look at it for further assurance.
 3. If a contributor who's not a member of the crystal-lang org creates a PR, at least **two** members of the crystal-lang org have to approve it before it is merged. This is not because of over jealousy: it is to guarantee that the knowledge about the change doesn't lie in just one person.
+4. Properly label the PR.
+5. Unless it is a bugfix to an already released version, once you merge the PR, assign it to milestone `Next`. When we decide to wrap up a new release, we rename `Next` to a proper version number. 
 
 ## Minimum requirements to merge a PR
 
