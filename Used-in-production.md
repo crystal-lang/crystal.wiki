@@ -24,4 +24,4 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 #### Bioinformatics
 
-* [Diploid](https://www.diploid.com/) - Human genome interpretation
+* [Diploid](http://www.diploid.com/) - Human genome interpretation
