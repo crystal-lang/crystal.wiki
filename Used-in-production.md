@@ -10,6 +10,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Rainforest QA](https://www.rainforestqa.com/) - QA at the Speed of Development - Intelligent Crowdtesting for Agile Teams
 
+* [NamingMatters](http://www.namingmatters.com/) - Trademark pre-clearance and search
+
 #### Software Development
 
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
