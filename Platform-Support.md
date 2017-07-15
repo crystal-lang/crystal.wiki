@@ -50,7 +50,7 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 
 ## Other
 
-This is a list of other platforms that currently have no support that we're aware of. You can contribute by adding platforms that are not listed in the whole wiki page so that they get into the radar of the community. If you think any of the platforms listed below actually belongs in Tier 1, 2 or 3, kindly open an issue to let us know.
+This is a list of other platforms that currently have no support that we're aware of. You can contribute by adding platforms that are not listed in the whole wiki page so that they get into the radar of the community. If you think any of the platforms listed below actually belongs in Tier 1, 2 or 3, kindly open an issue to let us know. Note however that this is not a roadmap, it's just a map. The fact that a target appears here doesn't mean that we're going to eventually provide any level of support for it in the future.
 
 | Target | Compiler | Std | Description | Status notes |
 | ------ | -------- | --- | ----------- | ------------ |
@@ -101,31 +101,18 @@ This is a list of other platforms that currently have no support that we're awar
 | le32-unknown-nacl ||| PNaCl sandbox ||
 | mips-unknown-linux-uclibc ||| MIPS Linux with uClibc ||
 | mipsel-unknown-linux-uclibc ||| MIPS (LE) Linux with uClibc ||
-| i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
-| i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
-| i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
-| i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
-| i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
-
-
-msp430-none-elf	*	 	 	16-bit MSP430 microcontrollers
-sparc64-unknown-linux-gnu	✓	 	 	SPARC Linux
-sparc64-unknown-netbsd	✓	 	 	SPARC NetBSD
-thumbv6m-none-eabi	*	 	 	Bare Cortex-M0, M0+, M1
-thumbv7em-none-eabi	*	 	 	Bare Cortex-M4, M7
-thumbv7em-none-eabihf	*	 	 	Bare Cortex-M4F, M7F, FPU, hardfloat
-thumbv7m-none-eabi	*	 	 	Bare Cortex-M3
-x86_64-pc-windows-msvc (XP)	✓	 	 	Windows XP support
-x86_64-sun-solaris	✓	✓	 	64-bit Solaris/SunOS
-x86_64-unknown-bitrig	✓	✓	 	64-bit Bitrig
-x86_64-unknown-dragonfly	✓	✓	 	64-bit DragonFlyBSD
-x86_64-unknown-fuchsia	✓	 	 	Fuchsia OS
-x86_64-unknown-haiku	✓	 	 	64-bit Haiku
-x86_64-unknown-openbsd	✓	✓	 	64-bit OpenBSD
-x86_64-unknown-redox	✓	 	 	Redox OS
-NVPTX	**	 	 	--emit=asm generates PTX code that runs on NVIDIA GPUs
-* These are bare-metal microcontroller targets that only have access to the core library, not std.
-
-** There’s backend support for these targets but no target built into rustc (yet). You’ll have to write your own target specification file (see the links in the table). These targets only support the core library.
-
-But those aren’t the only platforms Rust can compile to! Those are the ones with built-in target definitions and/or standard library support. When linking only to the core library, Rust can also target “bare metal” in the x86, ARM, MIPS, and PowerPC families, though it may require defining custom target specifications to do so. All such scenarios are tier 3.
+| msp430-none-elf ||| 16-bit MSP430 microcontrollers ||
+| sparc64-unknown-linux-gnu ||| SPARC Linux ||
+| sparc64-unknown-netbsd ||| SPARC NetBSD ||
+| thumbv6m-none-eabi ||| Bare Cortex-M0, M0+, M1 ||
+| thumbv7em-none-eabi ||| Bare Cortex-M4, M7 ||
+| thumbv7em-none-eabihf ||| Bare Cortex-M4F, M7F, FPU, hardfloat ||
+| thumbv7m-none-eabi ||| Bare Cortex-M3 ||
+| x86_64-pc-windows-msvc (XP) ||| Windows XP support ||
+| x86_64-sun-solaris ||| 64-bit Solaris/SunOS ||
+| x86_64-unknown-bitrig ||| 64-bit Bitrig ||
+| x86_64-unknown-dragonfly ||| 64-bit DragonFlyBSD ||
+| x86_64-unknown-fuchsia ||| Fuchsia OS ||
+| x86_64-unknown-haiku ||| 64-bit Haiku ||
+| x86_64-unknown-openbsd ||| 64-bit OpenBSD ||
+| x86_64-unknown-redox ||| Redox OS ||
