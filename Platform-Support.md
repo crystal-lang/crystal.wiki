@@ -21,7 +21,6 @@ Tier 1 platforms can be thought of as “guaranteed to work”. Specifically the
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | x86_64-apple-darwin |	✓ | ✓ |	64-bit OSX (10.7+, Lion+) |
-| i686-apple-darwin | ✓ | ✓ | 32-bit OSX (10.7+, Lion+) |
 | x86_64-unknown-linux-gnu | ✓ | ✓ | 64-bit Linux (2.6.18+) |
 | i686-unknown-linux-gnu | ✓ | ✓ | 32-bit Linux (2.6.18+) |
 
@@ -45,6 +44,7 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
+| i686-apple-darwin | ✓ | ✓ | 32-bit OSX (10.7+, Lion+) |
 
 ***
 
