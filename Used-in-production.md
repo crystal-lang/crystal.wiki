@@ -24,6 +24,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Level UP Solutions](https://www.levups.com) - Web application design and development, in France, specialized in e-commerce.
 
+* [Red Panthers](https://redpanthers.co) - Web application design and development, from Kochi, India. Build POS system and local web api servers using Crystal & Kemal.
+
 #### Bioinformatics
 
 * [Diploid](http://www.diploid.com/) - Human genome interpretation
