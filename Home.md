@@ -4,7 +4,7 @@ Welcome to the crystal wiki!
 
 * [Official website](https://crystal-lang.org)
 * [List of community channels](https://crystal-lang.org/community/)
-* [Language specification](http://crystal-lang.org/docs)
+* [Language reference](http://crystal-lang.org/docs)
 * [API reference](https://crystal-lang.org/api)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 * [Platform Support](https://github.com/crystal-lang/crystal/wiki/Platform-Support)
