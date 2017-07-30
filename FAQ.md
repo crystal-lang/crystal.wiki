@@ -145,3 +145,11 @@ Ruby has many aliases: `length`, `size` and `count` for Array, Hash, String and 
 * If you want to implement a type similar to Array, you have to define all of the aliases for someone's code to work. In Crystal, where implementing efficient containers is possible (in Ruby too, but you probably have to do it in C), this is very important to make it easy to do this.
 * In a dynamically typed language, that alias definition must exist in memory for no real reason. In a statically typed language that alias must exist somewhere, slowing down (a bit) the semantic and codegen phase, and ending with a (slightly) bigger executable.
 * It opens up the door for useless discussion: should `length` be preferred over `count`?
+
+## Why Crystal doesn't have block comments?
+
+Using single-line comments on every line is clearer. ([Gitter comment](https://gitter.im/crystal-lang/crystal?at=597d9d152723db8d5e5ba28c))
+
+There should be a shortcut in your editor to comment lines easily.
+
+Also, Crystal community has some thoughts behind not having block comments: ([Issue comment](https://github.com/crystal-lang/crystal/pull/1401#issuecomment-138290251))
