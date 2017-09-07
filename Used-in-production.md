@@ -28,4 +28,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 #### Bioinformatics
 
-* [Diploid](http://www.diploid.com/) - Human genome interpretation
+* [Diploid](http://www.diploid.com/) - Human genome interpretation  
+
+#### Cyber Security  
+
+* [NeuraLegion](http://neuralegion.com/) - Machine Learning powered advanced protocol fuzzer.  
