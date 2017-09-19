@@ -17,6 +17,9 @@ Make a review and possible formalisation of Crystal's type system, with a strong
 ### Macros review
 Review the macros intermediate language, to allow for more expressiveness and to provide the compilers with hints with regards to reusing previous runs for incremental compilation.
 
+### Exceptions review
+Review the exception layout and hierarchy to allow developers to catch more specific errors, and get more information on what exactly went wrong via variables inside the exception.
+
 ### Incremental compilation
 Allow the compiler to re-use information from previous compilations, by defining dependencies between files/modules and only reprocessing changed ones. This feature also opens the door for better IDE integration and tooling.
 
