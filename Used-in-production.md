@@ -12,6 +12,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [NamingMatters](http://www.namingmatters.com/) - Trademark pre-clearance and search
 
+* [Nabobil.no](https://nabobil.no) - Peer-to-peer car rental platform based in Norway
+
 #### Software Development
 
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
