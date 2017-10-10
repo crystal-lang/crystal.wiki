@@ -16,6 +16,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 #### Software Development
 
+* [Nikola Corp](https://nikolamotor.com/) - We build Hydrogen Powered Semi Trucks.
+
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
 
 * [Manas](https://manas.tech/) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
