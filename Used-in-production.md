@@ -22,6 +22,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Manas](https://manas.tech/) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
 
+* [MeasureChina](http://www.measurechina.cn) - Marketing intelligence software.
+
 * [Protel](http://www.protel.com.tr/en) - Changing the game in POS Systems and Hospitality.
 
 * [Duo Design](https://www.duodesign.co.uk/) - Web and application design and development from Manchester.
