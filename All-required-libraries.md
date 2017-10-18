@@ -46,7 +46,7 @@ sudo apt-get install \
   build-essential -y
 ```
 
-You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.  However, some distros might, test it via `apt install libgc-dev` and if crystal `make` works OK, it's new enough, irregardless of release number.
+You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.  However, some distros might, test it via `apt install libgc-dev` and if crystal `make` works OK, it's new enough, regardless of release number.
 
 ### Fedora
 
