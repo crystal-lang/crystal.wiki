@@ -8,6 +8,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks that
 
 * [Appmonit](https://appmon.it) - analytics engine
 
+* [Blitline] (https://www.blitline.com) - Online image processing
+
 * [Rainforest QA](https://www.rainforestqa.com/) - QA at the Speed of Development - Intelligent Crowdtesting for Agile Teams
 
 * [NamingMatters](http://www.namingmatters.com/) - Trademark pre-clearance and search
