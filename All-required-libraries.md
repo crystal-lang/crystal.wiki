@@ -60,7 +60,8 @@ sudo dnf -y install \
   libyaml-devel \
   llvm-static \
   openssl-devel \
-  readline-devel
+  readline-devel \
+  redhat-rpm-config
 ```
 
 Fedora 25 (current version as of writing) only packages Boehm GC 7.4. You can pull the 7.6 packages from Fedora Rawhide with:
