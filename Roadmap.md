@@ -11,9 +11,6 @@ Ongoing efforts on [branch thread-support](https://github.com/crystal-lang/cryst
 Add support for compiling and running on Windows platforms, implementing the required changes in both the languages and the standard library.
 Ongoing efforts on [PR 3582](https://github.com/crystal-lang/crystal/pull/3582).
 
-### WebAssembly (WASM) support
-Implement support for running Crystal on the web via WebAssembly (WASM). Some discussion has been started [here](https://github.com/WebAssembly/binaryen/issues/1312) in order to start feeling through what will be needed for this. This will be particularly useful for web frameworks such as [Amber](https://github.com/amberframework/amber), [Lucky](https://github.com/luckyframework/lucky) and others who could present an isomorphic platform built entirely around Crystal or those simply wanting to build games or other things for the browser in pure Crystal like [Opal](https://github.com/opal/opal) does for Ruby. 
-
 ### Type system review
 Make a review and possible formalisation of Crystal's type system, with a strong emphasis on generics, type restrictions and the meta-model in general.
 
@@ -62,7 +59,6 @@ Ideas to be developed as Crystal shards, including entire implementations, bindi
 - [ ] GraphQL server
 - [ ] RethinkDB driver
 - [ ] ElasticSearch API wrapper
-- [ ] Maxmind GeoIP parser or binding
 - [ ] GRPC protocol implementation
 - [ ] DSL for writing Ruby extensions
 - [ ] GNUPlot (or similar) bindings
