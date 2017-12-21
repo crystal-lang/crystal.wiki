@@ -2,7 +2,7 @@ This page will give some help and rules for working on porting Crystal to window
 
 To compile Crystal for windows, you need to cross-compile from a supported platform (Ubuntu on Windows Subsystem for Linux or native/virtual machine running Linux or Mac OSX).
 
-# Prepations
+# Preparations
 
 * Install [Visual Studio Build Tools 2015](https://www.microsoft.com/en-US/download/details.aspx?id=48159) on Windows
 * Install windows libs in project folder (at least `gc.lib` and `pcre.lib`)
@@ -33,7 +33,6 @@ The compiler should print a linker command and emit an object file (here called 
 WIN$ cl "hello_world.o" "/Fehello_world"  pcre.lib gc.lib libcmt.lib
 WIN$ hello_world.exe
 Hello world!
-
 ```
 
 # Bindings
