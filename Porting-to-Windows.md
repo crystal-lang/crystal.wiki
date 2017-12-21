@@ -4,7 +4,7 @@ To compile Crystal for windows, you need to cross-compile from a supported platf
 
 # Prepations
 
-* Install [Visual Studio Build Tools 2015](https://www.microsoft.com/de-DE/download/details.aspx?id=48159) on Windows
+* Install [Visual Studio Build Tools 2015](https://www.microsoft.com/en-US/download/details.aspx?id=48159) on Windows
 * Install windows libs in project folder (at least `gc.lib` and `pcre.lib`)
   * [How to build libs](https://github.com/crystal-lang/crystal/pull/3582#issuecomment-303991016)
   * Binaries build by @bcardiff
