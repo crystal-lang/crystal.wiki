@@ -1,0 +1,1 @@
+This page will give some help and rules for working on porting Crystal to windows.
