@@ -21,20 +21,24 @@ Tier 1 platforms can be thought of as “guaranteed to work”. Specifically the
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | x86_64-apple-darwin |	✓ | ✓ |	64-bit OSX (10.7+, Lion+) |
-| x86_64-unknown-linux-gnu | ✓ | ✓ | 64-bit Linux (2.6.18+) |
-| i686-unknown-linux-gnu | ✓ | ✓ | 32-bit Linux (2.6.18+) |
+| x86_64-linux-gnu | ✓ | ✓ | 64-bit Linux (2.6.18+) |
+| i686-linux-gnu | ✓ | ✓ | 32-bit Linux (2.6.18+) |
 
 ***
 
 ## Tier 2
 
-Tier 2 platforms can be thought of as “guaranteed to build”. Automated tests are not run so it’s not guaranteed to produce a working build, but platforms often work to quite a good degree and patches are always welcome! Specifically, these platforms are required to have each of the following:
-
-* Official binary releases are provided for the platform.
-* Automated building is set up, but may not be running tests.
+Tier 2 platforms can be thought of as “expected to build”. Automated tests are not run so it’s not guaranteed to produce a working build, but platforms often work to quite a good degree and patches are always welcome!
 
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
+| aarch64-linux-gnu | ✓ | ✓ | ARM 64-bit Linux (GNU, hardfloat) |
+| armv6-linux-gnueabihf | ✓ | ✓ | ARMv6 32-bit Linux (GNU, hardfloat) |
+| armv7-linux-gnueabihf | ✓ | ✓ | ARMv7 32-bit Linux (GNU, hardfloat) |
+| i686-linux-musl | ✓ | ✓ | 32-bit Linux (MUSL) |
+| x86_64-linux-musl | ✓ | ✓ | 64-bit Linux (MUSL) |
+| x86_64-unknown-openbsd | ✓ | ✓ | 64-bit OpenBSD (6.x) |
+| x86_64-unknown-freebsd | ✓ | ✓ | 64-bit FreeBSD (11.x) |
 
 ***
 
@@ -44,7 +48,8 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
-| i686-apple-darwin | ✓ | ✓ | 32-bit OSX (10.7+, Lion+) |
+| i686-apple-darwin | ✓ |   | 32-bit OSX (10.7+, Lion+) |
+| x86_64-pc-windows-msvc | ✓ |  | 64-bit MSVC (Windows 7+) |
 
 ***
 
@@ -57,37 +62,29 @@ This is a list of other platforms that currently have no support that we're awar
 | i686-pc-windows-gnu ||| 32-bit MinGW (Windows 7+) ||
 | i686-pc-windows-msvc ||| 32-bit MSVC (Windows 7+) ||
 | x86_64-pc-windows-gnu ||| 64-bit MinGW (Windows 7+) ||
-| x86_64-pc-windows-msvc ||| 64-bit MSVC (Windows 7+) ||
 | aarch64-apple-ios ||| ARM64 iOS ||
-| aarch64-unknown-linux-gnu ||| ARM64 Linux ||
 | arm-linux-androideabi ||| ARMv7 Android ||
-| arm-unknown-linux-gnueabi ||| ARMv6 Linux ||
-| arm-unknown-linux-musleabi ||| ARMv6 Linux with MUSL ||
-| arm-unknown-linux-gnueabihf ||| ARMv6 Linux, hardfloat ||
-| arm-unknown-linux-musleabihf ||| ARMv6 Linux, MUSL, hardfloat ||
+| arm-linux-musleabi ||| ARMv6 Linux with MUSL ||
+| arm-linux-musleabihf ||| ARMv6 Linux, MUSL, hardfloat ||
 | armv7-apple-ios ||| ARMv7 iOS, Cortex-a8 ||
-| armv7-unknown-linux-gnueabihf ||| ARMv7 Linux ||
-| armv7-unknown-linux-musleabihf ||| ARMv7 Linux with MUSL ||
+| armv7-linux-musleabihf ||| ARMv7 Linux with MUSL ||
 | armv7s-apple-ios ||| ARMv7 iOS, Cortex-a9 ||
 | asmjs-unknown-emscripten ||| asm.js via Emscripten ||
 | i386-apple-ios ||| 32-bit x86 iOS ||
 | i586-pc-windows-msvc ||| 32-bit Windows w/o SSE ||
-| i686-unknown-linux-musl||| 32-bit Linux with MUSL ||
-| mips-unknown-linux-gnu ||| MIPS Linux ||
-| mips-unknown-linux-musl ||| MIPS Linux with MUSL ||
-| mipsel-unknown-linux-gnu ||| MIPS (LE) Linux ||
-| mipsel-unknown-linux-musl ||| MIPS (LE) Linux with MUSL ||
-| mips64-unknown-linux-gnuabi64 ||| MIPS64 Linux, n64 ABI ||
-| mips64el-unknown-linux-gnuabi64 ||| MIPS64 (LE) Linux, n64 ABI ||
-| powerpc-unknown-linux-gnu ||| PowerPC Linux ||
-| powerpc64-unknown-linux-gnu ||| PPC64 Linux ||
-| powerpc64le-unknown-linux-gnu ||| PPC64LE Linux ||
-| s390x-unknown-linux-gnu ||| S390x Linux ||
+| mips-linux-gnu ||| MIPS Linux ||
+| mips-linux-musl ||| MIPS Linux with MUSL ||
+| mipsel-linux-gnu ||| MIPS (LE) Linux ||
+| mipsel-linux-musl ||| MIPS (LE) Linux with MUSL ||
+| mips64-linux-gnuabi64 ||| MIPS64 Linux, n64 ABI ||
+| mips64el-linux-gnuabi64 ||| MIPS64 (LE) Linux, n64 ABI ||
+| powerpc-linux-gnu ||| PowerPC Linux ||
+| powerpc64-linux-gnu ||| PPC64 Linux ||
+| powerpc64le-linux-gnu ||| PPC64LE Linux ||
+| s390x-linux-gnu ||| S390x Linux ||
 | wasm32-unknown-emscripten ||| WebAssembly via Emscripten ||
 | x86_64-apple-ios ||| 64-bit x86 iOS ||
 | x86_64-rumprun-netbsd ||| 64-bit NetBSD Rump Kernel ||
-| x86_64-unknown-freebsd ||| 64-bit FreeBSD ||
-| x86_64-unknown-linux-musl ||| 64-bit Linux with MUSL ||
 | x86_64-unknown-netbsd ||| 64-bit NetBSD ||
 | aarch64-linux-android ||| ARM64 Android ||
 | aarch64-unknown-fuchsia ||| Fuchsia OS ||
@@ -114,5 +111,4 @@ This is a list of other platforms that currently have no support that we're awar
 | x86_64-unknown-dragonfly ||| 64-bit DragonFlyBSD ||
 | x86_64-unknown-fuchsia ||| Fuchsia OS ||
 | x86_64-unknown-haiku ||| 64-bit Haiku ||
-| x86_64-unknown-openbsd ||| 64-bit OpenBSD ||
 | x86_64-unknown-redox ||| Redox OS ||
