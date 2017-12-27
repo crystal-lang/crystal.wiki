@@ -43,9 +43,18 @@ Binding functions can start with an uppercase letter since some versions back, s
 
 # How to Build Libs
 
-These are instructions on how to manually build the required libraries on Windows ([original instructions](https://github.com/crystal-lang/crystal/pull/3582#issuecomment-303991016) by @txe).
+These are instructions on how to manually build the libraries on Windows ([original instructions](https://github.com/crystal-lang/crystal/pull/3582#issuecomment-303991016) by @txe). Currently, only `pcre.lib` and `gc.lib` are required.
 
-It is expected that you use a custom build folder `build_path` for each lib.
+Each lib should be build in a custom build folder (called `build_path`) and the built lib files need to bee in `PATH` for running the linker on Windows.
+
+## LibPCRE
+
+* Install [`cmake`](https://cmake.org/download/)
+* Download and unpack [libpcre 8.41](https://ftp.pcre.org/pub/pcre/pcre-8.41.tar.gz)
+* Run `mkdir build && cd build`
+* Run `cmake -G "Visual Studio 14 2015 Win64" -DBUILD_SHARED_LIBS=OFF -DPCRE_STATIC_RUNTIME=ON -DPCRE_SUPPORT_UTF=ON ..`
+* Run `msbuild all_build.vcxproj /p:Configuration=Release /p:Platform=x64`
+* The lib file is in `build_path\build\Release\pcre.lib`
 
 ## LibGC
 
@@ -55,6 +64,7 @@ It is expected that you use a custom build folder `build_path` for each lib.
 * Create file `build_path\ntwin32.mak` in `build_path\ntwin32.mak` with content: `!include <Win32.Mak>`
 * Run `nmake /F NT_X64_STATIC_THREADS_MAKEFILE nodebug=1 all` (at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `build_path`)
 
+<!--
 ## LibEvent
 
 * Download and unpack [libevent 2.1.8](https://github.com/libevent/libevent/releases/download/release-2.1.8-stable/libevent-2.1.8-stable.tar.gz) into `build_path`
@@ -69,12 +79,4 @@ Alternatively, you can use [winlibs/libiconv](https://github.com/winlibs/libicon
 * Download and unpack `master` branch
 * `cd build_path\MSVC14/libiconv_static`
 * Run `msbuild /p:Configuration=Release /p:Platform=x64` (at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `build_path`)
-
-## LibPCRE
-
-* Install [`cmake`](https://cmake.org/download/)
-* Download and unpack [libpcre 8.40](https://ftp.pcre.org/pub/pcre/pcre-8.40.tar.gz)
-* Patch `CMakeList.txt`: In line 194 replace `OPTION(PCRE_STATIC_RUNTIME OFF CACHE BOOL` with `OPTION(PCRE_STATIC_RUNTIME`
-* Run `mkdir build && cd build`
-* Run `cmake -G "Visual Studio 14 2015 Win64" BUILD_SHARED_LIBS=OFF PCRE_STATIC_RUNTIME=ON PCRE_SUPPORT_UTF=ON ..`
-* Run `msbuild all_build.vcxproj /p:Configuration=Release /p:Platform=x64`
+-->
