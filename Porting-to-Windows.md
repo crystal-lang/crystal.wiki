@@ -1,4 +1,4 @@
-This page will give some help and rules for working on porting Crystal to windows. Ongoing efforts will be tracked and coordinated in #
+This page will give some help and rules for working on porting Crystal to windows. Ongoing efforts will be tracked and coordinated in #5430
 
 To compile Crystal for windows, you need to cross-compile from a supported platform (Ubuntu on Windows Subsystem for Linux or native/virtual machine running Linux or Mac OSX).
 
