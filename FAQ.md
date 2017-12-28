@@ -151,3 +151,53 @@ Ruby has many aliases: `length`, `size` and `count` for Array, Hash, String and 
 Using single-line comments on every line is clearer. It's also much easier and faster to just select a region of code and apply the comment shortcut in your editor. Having to mark the beginning of the comment, and then the end of it is slower ([issue comment](https://github.com/crystal-lang/crystal/pull/1401#issuecomment-138290251)).
 
 There should be a shortcut in your editor to comment multiple lines at once.
+
+## Why my array literal doesn't work?
+
+Crystal infers the type of arrays from its elements, to the most **specific** type. So for example:
+
+```crystal
+class A; end
+class B < A; end
+class C < A; end
+
+ary_a = [A.new] # Array(A)
+ary_b = [B.new] # Array(B)
+```
+
+If you then try to assign `ary_b` to an instance variable that is of type `Array(A)`, **it won't work**:
+
+```crystal
+class AHolder
+  def initialize(@ary : Array(A))
+  end
+end
+
+AHolder.new(ary_a) # ok
+AHolder.new(ary_b) # error
+```
+
+This gives an error, because in `@ary` you can insert any `A`, for example a `C`, but then you would be inserting a `C` inside `ary_b` too, which is an `Array(B)`, and with that you break the type system.
+
+The solution is:
+
+```crystal
+ary_b = [B.new] of A # now this is Array(A)
+
+# Or, if you already have an Array(B)...
+ary_b = [B.new]
+AHolder.new(ary_b.map(&.as(A))
+```
+
+Note that this works in a different way with type restrictions:
+
+```crystal
+def foo(ary : Array(A))
+end
+
+foo(ary_b) # works
+```
+
+Type restrictions are less restrictive about this. It's only an error if the array effectively gets assigned to an instance or class variable.
+
+This, of course, applies to any generic type, not only Array.
