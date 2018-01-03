@@ -1,8 +1,9 @@
 Crystal is still changing and growing rapidly. Here we list the brave folks who have started to use it in production nonetheless, building and strengthening our community. Are you using Crystal in production at your company or project? Please add yourself in alphabetical order to the list under the corresponding industry!
 
-#### Gaming
+#### Gaming/Entertainment
 
 * [Neopoly GmbH](https://www.neopoly.de) - Online games and services.
+* [Play it My way](https://playitmyway.org) - Edit profanities etc. out of online videos.
 
 #### SaaS products
 
