@@ -45,7 +45,7 @@ Binding functions can start with an uppercase letter since some versions back, s
 
 These are instructions on how to manually build the libraries on Windows ([original instructions](https://github.com/crystal-lang/crystal/pull/3582#issuecomment-303991016) by @txe). Currently, only `pcre.lib` and `gc.lib` are required.
 
-Each lib should be build in a custom build folder (called `build_path`) and the built lib files need to bee in `PATH` for running the linker on Windows.
+Each lib should be build in a custom build folder (called `build_path`) and the built lib files need to be in `PATH` for running the linker on Windows.
 
 ## LibPCRE
 
@@ -80,3 +80,12 @@ Alternatively, you can use [winlibs/libiconv](https://github.com/winlibs/libicon
 * `cd build_path\MSVC14/libiconv_static`
 * Run `msbuild /p:Configuration=Release /p:Platform=x64` (at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `build_path`)
 -->
+
+# Known issues
+
+* The linker might fail with this error message:
+  ```
+  gc.lib(misc.obj) : error LNK2019: unresolved external symbol __imp_MessageBoxA referenced
+  in function GC_win32_MessageBoxA spec_test.exe : fatal error LNK1120: 1 unresolved externals
+   ```
+  Ths is because `gc.lib` depends on `user32.lib` which needs to be added to the linker command.
