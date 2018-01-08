@@ -13,7 +13,7 @@ Welcome to the crystal wiki!
 
 * Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
 * Emacs: [crystal-mode](https://github.com/crystal-lang-tools/emacs-crystal-mode)
-* Spacemacs: [crystal-spacemacs-layer](https://github.com/juanedi/crystal-spacemacs-layer)
+* Spacemacs: [spacemacs-crystal-layer](https://github.com/brantou/spacemacs-crystal-layer)
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
 * Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal), [vscode-crystal-ide](https://github.com/kofno/crystal-ide) and [vscode-crystal-lang](https://github.com/faustinoaq/vscode-crystal-lang)
