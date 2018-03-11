@@ -92,7 +92,7 @@ cd bdwgc
 git clone -b v7.6.2 https://github.com/ivmai/libatomic_opts
 ```
 
-Download [win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf/raw/d250598ddf5129addd212b8390279a01bca12706/win32.mak) ([Gist win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf)) and save it as `win32.mak` in current folder (`bwdgc`)
+Download [win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf/raw/d250598ddf5129addd212b8390279a01bca12706/win32.mak) ([Gist win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf)) and save it as `ntwin32.mak` in current folder (`bwdgc`)
 
 Run `nmake -f NT_X64_STATIC_THREADS_MAKEFILE nodebug=1 _CL_=-DDONT_USE_USER32_DLL` (at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `bwdgc`)
 
