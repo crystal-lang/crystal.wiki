@@ -9,7 +9,7 @@ Ongoing efforts on [branch thread-support](https://github.com/crystal-lang/cryst
 
 ### Windows support
 Add support for compiling and running on Windows platforms, implementing the required changes in both the languages and the standard library.
-Ongoing efforts on [PR 3582](https://github.com/crystal-lang/crystal/pull/3582).
+Ongoing efforts on [#5430](https://github.com/crystal-lang/crystal/pull/5430).
 
 ### Type system review
 Make a review and possible formalisation of Crystal's type system, with a strong emphasis on generics, type restrictions and the meta-model in general.
