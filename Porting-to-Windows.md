@@ -102,9 +102,10 @@ nmake -f NT_X64_STATIC_THREADS_MAKEFILE nodebug=1 _CL_=-DDONT_USE_USER32_DLL
 
 ## LLVM
 ```bash
-cmake .. -G "Visual Studio 15 2017 Win64" -Thost=x64 -DCMAKE_INSTALL_PREFIX="C:\Program Files\llvm" \
-         -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_BUILD_LLVM_DYLIB=ON \
-         -DLLVM_USE_CRT_RELEASE=MT
+cmake .. -G "Visual Studio 15 2017 Win64" -Thost=x64 \
+         -DCMAKE_INSTALL_PREFIX="C:\Program Files\llvm" \
+         -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_PARALLEL_LINK_JOBS=1 \
+         -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_USE_CRT_RELEASE=MT
 cmake --build . --config release
 cmake --build . --config release --target install
 ```
