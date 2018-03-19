@@ -78,7 +78,8 @@ Download and unpack [libpcre 8.41](https://ftp.pcre.org/pub/pcre/pcre-8.41.tar.g
 
 ```bash
 mkdir build && cd build`
-cmake .. -G "Visual Studio 15 2017 Win64" -DBUILD_SHARED_LIBS=OFF -DPCRE_SUPPORT_UTF=ON -DPCRE_SUPPORT_JIT=ON -DPCRE_STATIC_RUNTIME=ON
+cmake .. -G "Visual Studio 15 2017 Win64" -DBUILD_SHARED_LIBS=OFF -DPCRE_SUPPORT_UTF=ON \
+         -DPCRE_SUPPORT_JIT=ON -DPCRE_STATIC_RUNTIME=ON
 cmake --build . --config release
 ```
 
@@ -94,11 +95,16 @@ git clone -b v7.6.2 https://github.com/ivmai/libatomic_opts
 
 Download [win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf/raw/d250598ddf5129addd212b8390279a01bca12706/win32.mak) ([Gist win32.mak](https://gist.github.com/ynkdir/688e62f419e5374347bf)) and save it as `ntwin32.mak` in current folder (`bwdgc`)
 
-Run `nmake -f NT_X64_STATIC_THREADS_MAKEFILE nodebug=1 _CL_=-DDONT_USE_USER32_DLL` (at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `bwdgc`)
+Now you can run `nmake`. Not that at least this command needs to be run in *Visual C++ 2015 x64 Native Build Tools Command Prompt* inside `bwdgc/` folder:
+```bash
+nmake -f NT_X64_STATIC_THREADS_MAKEFILE nodebug=1 _CL_=-DDONT_USE_USER32_DLL
+```
 
 ## LLVM
 ```bash
-cmake .. -G "Visual Studio 15 2017 Win64" -Thost=x64 -DCMAKE_INSTALL_PREFIX="C:\Program Files\llvm" -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_USE_CRT_RELEASE=MT
+cmake .. -G "Visual Studio 15 2017 Win64" -Thost=x64 -DCMAKE_INSTALL_PREFIX="C:\Program Files\llvm" \
+         -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_BUILD_LLVM_DYLIB=ON \
+         -DLLVM_USE_CRT_RELEASE=MT
 cmake --build . --config release
 cmake --build . --config release --target install
 ```
