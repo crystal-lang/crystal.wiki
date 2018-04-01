@@ -49,4 +49,4 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 #### Misc
 
-* [IzRite Task Manager](https://www.izrite.com/) - Real Time Task Manager
+* [IzRite Task Manager](https://izrite.com/) - Real Time Task Manager
