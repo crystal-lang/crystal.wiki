@@ -2,7 +2,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 ## General
 
-You will need LLVM 3.8, 3.9 or 4.0.
+You will need LLVM 3.8, 3.9, 4.0 or 5.0.
 
 You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c)). 
 If your distro does not have a package, one way is to install the latest master (you may need `autoreconf`, `automake`, `libtool`, `make`, `g++`, `pkg-config` and `diff` packages first):
