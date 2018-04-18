@@ -17,6 +17,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [Nabobil.no](https://nabobil.no) - Peer-to-peer car rental platform based in Norway
 
+* [Void](https://voidapp.co/) – Read + Retain in a distracted world
+
 #### Software Development
 
 * [Nikola Corp](https://nikolamotor.com/) - We build Hydrogen Powered Semi Trucks.
