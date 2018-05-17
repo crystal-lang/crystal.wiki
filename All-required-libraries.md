@@ -5,7 +5,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 You will need LLVM 3.8, 3.9, 4.0 or 5.0.
 
 You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c)). 
-If your distro does not have a package, one way is to install the latest master (you may need `autoreconf`, `automake`, `libtool`, `make`, `g++`, `pkg-config` and `diff` packages first):
+If your distro does not have a new enough package, one way is to install the latest bdw git master (you may need `autoreconf`, `automake`, `libtool`, `make`, `g++`, `pkg-config` and `diff` packages prerequisites):
 
 ```
 git clone https://github.com/ivmai/bdwgc.git
@@ -13,7 +13,7 @@ cd bdwgc
 git clone https://github.com/ivmai/libatomic_ops.git
 autoreconf -vif
 automake --add-missing
-./configure
+./configure --enable-static --disable-shared
 make
 make check
 sudo make install
