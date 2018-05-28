@@ -6,7 +6,7 @@ Windows support is under development. The reasons it's not currently supported a
 2. None of the core developers use Windows so there's no "dog-fooding" need for it. Core developers use mac/linux, either as desktop machines or servers.
 3. Travis doesn't support Windows, so even if we add basic support for it, if the language and standard library continue evolving and we don't have a reliable way to test that Windows support doesn't break then it's not of much use; nevertheless, we are also working on a CI redesign.
 
-You can follow the progress of Windows support in https://github.com/crystal-lang/crystal/pull/3582.
+You can follow the progress of Windows support in [#5430](https://github.com/crystal-lang/crystal/issues/5430).
 
 ## Why isn't the language indentation based?
 
