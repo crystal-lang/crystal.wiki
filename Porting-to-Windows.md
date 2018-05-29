@@ -1,10 +1,11 @@
-This page will give some help and rules for working on porting Crystal to windows. Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430)
+This page will give some help and rules for working on porting Crystal to windows.
+Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430).
 
 To compile Crystal for windows, you need to cross-compile from a supported platform (Ubuntu on Windows Subsystem for Linux or native/virtual machine running Linux or Mac OSX).
 
 # Preparations
 
-* Install [Visual C++ Build Tools 2015](http://landinghub.visualstudio.com/visual-cpp-build-tools) on Windows
+* Install [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) on Windows (Scroll down to **Other Tools and Frameworks**)
 * Install windows libs in project folder (at least `gc.lib` and `pcre.lib`)
 
 You can either build the libs yourself (see section [How to Build Libs](#how-to-build-libs)) or use these binaries
@@ -30,8 +31,8 @@ $ bin/crystal build --cross-compile --target x86_64-pc-windows-msvc hello_world.
 The compiler should print a linker command and emit an object file (here called `hello_world.o`). The object file needs to be copied onto a windows machine, then the linker command needs to be run in the same directory as the object file on Windows in the *Visual C++ 2015 x64 Native Build Tools Command Prompt* (should be in the start menu if you have installed VS Build Tools).
 
 ```bash
-WIN$ cl "hello_world.o" "/Fehello_world"  pcre.lib gc.lib libcmt.lib
-WIN$ hello_world.exe
+> cl "hello_world.o" "/Fehello_world"  pcre.lib gc.lib libcmt.lib
+> hello_world.exe
 Hello world!
 ```
 
