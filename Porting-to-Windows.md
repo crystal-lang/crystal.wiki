@@ -5,7 +5,7 @@ To compile Crystal for windows, you need to cross-compile from a supported platf
 
 # Preparations
 
-* Install [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) on Windows (Scroll down to **Other Tools and Frameworks**)
+* Install [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) on Windows (Scroll down to **Tools for Visual Studio 2017**)
 * Install windows libs in project folder (at least `gc.lib` and `pcre.lib`)
 
 You can either build the libs yourself (see section [How to Build Libs](#how-to-build-libs)) or use these binaries
