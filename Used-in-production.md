@@ -23,19 +23,21 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 #### Software Development
 
-* [Nikola Corp](https://nikolamotor.com/) - We build Hydrogen Powered Semi Trucks.
-
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
+
+* [Duo Design](https://www.duodesign.co.uk/) - Web and application design and development from Manchester.
+
+* [Level UP Solutions](https://www.levups.com) - Web application design and development, in France, specialized in e-commerce.
+
+* [LI-COR Biosciences](https://www.licor.com/) - LI-COR Biosciences designs and manufactures instrument systems and research tools for environmental and biotechnology research
 
 * [Manas](https://manas.tech/) - We build unconventional software for unconventional [needs | contexts | ideas | organizations]
 
 * [MeasureChina](http://www.measurechina.cn) - Marketing intelligence software.
 
+* [Nikola Corp](https://nikolamotor.com/) - We build Hydrogen Powered Semi Trucks.
+
 * [Protel](http://www.protel.com.tr/en) - Changing the game in POS Systems and Hospitality.
-
-* [Duo Design](https://www.duodesign.co.uk/) - Web and application design and development from Manchester.
-
-* [Level UP Solutions](https://www.levups.com) - Web application design and development, in France, specialized in e-commerce.
 
 * [Red Panthers](https://redpanthers.co) - Web application design and development, from Kochi, India. Build POS (Point of Sale) system and local web api servers using Crystal & Kemal.
 
