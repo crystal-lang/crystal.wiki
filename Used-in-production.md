@@ -11,6 +11,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [Blitline](https://www.blitline.com) - Online image processing
 
+* [BlockVue](https://blockvue.com) - Virtual and VR tours for commercial real estate
+
 * [Rainforest QA](https://www.rainforestqa.com/) - QA at the Speed of Development - Intelligent Crowdtesting for Agile Teams
 
 * [NamingMatters](http://www.namingmatters.com/) - Trademark pre-clearance and search
