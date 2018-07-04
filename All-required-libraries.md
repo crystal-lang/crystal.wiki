@@ -85,7 +85,7 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm
+  llvm@5
 brew link llvm --force
 ```
 
