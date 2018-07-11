@@ -3,21 +3,31 @@ Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/cr
 
 To compile Crystal for windows, you need to cross-compile from a supported platform (Ubuntu on Windows Subsystem for Linux or native/virtual machine running Linux or Mac OSX).
 
-# Preparations
+# Install libraries
 
-* Install [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) on Windows (Scroll down to **Tools for Visual Studio 2017**)
-* Install windows libs in project folder (at least `gc.lib` and `pcre.lib`)
+A script is available to automate building the required libraries to experiment with Crystal on Windows.
 
-You can either build the libs yourself (see section [How to Build Libs](#how-to-build-libs)) or use these binaries
-built by @bcardiff (please note that these builds are somewhat dated):
-* https://crystal-lang.s3.amazonaws.com/windows/gc/gc-7.6.0.zip \
-  md5 562f6794d6afed692cbee7ba0250684b
-* https://crystal-lang.s3.amazonaws.com/windows/libevent/libevent-2.1.8.zip \
-  md5 f2e8f531785095f2db64abf6d79cc4df
-* https://crystal-lang.s3.amazonaws.com/windows/libiconv/libiconv-1.15.zip \
-  md5 b1dc71cd4577450489c014abc4bd896d
-* https://crystal-lang.s3.amazonaws.com/windows/pcre/pcre-8.40.zip \
-  md5 a0107df3594c5f5910c558cf3515c493
+1. Download the script from [here](https://gist.github.com/RX14/c6ca69bfbe1f21d30d1e0b5ed3c15199) and the [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) installer (Scroll down to **Tools for Visual Studio 2017**)
+
+![](https://owo.sh/7812a2.png)
+
+2. Place the downloaded script and build tools installer side-by-side in a new empty folder. Rename the build tools installer to `vs_buildtools.exe`.
+
+![](https://owo.sh/e7b914.png)
+
+3. Right-click on the PowerShell script and select "Run with PowerShell".
+
+![](https://owo.sh/5ac465.png)
+
+4. Accept the execution policy change if required.
+
+![](https://owo.sh/2c28ed.png)
+
+5. Keep the PowerShell window open while you wait for the Visual Studio Installer to complete, then wait for the download and compile steps to complete after the visual studio installer finishes.
+
+![](https://owo.sh/44cbaa.png)
+
+6. After the PowerShell window closes, the `pcre.lib` and `gc.lib` should be present in the folder, adjacent to the libraries script.
 
 # Hello World
 
@@ -28,13 +38,16 @@ $ echo 'puts "Hello world!"' > hello_world.cr
 $ bin/crystal build --cross-compile --target x86_64-pc-windows-msvc hello_world.cr
 ```
 
-The compiler should print a linker command and emit an object file (here called `hello_world.o`). The object file needs to be copied onto a windows machine, then the linker command needs to be run in the same directory as the object file on Windows in the *Visual C++ 2015 x64 Native Build Tools Command Prompt* (should be in the start menu if you have installed VS Build Tools).
+The compiler should print a linker command and emit an object file (here called `hello_world.o`). The object file needs to be copied onto a Windows machine, and put into the same directory that the libraries script was run. After that, the linker command needs to be run in the same directory as the object file on Windows in the *Visual C++ 2015 x64 Native Build Tools Command Prompt* (should be in the start menu if you have installed VS Build Tools).
 
 ```bash
+> cd C:\Crystal\
 > cl "hello_world.o" "/Fehello_world"  pcre.lib gc.lib libcmt.lib
 > hello_world.exe
 Hello world!
 ```
+
+Replace `C:\Crystal` with the directory the libraries script was run in.
 
 # crystal-windows Script
 
@@ -60,6 +73,8 @@ echo ""
 EOF
 ```
 
+Replace `C:\Crystal` with the directory the libraries script was run in.
+
 # Bindings
 
 Just match namings 1:1 for types, functions and struct fields as much as possible. If Windows uses UPPERCASE, then use UPPERCASE, if it uses CamelCase then use CamelCase, and so on. The only exception is lowercased type names, which must be transformed. Habit in bindings is to CamelCase them (e.g. `size_t` -> `SizeT`).
@@ -75,7 +90,7 @@ Each lib should be build in a custom build folder (called `build_path`) and the 
 ## LibPCRE
 
 Install [`cmake`](https://cmake.org/download/)
-Download and unpack [libpcre 8.41](https://ftp.pcre.org/pub/pcre/pcre-8.41.tar.gz)
+Download and unpack [libpcre 8.42](https://ftp.pcre.org/pub/pcre/pcre-8.42.tar.gz)
 
 ```terminal
 mkdir build && cd build
