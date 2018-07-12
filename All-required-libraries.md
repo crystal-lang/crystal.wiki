@@ -42,7 +42,7 @@ sudo apt-get install \
   libtool \
   git \
   llvm \
-  llvm-dev \ 
+  llvm-dev \
   libpcre3-dev \
   build-essential -y
 ```
