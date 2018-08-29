@@ -89,4 +89,4 @@ brew install \
 brew link llvm --force
 ```
 
-No boehm gc from source needed.
+No boehm gc from source needed OS X.
