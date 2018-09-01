@@ -12,7 +12,6 @@ git clone https://github.com/ivmai/bdwgc.git
 cd bdwgc
 git clone https://github.com/ivmai/libatomic_ops.git
 autoreconf -vif
-automake --add-missing
 ./configure --enable-static --disable-shared
 make
 make check
