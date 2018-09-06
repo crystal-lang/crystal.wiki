@@ -23,7 +23,7 @@ Welcome to the crystal wiki!
 # CI integrations
 
 * [Travis](https://docs.travis-ci.com/user/languages/crystal/)
-* [CircleCI](https://manas.tech/blog/2016/06/13/using-circleci-for-your-crystal-projects.html)
+* [CircleCI](https://crystal-lang.org/2018/09/04/using-circleci-2.0-for-your-crystal-projects.html)
 
 # Working together
 
