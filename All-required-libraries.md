@@ -13,7 +13,7 @@ cd bdwgc
 git clone https://github.com/ivmai/libatomic_ops.git
 autoreconf -vif
 ./configure --enable-static --disable-shared
-make
+make -j
 make check
 sudo make install
 ```
