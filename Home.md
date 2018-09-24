@@ -1,4 +1,4 @@
-Welcome to the crystal wiki!
+Welcome to the Crystal Wiki!
 
 # Links
 
