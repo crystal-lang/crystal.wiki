@@ -58,3 +58,4 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 #### Misc
 
 * [IzRite Task Manager](https://izrite.com/) - Real Time Task Manager
+* [Nginx Shiny Exporter](https://github.com/serge-name/nginx-prometheus-shiny-exporter) — An exporter for [Prometheus](https://prometheus.io/) monitoring
