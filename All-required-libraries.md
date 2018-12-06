@@ -84,8 +84,8 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm@5
+  llvm@6
 brew link llvm --force
 ```
 
-No boehm gc from source needed OS X.
+No boehm gc from source needed OS X, the bdw-gc brew package works well.
