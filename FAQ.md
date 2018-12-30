@@ -201,3 +201,7 @@ foo(ary_b) # works
 Type restrictions are less restrictive about this. It's only an error if the array effectively gets assigned to an instance or class variable.
 
 This, of course, applies to any generic type, not only Array.
+
+## Why there are no increment (`++`) and decrement (`--`) operators?
+
+They aren't necessary. Use `+= 1` and `-= 1` instead.
