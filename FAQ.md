@@ -204,4 +204,4 @@ This, of course, applies to any generic type, not only Array.
 
 ## Why there are no increment (`++`) and decrement (`--`) operators?
 
-They aren't necessary. Use `+= 1` and `-= 1` instead.
+See [Why don't you add syntax for XYZ?](#why-dont-you-add-syntax-for-xyz)
