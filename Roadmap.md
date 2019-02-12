@@ -5,10 +5,9 @@ Stuff that has to do with the language syntax, semantic and runtime.
 
 ### Concurrency
 Add multithreading support, so fibers can run on multiple threads. 
-Ongoing efforts on [branch thread-support](https://github.com/crystal-lang/crystal/tree/thread-support).
 
 ### Windows support
-Add support for compiling and running on Windows platforms, implementing the required changes in both the languages and the standard library.
+Add support for compiling and running on Windows platforms, implementing the required changes in both the languages and the standard library. Cross-compiling already works for simple programs. Next steps are fibers/IO and porting the compiler.
 Ongoing efforts on [#5430](https://github.com/crystal-lang/crystal/pull/5430).
 
 ### Type system review
@@ -25,16 +24,10 @@ Allow the compiler to re-use information from previous compilations, by defining
 
 ## Standard library
 Implement the missing or review the existing following modules from the standard library:
-- OpenSSL (e.g. certificates)
+- TLS library
 - File, FileUtils
 - HTTP/2
-- WebSocket
-- Time, Time::Span, TZ support
 - Logger
-- FTP
-- SMTP
-- ~~Random~~
-- ~~SecureRandom~~
 - XML
 - Test mocks
 
@@ -52,18 +45,3 @@ Improve Crystal's playground by adding shards' workbooks to explore the usage of
 
 ### IDE support
 Make use of Crystal's compile-time type information to develop better IDE tools, such as in-place documentation, autocomplete or refactoring tools.
-
-## Shard ideas
-Ideas to be developed as Crystal shards, including entire implementations, bindings to existing libraries, drivers or wrappers for external services, etc; ideally to be community-maintained.
-
-- [ ] GraphQL server
-- [ ] RethinkDB driver
-- [ ] ElasticSearch API wrapper
-- [ ] GRPC protocol implementation
-- [ ] DSL for writing Ruby extensions
-- [ ] GNUPlot (or similar) bindings
-- [ ] ImageMagick (or similar) bindings
-- [ ] LAPACK (or similar) bindings
-- [ ] Desktop UI controls bindings for multiple platforms
-- [ ] Machine learning and data science libraries
-- [ ] Game development framework
