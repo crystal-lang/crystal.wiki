@@ -20,9 +20,9 @@ Tier 1 platforms can be thought of as “guaranteed to work”. Specifically the
 
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
-| x86_64-apple-darwin |	✓ | ✓ |	64-bit OSX (10.7+, Lion+) |
+| x86_64-darwin |	✓ | ✓ |	64-bit OSX (10.7+, Lion+) |
 | x86_64-linux-gnu | ✓ | ✓ | 64-bit Linux (2.6.18+) |
-| i686-linux-gnu | ✓ | ✓ | 32-bit Linux (2.6.18+) |
+| i386-linux-gnu | ✓ | ✓ | 32-bit Linux (2.6.18+) |
 
 ***
 
@@ -33,12 +33,11 @@ Tier 2 platforms can be thought of as “expected to build”. Automated tests a
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | aarch64-linux-gnu | ✓ | ✓ | ARM 64-bit Linux (GNU, hardfloat) |
-| armv6-linux-gnueabihf | ✓ | ✓ | ARMv6 32-bit Linux (GNU, hardfloat) |
-| armv7-linux-gnueabihf | ✓ | ✓ | ARMv7 32-bit Linux (GNU, hardfloat) |
-| i686-linux-musl | ✓ | ✓ | 32-bit Linux (MUSL) |
+| arm-linux-gnueabihf | ✓ | ✓ | ARM 32-bit Linux (GNU, hardfloat) |
+| i386-linux-musl | ✓ | ✓ | 32-bit Linux (MUSL) |
 | x86_64-linux-musl | ✓ | ✓ | 64-bit Linux (MUSL) |
-| x86_64-unknown-openbsd | ✓ | ✓ | 64-bit OpenBSD (6.x) |
-| x86_64-unknown-freebsd | ✓ | ✓ | 64-bit FreeBSD (11.x) |
+| x86_64-openbsd | ✓ | ✓ | 64-bit OpenBSD (6.x) |
+| x86_64-freebsd | ✓ | ✓ | 64-bit FreeBSD (11.x) |
 
 ***
 
@@ -49,7 +48,7 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | i686-apple-darwin | ✓ |   | 32-bit OSX (10.7+, Lion+) |
-| x86_64-pc-windows-msvc | ✓ |  | 64-bit MSVC (Windows 7+) |
+| x86_64-windows-msvc | ✓ |  | 64-bit MSVC (Windows 7+) |
 
 ***
 
