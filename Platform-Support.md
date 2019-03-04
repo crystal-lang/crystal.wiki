@@ -48,7 +48,7 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | i686-apple-darwin | ✓ |   | 32-bit OSX (10.7+, Lion+) |
-| x86_64-windows-msvc | ✓ |  | 64-bit MSVC (Windows 7+) |
+| x86_64-windows-msvc |  |  | 64-bit MSVC (Windows 7+) |
 
 ***
 
