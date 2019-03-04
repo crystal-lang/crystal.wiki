@@ -26,11 +26,7 @@ To build crystal, a requisite is to have a working version of crystal itself alr
 sudo apt-get install \
   libbsd-dev \
   libedit-dev \
-  libevent-core-2.0-5 \
   libevent-dev \
-  libevent-extra-2.0-5 \
-  libevent-openssl-2.0-5 \
-  libevent-pthreads-2.0-5 \
   libgmp-dev \
   libgmpxx4ldbl \
   libssl-dev \
