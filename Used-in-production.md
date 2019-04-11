@@ -55,6 +55,10 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [CloudScreener](https://www.cloudscreener.com) - Micro Benchmark suite orchestrator.
 
+#### Media Systems
+
+* [MESO](https://meso.design) - We design digital systems for communicative spaces
+
 #### Misc
 
 * [IzRite Task Manager](https://izrite.com/) - Real Time Task Manager
