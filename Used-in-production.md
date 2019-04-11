@@ -59,6 +59,10 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [MESO](https://meso.design) - We design digital systems for communicative spaces
 
+#### Communication & Networking
+
+* [xevIT networking](https://www.xevit.com/en) - Communication, Networking, Security
+
 #### Misc
 
 * [IzRite Task Manager](https://izrite.com/) - Real Time Task Manager
