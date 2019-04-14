@@ -1,1 +1,0 @@
-https://github.com/crystal-lang/crystal.wiki.git
