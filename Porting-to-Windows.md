@@ -35,7 +35,7 @@ To see if it works run the following on Linux/Mac:
 
 ```bash
 $ echo 'puts "Hello world!"' > hello_world.cr
-$ bin/crystal build --cross-compile --target x86_64-pc-windows-msvc hello_world.cr
+$ bin/crystal build --cross-compile -Dgc_none --target x86_64-pc-windows-msvc hello_world.cr
 ```
 
 The compiler should print a linker command and emit an object file (here called `hello_world.o`). The object file needs to be copied onto a Windows machine, and put into the same directory that the libraries script was run. After that, the linker command needs to be run in the same directory as the object file on Windows in the *Developer Command Prompt for VS 2017* (should be in the start menu if you have installed VS Build Tools).
