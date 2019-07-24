@@ -3,6 +3,8 @@ Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/cr
 
 To compile Crystal for windows, you need to cross-compile from a supported platform (Ubuntu on Windows Subsystem for Linux or native/virtual machine running Linux or Mac OSX).
 
+When running WSL with Ubuntu, it's recommended to use Ubuntu 16.04.
+
 # Install libraries
 
 A script is available to automate building the required libraries to experiment with Crystal on Windows.
@@ -48,6 +50,17 @@ Hello world!
 ```
 
 Replace `C:\Crystal` with the directory the libraries script was run in.
+
+## VS 2019
+
+With Visual Studio 2019 you need to use the *x86_64 Cross Tools Command Promt for vs 2019* running the following commands:
+
+```bash
+> cd C:\Crystal\
+> cl "hello_world.o" "/Fehello_world" pcre.lib gc.lib advapi32.lib libcmt.lib legacy_stdio_definitions.lib
+> hello_world.exe
+Hello world!
+```
 
 # crystal-windows Script
 
