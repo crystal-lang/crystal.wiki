@@ -18,6 +18,7 @@ Welcome to the Crystal Wiki!
 * Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
 * Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal), [vscode-crystal-ide](https://github.com/kofno/crystal-ide) and [vscode-crystal-lang](https://github.com/faustinoaq/vscode-crystal-lang)
 * TextMate: [Crystal.bundle](https://github.com/huacnlee/Crystal.tmbundle)
+* Acme: [acmecrystal](https://github.com/ilanpillemer/acmecrystal)
 * And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
 
 # CI integrations
