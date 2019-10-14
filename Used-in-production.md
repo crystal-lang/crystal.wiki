@@ -2,6 +2,7 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 #### Gaming/Entertainment
 
+* [Invidious](https://invidio.us) - Alternative front-end to YouTube.
 * [Neopoly GmbH](https://www.neopoly.de) - Online games and services.
 * [Play it My way](https://playitmyway.org) - Edit profanities etc. out of online videos.
 
