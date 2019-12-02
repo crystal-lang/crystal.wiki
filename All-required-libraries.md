@@ -62,6 +62,8 @@ sudo dnf -y install \
 
 ## Mac OSX (with homebrew)
 
+> You may find some more up-to-date packages in [./bin/ci](https://github.com/crystal-lang/crystal/blob/master/bin/ci#L108) (see the `brew install` commands in the `prepare_build` function.)
+
 ```
 xcode-select --install
 brew install \
@@ -70,8 +72,11 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm
-brew link llvm --force
+  llvm@8 \
+  pcre \
+  openssl \
+  pkg-config
+brew link --force llvm@8
 ```
 
 No boehm gc from source needed OS X, the bdw-gc brew package works well.
