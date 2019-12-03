@@ -37,11 +37,12 @@ will be automatically aligned.
 ## Image Processing
 
 
-| Ruby Gem   | Crystal Shard                                                                                                                       |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| minimagick | [stumpycr](https://github.com/stumpycr), [flexo](https://github.com/pschulze/flexo), [imgkit](https://github.com/Hentioe/imgkit.cr) |
-| chunky_png | [stumpy_png](https://github.com/stumpycr/stumpy_png)                                                                                |
-| rqrcode    | [qrcode_img.cr](https://github.com/Hentioe/qrcode_img.cr) (libqrencode wrapper)                                                     |
+| Ruby Gem           | Crystal Shard                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| minimagick         | [stumpycr](https://github.com/stumpycr), [imgkit](https://github.com/Hentioe/imgkit.cr) |
+| chunky_png         | [stumpy_png](https://github.com/stumpycr/stumpy_png)                                    |
+| rqrcode            | [qrcode_img.cr](https://github.com/Hentioe/qrcode_img.cr) (libqrencode wrapper)         |
+| phashion, imatcher | [flexo](https://github.com/pschulze/flexo)                                              |
 
 
 ## Debugging
