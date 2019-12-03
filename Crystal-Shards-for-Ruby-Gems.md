@@ -66,7 +66,7 @@ will be automatically aligned.
 | puffing-billy           | *(pending)*                                                                                                                                                                     |
 | webmock                 | [webmock.cr](https://github.com/manastech/webmock.cr)                                                                                                                           |
 | timecop                 | [timecop.cr](https://github.com/waterlink/timecop.cr)                                                                                                                           |
-| factory_bot             | [luckyframework/avram](https://github.com/luckyframework/avram) ([Guide](https://luckyframework.org/guides/database/testing))                                                   |
+| factory_bot             | [luckyframework/avram](https://github.com/luckyframework/avram) ([Creating Test Data (Guide)](https://luckyframework.org/guides/database/testing))                                                   |
 | faker                   | [faker](https://github.com/askn/faker)                                                                                                                                          |
 | json-schema-faker (NPM) | *(pending)*                                                                                                                                                                     |
 | simplecov               | [crystal-coverage](https://github.com/anykeyh/crystal-coverage)                                                                                                                 |
