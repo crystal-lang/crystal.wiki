@@ -9,6 +9,12 @@ Welcome to the Crystal Wiki!
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 * [Platform Support](https://github.com/crystal-lang/crystal/wiki/Platform-Support)
 
+# Crystal Libraries (Shards)
+
+* [CrystalShards.xyz](http://crystalshards.xyz)
+* [Awesome Crystal](https://github.com/veelenga/awesome-crystal)
+* [Crystal Shards for Ruby Gems](https://github.com/crystal-lang/crystal/wiki/Crystal-Shards-for-Ruby-Gems)
+
 # Editor support
 
 * Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
