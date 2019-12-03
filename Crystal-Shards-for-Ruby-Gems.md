@@ -1,4 +1,4 @@
-This wiki page lists Ruby gems that have an equivalent [Crystal Shard](http://crystalshards.xyz/).
+This wiki page lists some Ruby gems that have an equivalent [Crystal Shard](http://crystalshards.xyz/).
 (Some crystal shards are a 1:1 port, while others are only inspired by Ruby gems or frameworks.)
 
 <!--
