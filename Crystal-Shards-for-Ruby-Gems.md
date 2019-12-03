@@ -34,7 +34,7 @@ will be automatically aligned.
 | bad_word_detector                      | *(pending)*                                                                                                                                                                                                                                                                                     |
 | json / oj                              | [any_hash](https://github.com/Sija/any_hash.cr)                                                                                                                                                                                                                                                 |
 
-## Image Processing
+## Image Processing, Barcodes, QR Codes
 
 
 | Ruby Gem           | Crystal Shard                                                                           |
@@ -42,6 +42,7 @@ will be automatically aligned.
 | minimagick         | [stumpycr](https://github.com/stumpycr), [imgkit](https://github.com/Hentioe/imgkit.cr) |
 | chunky_png         | [stumpy_png](https://github.com/stumpycr/stumpy_png)                                    |
 | rqrcode            | [qrcode_img.cr](https://github.com/Hentioe/qrcode_img.cr) (libqrencode wrapper)         |
+| barby, pdf417      | *(pending)*                                                                             |
 | phashion, imatcher | [flexo](https://github.com/pschulze/flexo)                                              |
 
 
@@ -52,7 +53,7 @@ will be automatically aligned.
 | irb          | [icr](https://github.com/crystal-community/icr)                                                                                                    |
 | pry / byebug | [cry](https://shards.info/repos/paulcsmith/cry), [amber/cryal-debug](https://github.com/amberframework/docs/blob/master/examples/crystal-debug.md) |
 
-## Testing / Linting
+## Testing, Linting
 
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
