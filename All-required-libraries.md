@@ -2,7 +2,7 @@ This is a list of known required libraries needed to run Crystal's specs.
 
 ## General
 
-You will need LLVM 3.8, 3.9, 4.0, 5.0, 6.0.1, 7.0, or 8.0.
+You will need LLVM 7.0+ .
 
 You will also need [BOEHM GC](http://www.hboehm.info/gc/) 7.6 or greater (because of [this commit](https://github.com/ivmai/bdwgc/commit/e2a14481796cd4b073298a9c895b03015c72e02c)). 
 If your distro does not have a new enough package, one way is to install the latest bdw git master (you may need `autoreconf`, `automake`, `libtool`, `make`, `g++`, `pkg-config` and `diff` packages prerequisites):
@@ -36,13 +36,15 @@ sudo apt-get install \
   automake \
   libtool \
   git \
-  llvm \
-  llvm-dev \
+  llvm-7 \
+  llvm-7-dev \
   libpcre3-dev \
   build-essential -y
 ```
 
 You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.  However, some distros might, test it via `apt install libgc-dev` and if crystal `make` works OK, it's new enough, regardless of release number.
+
+If your default llvm is newer than 7 then you don't need to install llvm-7.  6 doesn't work.
 
 ### Fedora
 
