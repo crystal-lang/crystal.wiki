@@ -36,8 +36,8 @@ sudo apt-get install \
   automake \
   libtool \
   git \
-  llvm-7 \
-  llvm-7-dev \
+  llvm \
+  llvm-dev \
   libpcre3-dev \
   build-essential -y
 ```
