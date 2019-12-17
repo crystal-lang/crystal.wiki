@@ -35,6 +35,7 @@ will be automatically aligned.
 | rack-rewrite                           | [Specify fallback routes in Lucky, etc.](https://luckyframework.org/guides/http-and-routing/routing-and-params#fallback-routing)                                                                                                                                                                |
 | bad_word_detector                      | *(pending)*                                                                                                                                                                                                                                                                                     |
 | json / oj                              | [any_hash](https://github.com/Sija/any_hash.cr)                                                                                                                                                                                                                                                 |
+| jbuilder                               | [jbuilder](https://github.com/shootingfly/jbuilder)                                                                                                                                                                                                                                             |
 
 
 ## Image Processing, Barcodes, QR Codes
