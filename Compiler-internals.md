@@ -44,9 +44,9 @@ When the user writes this:
 ```crystal
 class Foo
   class Bar
-  	def baz
-    	1
-  	end
+    def baz
+      1
+    end
   end
 end
 ```
