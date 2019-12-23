@@ -18,6 +18,8 @@ make check
 sudo make install
 ```
 
+Note: For experimental multi-thread, an [upstream patch](https://github.com/ivmai/bdwgc/commit/5668de71107022a316ee967162bc16c10754b9ce) is needed until the next bdw-gc official release. The compiler ships with an embedded GC with this patch already.
+
 To build crystal, a requisite is to have a working version of crystal itself already installed, see one of the non "from sources" option or use [cross compilation](https://crystal-lang.org/docs/syntax_and_semantics/cross-compilation.html) to bootstrap a compiler for your current OS.
 
 ### Ubuntu
@@ -32,19 +34,23 @@ sudo apt-get install \
   libssl-dev \
   libxml2-dev \
   libyaml-dev \
-  libreadline-dev \
   automake \
   libtool \
   git \
-  llvm-7 \
-  llvm-7-dev \
+  llvm-8 \
+  llvm-8-dev \
+  lld-8 \
   libpcre3-dev \
   build-essential -y
+
+ln -sf /usr/bin/ld.lld-8 /usr/bin/ld.lld
 ```
 
 You will likely have to install bdw gc from source, above, most distro's don't have a new enough package of it.  However, some distros might, test it via `apt install libgc-dev` and if crystal `make` works OK, it's new enough, regardless of release number.
 
-If your default llvm is newer than 7 then you don't need to install llvm-7.  6 doesn't work.
+If your default llvm is newer than 7 then you don't need to install llvm-8. 6 doesn't work.
+
+For compiling `std_spec` it is required to have `lld` symlinked as `/usr/bin/ld.lld` so `cc -fuse-ld=lld` works.
 
 ### Fedora
 
@@ -58,7 +64,6 @@ sudo dnf -y install \
   libyaml-devel \
   llvm-static \
   openssl-devel \
-  readline-devel \
   redhat-rpm-config
 ```
 
@@ -74,7 +79,7 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm@8 \
+  llvm \
   pcre \
   openssl \
   pkg-config
