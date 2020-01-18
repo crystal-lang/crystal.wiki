@@ -56,14 +56,20 @@ For compiling `std_spec` it is required to have `lld` symlinked as `/usr/bin/ld.
 
 ```
 sudo dnf -y install \
+  gcc \
+  gcc-c++ \
   gmp-devel \
   libbsd-devel \
   libedit-devel \
   libevent-devel \
   libxml2-devel \
   libyaml-devel \
+  llvm-devel \
   llvm-static \
+  libstdc++-static \
+  make \
   openssl-devel \
+  pcre-devel \
   redhat-rpm-config
 ```
 
