@@ -205,3 +205,44 @@ This, of course, applies to any generic type, not only Array.
 ## Why there are no increment (`++`) and decrement (`--`) operators?
 
 See [Why don't you add syntax for XYZ?](#why-dont-you-add-syntax-for-xyz)
+
+## Is there an equivalent to Ruby's `Array#pack`/`String#unpack`
+
+Actually, Crystal has a far superior tool for solving the problems that pack/unpack solve: [`IO`](https://crystal-lang.org/api/latest/IO.html). You can do almost the same things as with pack/unpack and it even offers better readable code, type safety, and more performance and flexibility.
+Example:
+```cr
+n = [65, 66, 67]
+
+# Ruby
+n.pack("ccc") #=> "ABC"
+
+# Crystal
+String.build do |io|
+  n.each do |number|
+    io.write_byte number.to_u8
+  end
+end #=> "ABC"
+```
+The Crystal implementation is a bit more verbose, but that only helps to understand what the code actually does instead of having to decipher the meaning of a cryptic pack format string.
+
+While `IO` *can* be used to generate a `String` instance, there's even a better data type for generic byte sequences: [`Bytes`](https://crystal-lang.org/api/latest/Bytes.html) (aka `Slice(UInt8)`).
+
+```cr
+numbers = [65, 66, 67]
+
+io = IO::Memory.new
+# Equivalent to `numbers.pack('e*')`:
+numbers.each do |n|
+  io.write_bytes n.to_f32, IO::ByteFormat::LittleEndian
+end
+bytes = io.to_slice # => Bytes[0, 0, 130, 66, 0, 0, 132, 66, 0, 0, 134, 66]
+io.rewind
+# Equivalent to `bytes.unpack('e*')
+numbers = [] of Float32
+loop do
+  numbers << io.read_bytes Float32, IO::ByteFormat::LittleEndian
+rescue IO::EOFError
+  break
+end
+numbers # => [65.0, 66.0, 67.0]
+```
