@@ -53,7 +53,7 @@ Replace `C:\Crystal` with the directory the libraries script was run in.
 
 ## VS 2019
 
-With Visual Studio 2019 you need to use the *x86_64 Cross Tools Command Promt for vs 2019* running the following commands:
+With Visual Studio 2019 you need to use the *x86_64 Cross Tools Command Prompt for vs 2019* running the following commands:
 
 ```bash
 > cd C:\Crystal\
@@ -107,7 +107,7 @@ Download and unpack [libpcre 8.42](https://ftp.pcre.org/pub/pcre/pcre-8.42.tar.g
 
 ```terminal
 mkdir build && cd build
-cmake .. -G "Visual Studio 15 2017 Win64" -DBUILD_SHARED_LIBS=OFF -DPCRE_SUPPORT_UTF=ON ^
+cmake .. -G "Visual Studio 15 2017 Win64" -DBUILD_SHARED_LIBS=OFF -DPCRE_SUPPORT_UNICODE_PROPERTIES=ON ^
          -DPCRE_SUPPORT_JIT=ON -DPCRE_STATIC_RUNTIME=ON
 cmake --build . --config release
 ```
