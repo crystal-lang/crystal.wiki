@@ -26,7 +26,7 @@ Allow the compiler to re-use information from previous compilations, by defining
 Implement the missing or review the existing following modules from the standard library:
 - TLS library
 - File, FileUtils
-- HTTP/2
+- HTTP/2 [#2125](https://github.com/crystal-lang/crystal/issues/2125)
 - Logger
 - XML
 - Test mocks
