@@ -59,6 +59,7 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 #### Media Systems
 
 * [MESO](https://meso.design) - We design digital systems for communicative spaces
+* [Play it My way](https://playitmyway.org/) see [(source)](https://github.com/rdp/sensible-cinema/tree/master/html5_javascript/kemal_server) - Amazon movies/youtube EDL manager to watch with objectionable scenes removed backend. 
 
 #### Communication & Networking
 
