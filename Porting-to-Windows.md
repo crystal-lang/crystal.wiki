@@ -9,7 +9,7 @@ When running WSL with Ubuntu, it's recommended to use Ubuntu 16.04.
 
 A script is available to automate building the required libraries to experiment with Crystal on Windows.
 
-1. Download the script from [here](https://gist.github.com/RX14/c6ca69bfbe1f21d30d1e0b5ed3c15199) and the [Build Tools for Visual Studio 2017](https://www.visualstudio.com/de/downloads/) installer (Scroll down to **Tools for Visual Studio 2017**)
+1. Download the script from [here](https://gist.github.com/RX14/c6ca69bfbe1f21d30d1e0b5ed3c15199) and the [Build Tools for Visual Studio 2017](https://visualstudio.microsoft.com/downloads/) installer (Scroll down to **Tools for Visual Studio 2017**)
 
 ![](https://owo.sh/7812a2.png)
 
