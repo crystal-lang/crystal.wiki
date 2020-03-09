@@ -78,7 +78,7 @@ sudo dnf -y install \
 > You may find some more up-to-date packages in [./bin/ci](https://github.com/crystal-lang/crystal/blob/master/bin/ci#L108) (see the `brew install` commands in the `prepare_build` function.)
 
 ```
-xcode-select --install
+xcode-select --install # shouldn't be needed, homebrew installs it for you
 brew install \
   bdw-gc \
   gmp \
@@ -89,7 +89,7 @@ brew install \
   pcre \
   openssl \
   pkg-config
-brew link --force llvm@8
+brew link --force llvm # it'll fail and give you instructions for adding llvm your PATH, do it, restart terminal.
 ```
 
 No boehm gc from source needed OS X, the bdw-gc brew package works well.
