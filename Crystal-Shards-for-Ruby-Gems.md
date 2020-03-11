@@ -55,7 +55,7 @@ will be automatically aligned.
 | Ruby Gem     | Crystal Shard                                                                                                                                      |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | irb          | [icr](https://github.com/crystal-community/icr)                                                                                                    |
-| pry / byebug | [cry](https://shards.info/repos/paulcsmith/cry), [amber/crystal-debug](https://github.com/amberframework/docs/blob/master/examples/crystal-debug.md) |
+| byebug | [amber/crystal-debug](https://github.com/amberframework/docs/blob/master/examples/crystal-debug.md) |
 
 ## Testing, Linting
 
