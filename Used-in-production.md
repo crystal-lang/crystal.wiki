@@ -4,7 +4,6 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [Invidious](https://invidio.us) - Alternative front-end to YouTube.
 * [Neopoly GmbH](https://www.neopoly.de) - Online games and services.
-* [Play it My way](https://playitmyway.org) - Edit profanities etc. out of online videos.
 
 #### SaaS products
 
@@ -59,7 +58,7 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 #### Media Systems
 
 * [MESO](https://meso.design) - We design digital systems for communicative spaces
-* [Play it My way](https://playitmyway.org/) see [(source)](https://github.com/rdp/sensible-cinema/tree/master/html5_javascript/kemal_server) - Amazon movies/youtube EDL manager to watch with objectionable scenes removed backend. 
+* [Play it My way](https://playitmyway.org/) see [(source)](https://github.com/rdp/sensible-cinema/tree/master/html5_javascript/kemal_server) - Amazon movies/youtube EDL manager to watch with objectionable scenes removed backend. Edit the profanities out of movies!
 
 #### Communication & Networking
 
