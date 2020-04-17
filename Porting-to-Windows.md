@@ -6,7 +6,9 @@ To compile Crystal for Windows, you need to cross-compile from a different platf
 Note some convenient options, unless you want to run both systems natively:
 
 * Windows 10 host system and Windows Subsystem for Linux to run Ubuntu (18.04 recommended).
-* Linux or macOS host system with a virtual machine running Windows. As an option, Microsoft [provides Windows 10 virtual machine images for free](https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/), it can be used with VirtualBox.
+* Linux or macOS host system with a virtual machine running Windows.
+    * As an option, Microsoft [provides Windows 10 virtual machine images for free](https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/), it can be used with VirtualBox.
+    * Don't forget to give it some RAM! 4 GiB is enough.
 
 # Setting up Crystal to cross-compile for Windows
 
@@ -72,6 +74,8 @@ mv pcre\Release\pcre.lib .
 mv bdwgc\Release\gc.lib .
 ```
 
+(If you're pasting commands, don't forget to press Return after the last line, as it likely didn't execute.)
+
 This should have created the `pcre.lib` and `gc.lib` files (static libraries) in the current folder; the rest can be deleted.
 
 The above instructions are adapted from the [continuous testing setup](https://github.com/oprypin/crystal/blob/gh-ci/.github/workflows/win.yml), feel free to consult it directly.
@@ -98,6 +102,8 @@ Hello world!
 
 ## Building LLVM
 
+[Download Python](https://www.python.org/downloads/windows/) (latest version) as a prerequisite and install it.
+
 [Download LLVM](https://releases.llvm.org/download.html) **source code** (this was tested with LLVM 10.0.0) and extract it as *llvm* directory. Here's a shortcut for that, using PowerShell and 7-Zip:
 
 ```powershell
@@ -111,13 +117,17 @@ Go into the source directory and build it:
 
 ```powershell
 cd llvm
-cmake . -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_USE_CRT_RELEASE=MT -DBUILD_SHARED_LIBS=OFF
+cmake . -DBUILD_SHARED_LIBS=OFF -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_USE_CRT_RELEASE=MT  -DLLVM_INCLUDE_TESTS=NO
 cmake --build . --config Release
 ```
 
 ## Building Crystal for Windows
 
-This assumes you have Crystal source code on both the host system and on Windows.
+This assumes you have [Crystal source code](https://github.com/crystal-lang/crystal) on both the host system and on Windows. That can work nicely with a shared directory (on WSL you can use "/mnt/c/crystal"). Importantly, the files need to be put directly into "C:\crystal" rather than a subdirectory "C:\crystal\crystal". You may need to move all files one level up.
+
+On the host system you might also need to run `make` first, to get *llvm_ext* built.
+
+Cross-compile the compiler:
 
 ```bash
 $ LLVM_TARGETS=X86 bin/crystal build --cross-compile --target x86_64-pc-windows-msvc src/compiler/crystal.cr -Dwithout_playground
@@ -137,7 +147,7 @@ The linker command actually needs significant modifications to work:
 > cl crystal.o /Fecrystal src\llvm\ext\llvm_ext.o llvm\Release\lib\LLVM*.lib pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib /F10000000
 ```
 
-On linking errors you might also need to delete the file *llvm\Release\lib\LLVM-C.lib*.
+In case of linking errors you might also need to delete the file *llvm\Release\lib\LLVM-C.lib*.
 
 ### Building an example fully on Windows
 
