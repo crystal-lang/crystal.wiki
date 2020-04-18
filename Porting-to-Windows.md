@@ -117,7 +117,7 @@ Go into the source directory and build it:
 
 ```powershell
 cd llvm
-cmake . -DBUILD_SHARED_LIBS=OFF -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_USE_CRT_RELEASE=MT  -DLLVM_INCLUDE_TESTS=NO
+cmake . -DBUILD_SHARED_LIBS=OFF -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_USE_CRT_RELEASE=MT
 cmake --build . --config Release
 ```
 
@@ -125,7 +125,7 @@ cmake --build . --config Release
 
 This assumes you have [Crystal source code](https://github.com/crystal-lang/crystal) on both the host system and on Windows. That can work nicely with a shared directory (on WSL you can use "/mnt/c/crystal"). Importantly, the files need to be put directly into "C:\crystal" rather than a subdirectory "C:\crystal\crystal". You may need to move all files one level up.
 
-On the host system you might also need to run `make` first, to get *llvm_ext* built.
+On the host system you will also need to run `make deps` first, to get *llvm_ext* built.
 
 Cross-compile the compiler:
 
@@ -138,7 +138,7 @@ Again, a suggested linker command will be printed, which you need to run on Wind
 But before we get to that, also compile Crystal's LLVM extensions:
 
 ```cmd
-> cl /c src\llvm\ext\llvm_ext.cc -I llvm\include /Fosrc\llvm\ext\llvm_ext.o
+> cl /MT /c src\llvm\ext\llvm_ext.cc -I llvm\include /Fosrc\llvm\ext\llvm_ext.o
 ```
 
 The linker command actually needs significant modifications to work:
@@ -147,7 +147,7 @@ The linker command actually needs significant modifications to work:
 > cl crystal.o /Fecrystal src\llvm\ext\llvm_ext.o llvm\Release\lib\LLVM*.lib pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib /F10000000
 ```
 
-In case of linking errors you might also need to delete the file *llvm\Release\lib\LLVM-C.lib*.
+In case of linking errors you may need to delete the file *llvm\Release\lib\LLVM-C.lib*.
 
 ### Building an example fully on Windows
 
