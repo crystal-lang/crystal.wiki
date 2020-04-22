@@ -13,6 +13,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [BlockVue](https://blockvue.com) - Virtual and VR tours for commercial real estate
 
+* [DataEncrypt](https://dataencrypt.me) - Collaborate and share information securely
+
 * [JSON Keeper](https://jsonkeeper.com) - Simple, static JSON hosting service for web and mobile apps
 
 * [NamingMatters](http://www.namingmatters.com/) - Trademark pre-clearance and search
