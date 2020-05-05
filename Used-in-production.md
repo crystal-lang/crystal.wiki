@@ -69,6 +69,5 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 #### Misc
 
-* [IzRite Task Manager](https://izrite.com/) - Real Time Task Manager
 * [Nginx Shiny Exporter](https://github.com/serge-name/nginx-prometheus-shiny-exporter) — An exporter for [Prometheus](https://prometheus.io/) monitoring
 * [muse-dl](https://github.com/captn3m0/muse-dl) - An ebook downloader for Project MUSE, which stitches them together into a single-file using `pdftk`.
