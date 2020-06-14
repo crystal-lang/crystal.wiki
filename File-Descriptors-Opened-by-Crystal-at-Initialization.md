@@ -1,4 +1,4 @@
-You may be concerned by the file descriptors your Crystal program has open for security reasons, or because you are checking for file descriptor leaks.
+You may be concerned by the file descriptors your Crystal program has open: for security reasons, or because you are checking for file descriptor leaks.
 
 On Unix-like systems, at initialization, Crystal opens:
 
