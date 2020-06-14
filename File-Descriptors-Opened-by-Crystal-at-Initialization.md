@@ -8,4 +8,4 @@ On Unix-like systems, at initialization, Crystal opens:
 
 Most Unix-like systems have file descriptors 0, 1, and 2 open for stdin, stdout, and stderr when they execute any program. So your Crystal program will have those file descriptors.
 
-This makes a total of 11 file descriptors you should expect to see when a minimal Crystal program starts. Depending on your app, you can also expect to see a socket open for your database connection, a socket for accepting web connections, and additional sockets for the existing connections.
+This makes a total of 11 file descriptors you should expect to see when a minimal Crystal program starts. Depending on your app, you can also expect to see one or more sockets open for your database connection, a socket for accepting web connections, and additional sockets for the existing connections.
