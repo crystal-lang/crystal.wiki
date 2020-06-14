@@ -1,3 +1,5 @@
+You may be concerned by the file descriptors your Crystal program has open for security reasons, or because you are checking for file descriptor leaks.
+
 On Unix-like systems, at initialization, Crystal opens:
 
 * A copy of each of stdin, stdout, and stderr if these are terminal devices. These would appear as file descriptors 3, 4, and 5 if all of stdin, stdout, and stderr are connected to a terminal.
