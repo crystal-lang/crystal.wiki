@@ -34,6 +34,7 @@ Welcome to the Crystal Wiki!
 * [CircleCI](https://crystal-lang.org/2018/09/04/using-circleci-2.0-for-your-crystal-projects.html)
 
 # In Depth
+* [File Descriptors Opened by Crystal at Initialization](https://github.com/crystal-lang/crystal/wiki/File-Descriptors-Opened-by-Crystal-at-Initialization)
 
 # Working together
 
