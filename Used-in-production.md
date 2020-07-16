@@ -25,6 +25,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [Void](https://voidapp.co/) – Read + Retain in a distracted world
 
+* [PlaceOS](https://place.technology/) - Connects everything in your office, tenancy or building to create a seamless user experience
+
 #### Software Development
 
 * [Bulutfon](https://www.bulutfon.com/) - Cloud Voice & VOIP solution for Turkey.
@@ -44,6 +46,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 * [Protel](http://www.protel.com.tr/en) - Changing the game in POS Systems and Hospitality.
 
 * [Red Panthers](https://redpanthers.co) - Web application design and development, from Kochi, India. Build POS (Point of Sale) system and local web api servers using Crystal & Kemal.
+
+* [RedAnt](https://redant.com.au/) - Sydney-based technical agency
 
 #### Bioinformatics
 
