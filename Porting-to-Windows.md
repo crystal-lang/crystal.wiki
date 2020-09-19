@@ -89,11 +89,11 @@ $ echo 'puts "Hello world!"' > hello_world.cr
 $ bin/crystal build --cross-compile --target x86_64-pc-windows-msvc hello_world.cr
 ```
 
-The compiler should emit an object file (*hello_world.o*) and print a suggested linker command. The object file needs to be copied onto a Windows machine, and put into the same directory that the libraries from before are in. After that, the linker command needs to be run there, from *x64 Native Tools Command Prompt for VS 2019*:
+The compiler should emit an object file (*hello_world.obj*) and print a suggested linker command. The object file needs to be copied onto a Windows machine, and put into the same directory that the libraries from before are in. After that, the linker command needs to be run there, from *x64 Native Tools Command Prompt for VS 2019*:
 
 ```cmd
 > cd C:\crystal
-> cl hello_world.o "/Fehello_world" pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib
+> cl hello_world.obj "/Fehello_world" pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib
 > .\hello_world.exe
 Hello world!
 ```
@@ -133,18 +133,18 @@ Cross-compile the compiler:
 $ LLVM_TARGETS=X86 bin/crystal build --cross-compile --target x86_64-pc-windows-msvc src/compiler/crystal.cr -Dwithout_playground
 ```
 
-Again, a suggested linker command will be printed, which you need to run on Windows after copying *crystal.o*.
+Again, a suggested linker command will be printed, which you need to run on Windows after copying *crystal.obj*.
 
 But before we get to that, also compile Crystal's LLVM extensions:
 
 ```cmd
-> cl /MT /c src\llvm\ext\llvm_ext.cc -I llvm\include /Fosrc\llvm\ext\llvm_ext.o
+> cl /MT /c src\llvm\ext\llvm_ext.cc -I llvm\include /Fosrc\llvm\ext\llvm_ext.obj
 ```
 
 The linker command actually needs significant modifications to work:
 
 ```cmd
-> cl crystal.o /Fecrystal src\llvm\ext\llvm_ext.o llvm\Release\lib\LLVM*.lib pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib /F10000000
+> cl crystal.obj /Fecrystal src\llvm\ext\llvm_ext.obj llvm\Release\lib\LLVM*.lib pcre.lib gc.lib advapi32.lib legacy_stdio_definitions.lib libcmt.lib /F10000000
 ```
 
 In case of linking errors you may need to delete the file *llvm\Release\lib\LLVM-C.lib*.
