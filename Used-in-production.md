@@ -49,6 +49,8 @@ Crystal is still changing and growing rapidly. Here we list the brave folks who 
 
 * [RedAnt](https://redant.com.au/) - Sydney-based technical agency
 
+* [Wysdom](http://wysdom.co.uk/) - Dental Practice Management Systems
+
 #### Bioinformatics
 
 * [Diploid](http://www.diploid.com/) - Human genome interpretation  
