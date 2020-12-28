@@ -32,6 +32,7 @@ Welcome to the Crystal Wiki!
 
 * [Travis](https://docs.travis-ci.com/user/languages/crystal/)
 * [CircleCI](https://crystal-lang.org/2018/09/04/using-circleci-2.0-for-your-crystal-projects.html)
+* [GitHub Actions](https://github.com/oprypin/install-crystal)
 
 # In Depth
 * [File Descriptors Opened by Crystal at Initialization](https://github.com/crystal-lang/crystal/wiki/File-Descriptors-Opened-by-Crystal-at-Initialization)
