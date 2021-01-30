@@ -4,10 +4,10 @@ This roadmap defines the things that we want to have in the language and plan to
 Stuff that has to do with the language syntax, semantic and runtime.
 
 ### Concurrency
-Add multithreading support, so fibers can run on multiple threads. 
+Finalize multithreading support, so fibers can run on multiple threads. 
 
 ### Windows support
-Add support for compiling and running on Windows platforms, implementing the required changes in both the languages and the standard library. Cross-compiling already works for simple programs. Next steps are fibers/IO and porting the compiler.
+Finalize support for Windows platform. The compiler already works, but some stdlib features like concurrency support are still missing. 
 Ongoing efforts on [#5430](https://github.com/crystal-lang/crystal/pull/5430).
 
 ### Type system review
@@ -27,7 +27,6 @@ Implement the missing or review the existing following modules from the standard
 - TLS library
 - File, FileUtils
 - HTTP/2 [#2125](https://github.com/crystal-lang/crystal/issues/2125)
-- Logger
 - XML
 - Test mocks
 
