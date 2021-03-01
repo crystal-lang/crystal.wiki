@@ -23,7 +23,7 @@ Welcome to the Crystal Wiki!
 * Spacemacs: [spacemacs-crystal-layer](https://github.com/brantou/spacemacs-crystal-layer)
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/vim-crystal/vim-crystal)
-* Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal), [vscode-crystal-ide](https://github.com/kofno/crystal-ide) and [vscode-crystal-lang](https://github.com/faustinoaq/vscode-crystal-lang)
+* Visual Studio Code: [crystal-lang-tools.crystal-lang](https://marketplace.visualstudio.com/items?itemName=crystal-lang-tools.crystal-lang)
 * TextMate: [Crystal.bundle](https://github.com/huacnlee/Crystal.tmbundle)
 * Acme: [acmecrystal](https://github.com/ilanpillemer/acmecrystal)
 * And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
