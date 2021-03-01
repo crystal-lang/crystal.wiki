@@ -19,14 +19,7 @@ Welcome to the Crystal Wiki!
 
 # Editor support
 
-* Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual)
-* Emacs: [crystal-mode](https://github.com/crystal-lang-tools/emacs-crystal-mode)
-* Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
-* Vim: [vim-crystal](https://github.com/vim-crystal/vim-crystal)
-* Visual Studio Code: [crystal-lang-tools.crystal-lang](https://marketplace.visualstudio.com/items?itemName=crystal-lang-tools.crystal-lang)
-* TextMate: [Crystal.bundle](https://github.com/huacnlee/Crystal.tmbundle)
-* Acme: [acmecrystal](https://github.com/ilanpillemer/acmecrystal)
-* And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
+see [Editor Plugins on awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
 
 # CI integrations
 
