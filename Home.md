@@ -11,6 +11,7 @@ Welcome to the Crystal Wiki!
 
 # Crystal Libraries (Shards)
 
+* [Shardbox](https://shardbox.org/)
 * [Shards.info](http://shards.info/)
 * [CrystalShards.xyz](http://crystalshards.xyz)
 * [Awesome Crystal](https://github.com/veelenga/awesome-crystal)
@@ -18,9 +19,8 @@ Welcome to the Crystal Wiki!
 
 # Editor support
 
-* Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
+* Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual)
 * Emacs: [crystal-mode](https://github.com/crystal-lang-tools/emacs-crystal-mode)
-* Spacemacs: [spacemacs-crystal-layer](https://github.com/brantou/spacemacs-crystal-layer)
 * Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
 * Vim: [vim-crystal](https://github.com/vim-crystal/vim-crystal)
 * Visual Studio Code: [crystal-lang-tools.crystal-lang](https://marketplace.visualstudio.com/items?itemName=crystal-lang-tools.crystal-lang)
