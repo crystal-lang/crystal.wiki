@@ -49,6 +49,9 @@ Tier 3 platforms are those which the Crystal codebase has some sort of support f
 | Target | Compiler | Std | Description |
 | ------ | -------- | --- | ----------- |
 | x86_64-windows-msvc |  |  | 64-bit MSVC (Windows 7+) |
+| aarch64-darwin | | | ARM 64-bit OSX (Apple Silicon) |
+| x86_64-unknown-dragonfly | | | 64-bit DragonFlyBSD |
+| x86_64-unknown-netbsd | | | 64-bit NetBSD |
 
 ***
 
@@ -85,7 +88,6 @@ This is a list of other platforms that currently have no support that we're awar
 | wasm32-unknown-emscripten ||| WebAssembly via Emscripten ||
 | x86_64-apple-ios ||| 64-bit x86 iOS ||
 | x86_64-rumprun-netbsd ||| 64-bit NetBSD Rump Kernel ||
-| x86_64-unknown-netbsd ||| 64-bit NetBSD ||
 | aarch64-linux-android ||| ARM64 Android ||
 | aarch64-unknown-fuchsia ||| Fuchsia OS ||
 | armv5te-unknown-linux-gnueabi ||| ARMv5TE ||
@@ -108,7 +110,6 @@ This is a list of other platforms that currently have no support that we're awar
 | x86_64-pc-windows-msvc (XP) ||| Windows XP support ||
 | x86_64-sun-solaris ||| 64-bit Solaris/SunOS ||
 | x86_64-unknown-bitrig ||| 64-bit Bitrig ||
-| x86_64-unknown-dragonfly ||| 64-bit DragonFlyBSD ||
 | x86_64-unknown-fuchsia ||| Fuchsia OS ||
 | x86_64-unknown-haiku ||| 64-bit Haiku ||
 | x86_64-unknown-redox ||| Redox OS ||
