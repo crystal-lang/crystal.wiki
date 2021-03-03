@@ -11,10 +11,8 @@ Welcome to the Crystal Wiki!
 
 # Crystal Libraries (Shards)
 
-* [Shardbox](https://shardbox.org/)
-* [Shards.info](http://shards.info/)
-* [CrystalShards.xyz](http://crystalshards.xyz)
-* [Awesome Crystal](https://github.com/veelenga/awesome-crystal)
+see [Crystal Shards, Tools and Tutorials on crystal-lang.org](https://crystal-lang.org/community/#shards)
+
 * [Crystal Shards for Ruby Gems](https://github.com/crystal-lang/crystal/wiki/Crystal-Shards-for-Ruby-Gems)
 
 # Editor support
