@@ -7,7 +7,6 @@ Welcome to the Crystal Wiki!
 * [Language reference](http://crystal-lang.org/docs)
 * [API reference](https://crystal-lang.org/api)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
-* [Platform Support](https://github.com/crystal-lang/crystal/wiki/Platform-Support)
 
 # Crystal Libraries (Shards)
 
