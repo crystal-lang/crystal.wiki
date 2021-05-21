@@ -85,11 +85,11 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm \
+  llvm@11 \
   pcre \
   openssl \
   pkg-config
-brew link --force llvm # it'll fail and give you instructions for adding llvm your PATH, do it, restart terminal.
+brew link --force llvm@11 # it'll fail and give you instructions for adding llvm your PATH, do it, restart terminal.
 ```
 
 No boehm gc from source needed OS X, the bdw-gc brew package works well.
