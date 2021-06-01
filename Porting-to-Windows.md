@@ -84,7 +84,7 @@ cmake . -DBUILD_SHARED_LIBS=OFF -DLIBXML2_WITH_HTTP=OFF -DLIBXML2_WITH_FTP=OFF -
 cmake --build . --config Release
 cd ..
 
-mv libxml2\Release\libxml2s.lib .
+mv libxml2\Release\xml2.lib .
 ```
 
 (If you're pasting commands, don't forget to press Return after the last line, as it likely didn't execute.)
