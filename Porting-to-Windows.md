@@ -72,6 +72,19 @@ cd ..
 
 mv pcre\Release\pcre.lib .
 mv bdwgc\Release\gc.lib .
+
+# Download libxml2
+iwr https://github.com/GNOME/libxml2/archive/a230b728f1289dd24c1666856ac4fb55579c6dfb.zip -OutFile libxml2.zip
+Expand-Archive libxml2.zip -DestinationPath .
+mv libxml2* libxml2
+
+# Build libxml2
+cd libxml2
+cmake . -DBUILD_SHARED_LIBS=OFF -DLIBXML2_WITH_HTTP=OFF -DLIBXML2_WITH_FTP=OFF -DLIBXML2_WITH_TESTS=OFF -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH=OFF
+cmake --build . --config Release
+cd ..
+
+mv libxml2\Release\libxml2s.lib .
 ```
 
 (If you're pasting commands, don't forget to press Return after the last line, as it likely didn't execute.)
