@@ -98,11 +98,24 @@ cmake --build . --config Release
 cd ..
 
 mv libyaml/Release/yaml.lib .
+
+# Download libz
+iwr https://github.com/madler/zlib/archive/v1.2.11.zip -OutFile zlib.zip
+Expand-Archive zlib.zip -DestinationPath .
+mv zlib* zlib
+
+# Build libz
+cd zlib
+cmake . -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH=OFF
+cmake --build . --config Release
+cd ..
+
+mv zlib/Release/zlibstatic.lib z.lib
 ```
 
 (If you're pasting commands, don't forget to press Return after the last line, as it likely didn't execute.)
 
-This should have created the `pcre.lib` and `gc.lib` files (static libraries) in the current folder; the rest can be deleted.
+This should have created the `*.lib` files (static libraries) in the current folder; the rest can be deleted.
 
 The above instructions are adapted from the [continuous testing setup](https://github.com/oprypin/crystal/blob/gh-ci/.github/workflows/win.yml), feel free to consult it directly.
 
