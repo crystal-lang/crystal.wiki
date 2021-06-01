@@ -85,6 +85,19 @@ cmake --build . --config Release
 cd ..
 
 mv libxml2\Release\xml2.lib .
+
+# Download libyaml
+iwr https://github.com/yaml/libyaml/archive/0.2.4.zip -OutFile libyaml.zip
+Expand-Archive libyaml.zip -DestinationPath .
+mv libyaml* libyaml
+
+# Build libyaml
+cd libyaml
+cmake . -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH=OFF
+cmake --build . --config Release
+cd ..
+
+mv libyaml/Release/yaml.lib .
 ```
 
 (If you're pasting commands, don't forget to press Return after the last line, as it likely didn't execute.)
