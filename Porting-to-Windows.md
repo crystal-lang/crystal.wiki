@@ -117,7 +117,7 @@ mv zlib/Release/zlibstatic.lib z.lib
 
 This should have created the `*.lib` files (static libraries) in the current folder; the rest can be deleted.
 
-The above instructions are adapted from the [continuous testing setup](https://github.com/oprypin/crystal/blob/gh-ci/.github/workflows/win.yml), feel free to consult it directly.
+The above instructions are adapted from the [continuous testing setup](https://github.com/crystal-lang/crystal/blob/master/.github/workflows/win.yml), feel free to consult it directly.
 
 ## Hello World
 
