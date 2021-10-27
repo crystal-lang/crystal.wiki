@@ -44,7 +44,6 @@ sudo apt-get install -y \
   llvm-8-dev \
   pkg-config
 
-
 ln -sf /usr/bin/ld.lld-8 /usr/bin/ld.lld
 ```
 
