@@ -25,23 +25,25 @@ To build crystal, a requisite is to have a working version of crystal itself alr
 ### Ubuntu
 
 ```
-sudo apt-get install \
+sudo apt-get install -y \
+  automake \
+  build-essential \
+  git \
   libbsd-dev \
   libedit-dev \
   libevent-dev \
   libgmp-dev \
   libgmpxx4ldbl \
+  libpcre3-dev \
   libssl-dev \
+  libtool \
   libxml2-dev \
   libyaml-dev \
-  automake \
-  libtool \
-  git \
+  lld-8 \
   llvm-8 \
   llvm-8-dev \
-  lld-8 \
-  libpcre3-dev \
-  build-essential -y
+  pkg-config
+
 
 ln -sf /usr/bin/ld.lld-8 /usr/bin/ld.lld
 ```
@@ -86,8 +88,8 @@ brew install \
   libxml2 \
   libyaml \
   llvm@11 \
-  pcre \
   openssl \
+  pcre \
   pkg-config
 brew link --force llvm@11 # it'll fail and give you instructions for adding llvm your PATH, do it, restart terminal.
 ```
