@@ -95,3 +95,7 @@ brew link --force llvm@11 # it'll fail and give you instructions for adding llvm
 ```
 
 No boehm gc from source needed OS X, the bdw-gc brew package works well.
+
+## Done!
+
+You are now ready to build crystal, you can run `make help` from the crystal source dir to see options available.
