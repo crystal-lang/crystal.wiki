@@ -60,7 +60,7 @@ cmake --build . --config Release
 cd ..
 
 # Download libpcre
-iwr https://ftp.pcre.org/pub/pcre/pcre-8.43.zip -OutFile pcre.zip
+iwr https://cs.stanford.edu/pub/exim/pcre/pcre-8.43.zip -OutFile pcre.zip
 Expand-Archive pcre.zip -DestinationPath .
 mv pcre* pcre
 
