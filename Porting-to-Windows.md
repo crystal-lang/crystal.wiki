@@ -73,6 +73,18 @@ cd ..
 mv pcre\Release\pcre.lib .
 mv bdwgc\Release\gc.lib .
 
+# Download mpir
+iwr https://github.com/BrianGladman/mpir/archive/d9c9a842be6475bef74324f367ce2c5a78c55d06.zip -OutFile mpir.zip
+Expand-Archive mpir.zip -DestinationPath .
+mv mpir* mpir
+
+# Build mpir
+cd mpir
+MSBuild.exe /p:Platform=x64 /p:Configuration=Release /p:DefineConstants=MSC_BUILD_DLL ".\msvc\vs19\lib_mpir_gc\lib_mpir_gc.vcxproj"
+cd ..
+
+mv mpir\lib\x64\Release\mpir.lib .
+
 # Download libxml2
 iwr https://github.com/GNOME/libxml2/archive/a230b728f1289dd24c1666856ac4fb55579c6dfb.zip -OutFile libxml2.zip
 Expand-Archive libxml2.zip -DestinationPath .
