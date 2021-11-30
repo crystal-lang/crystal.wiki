@@ -213,9 +213,8 @@ In case of linking errors you may need to delete the file *llvm\Release\lib\LLVM
 
 ```cmd
 > set LLVM_CONFIG=C:\crystal\llvm\Release\bin\llvm-config.exe
-> set SOURCE_DATE_EPOCH=0
-> crystal.exe build src/compiler/crystal.cr -Di_know_what_im_doing -Dwithout_playground --link-flags=/F10000000 -ocrystal2
-> crystal2.exe build src/compiler/crystal.cr -Di_know_what_im_doing -Dwithout_playground --link-flags=/F10000000 -ocrystal3
+> crystal.exe build src/compiler/crystal.cr -Di_know_what_im_doing -Dwithout_playground --link-flags=/STACK:10000000 -ocrystal2
+> crystal2.exe build src/compiler/crystal.cr -Di_know_what_im_doing -Dwithout_playground --link-flags=/STACK:10000000 -ocrystal3
 ```
 
 # Porting guidelines
