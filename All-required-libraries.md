@@ -24,9 +24,7 @@ This is a list of known required libraries needed to build Crystal from source, 
 
 To build Crystal, a requirement is to have a working version of Crystal itself already installed, see one of the non "from sources" options, or use [cross compilation](https://crystal-lang.org/docs/syntax_and_semantics/cross-compilation.html) to bootstrap a compiler for your current OS.
 
-### Ubuntu
-
-Here's an example using `llvm-8`:
+### Debian/Ubuntu
 
 ```shell
 sudo apt-get install -y \
@@ -43,17 +41,10 @@ sudo apt-get install -y \
   libtool \
   libxml2-dev \
   libyaml-dev \
-  lld-8 \
-  llvm-8 \
-  llvm-8-dev
-
-ln -sf /usr/bin/ld.lld-8 /usr/bin/ld.lld
+  lld \
+  llvm \
+  llvm-dev
 ```
-
-You will likely have to install bdw GC from the source (see above), as most distro's don't have a new enough package of it.  
-However, some distros might test it via `apt install libgc-dev` and if Crystal's `make` works OK, it's new enough, regardless of the release number.
-
-For compiling Crystal `make std_spec` it is required to have `lld` symlinked as `/usr/bin/ld.lld` so `cc -fuse-ld=lld` works.
 
 ### Fedora
 
