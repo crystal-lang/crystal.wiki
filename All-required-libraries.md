@@ -67,6 +67,8 @@ sudo dnf -y install \
   redhat-rpm-config
 ```
 
+Note that if you use a specific version of llvm, you may need to specify it, like `make LLVM_CONFIG=llvm-config-9.0-64`
+
 ## macOS (with homebrew)
 
 > You may find some more up-to-date packages in [./bin/ci](https://github.com/crystal-lang/crystal/blob/master/bin/ci#L108) (see the `brew install` commands in the `prepare_build` function.)
