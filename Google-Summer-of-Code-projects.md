@@ -28,8 +28,18 @@ Difficulty: Advanced
 Currently Crystal uses [libgc/bdwgc](https://github.com/ivmai/bdwgc). While a great collector that works out of the box, we believe a specific collector for Crystal could benefit from the knowledge of the types of objects. Interestingly, this could be done in Crystal itself. @ysbaddaden has a [prototype](https://github.com/ysbaddaden/gc/) implementation in C of an alternative generic collector for Crystal. Your work will be to first port it to Crystal, and then complete it with different optimizations (some details are in the prototype's page).
 
 Possible mentor: @beta-ziliani  
-Required skills: C, Crystal or Ruby, 
+Required skills: C, Crystal or Ruby, basics of garbage collection
 Difficulty: Advanced
+
+***
+
+### A framework for getting reliable benchmarks
+
+As the compiler and stdlib evolves it's important to know easily if there were performance improvements (or unimprovements) due to recent changes. The goal would be to build a benchmark framework, the suite of code samples to measure, and reporting output that would allow to depict relevant changes across Crystal versions. You can read more in the [associated ticket](https://github.com/crystal-lang/crystal/issues/5508).
+
+Possible mentor: @straight-shoota  
+Required skills: Crystal or Ruby  
+Difficulty: Medium
 
 ***
 
