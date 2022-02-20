@@ -8,6 +8,7 @@ Mentors include:
 
  * [beta-ziliani](https://github.com/beta-ziliani)
  * [straight-shoota](https://github.com/straight-shoota)
+ * [bcardiff](https://github.com/bcardiff)
 
 ## Projects
 
@@ -37,7 +38,7 @@ Difficulty: Advanced
 
 As the compiler and stdlib evolves it's important to know easily if there were performance improvements (or unimprovements) due to recent changes. The goal would be to build a benchmark framework, the suite of code samples to measure, and reporting output that would allow to depict relevant changes across Crystal versions. You can read more in the [associated ticket](https://github.com/crystal-lang/crystal/issues/5508).
 
-Possible mentor: @straight-shoota  
+Possible mentor: @straight-shoota or @bcardiff  
 Required skills: Crystal or Ruby  
 Difficulty: Medium
 
@@ -47,7 +48,7 @@ Difficulty: Medium
 
 Crystal can serve many purposes. CLI, Gaming, Web apps, UI, etc. For each scenario sometimes bindings to C libraries are needed, sometimes guides and documentation might be needed (even reporting or solving some issues!). Pick your beloved niche and improve the state of art around it.
 
-Possible mentor: @straight-shoota or beta-ziliani  
+Possible mentor: @straight-shoota or @bcardiff
 Required skills: Crystal or Ruby  
 Difficulty: Medium
 
