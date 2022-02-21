@@ -48,7 +48,7 @@ Difficulty: Medium
 
 Crystal can serve many purposes. CLI, Gaming, Web apps, UI, etc. For each scenario sometimes bindings to C libraries are needed, sometimes guides and documentation might be needed (even reporting or solving some issues!). Pick your beloved niche and improve the state of art around it.
 
-Possible mentor: @straight-shoota or @bcardiff
+Possible mentor: @straight-shoota or @bcardiff  
 Required skills: Crystal or Ruby  
 Difficulty: Medium
 
