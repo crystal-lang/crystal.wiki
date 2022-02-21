@@ -56,7 +56,7 @@ Difficulty: Medium
 
 ### Formalizing the language
 
-There is no formal document for the semantic of the language. Although there are tons of test in the spec of the compiler to ensure things work as expected, it would be great to have a proper specification of how the language work (or should work). This is not a simple document task. Checking if the compiler comply the specs in one of hidden challenges in this journey.
+There is no formal document for the semantic of the language. Although there are tons of test in the spec of the compiler to ensure things work as expected, it would be great to have a proper specification of how the language works (or should work). This is not a simple document task. Checking if the compiler complies with the specs in one of hidden challenges in this journey.
 
 Possible mentor: @beta-ziliani  
 Required skills: Programming language semantics  
