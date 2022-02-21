@@ -1,6 +1,6 @@
 # Crystal Google Summer of Code project ideas
 
-Here we list projects ideas to be work within GSoC.
+Here we list potential projects that fall withing the expected workload of a GSoC project. Interested participants might choose a different topic of their liking; a good source of inspiration being the [issue tracker](https://github.com/crystal-lang/crystal/issues). If a different topic is picked, the participant should write to [crystal@manas.tech](mailto:crystal@manas.tech) with the desired topic, and a mentor will contact they to shape the scope.
 
 ## Potential mentors
 
