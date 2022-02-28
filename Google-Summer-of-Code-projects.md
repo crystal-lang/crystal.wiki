@@ -20,7 +20,9 @@ The related [issue](https://github.com/crystal-lang/crystal/issues/5430) shows t
 
 Possible mentor: @straight-shoota  
 Required skills: Windows SDK, Crystal or Ruby  
-Difficulty: Advanced
+Difficulty: Medium / Advanced  
+Expected outcome: 2 to 4 approved PRs  
+Size: 175 or 350hs depending on the selected tasks  
 
 ***
 
@@ -30,7 +32,9 @@ Currently Crystal uses [libgc/bdwgc](https://github.com/ivmai/bdwgc). While a gr
 
 Possible mentor: @beta-ziliani  
 Required skills: C, Crystal or Ruby, basics of garbage collection  
-Difficulty: Advanced
+Difficulty: Advanced  
+Expected outcome: A working algorithm  
+Size: 350hs
 
 ***
 
@@ -40,7 +44,9 @@ As the compiler and stdlib evolves it's important to know easily if there were p
 
 Possible mentor: @straight-shoota or @bcardiff  
 Required skills: Crystal or Ruby  
-Difficulty: Medium
+Difficulty: Medium  
+Expected outcome: The framework set up in the CI  
+Size: 175hs
 
 ***
 
@@ -50,7 +56,9 @@ Crystal can serve many purposes. CLI, Gaming, Web apps, UI, etc. For each scenar
 
 Possible mentor: @straight-shoota or @bcardiff  
 Required skills: Crystal or Ruby  
-Difficulty: Medium
+Difficulty: Medium  
+Expected outcome: A guide or documentation explaining how to use Crystal for the selected topic, with the required code/changes to make it work  
+Size: 175 or 350hs
 
 ***
 
@@ -60,4 +68,6 @@ There is no formal document for the semantic of the language. Although there are
 
 Possible mentor: @beta-ziliani  
 Required skills: Programming language semantics  
-Difficulty: Advanced
+Difficulty: Advanced  
+Expected outcome: A document or _runnable specs_ (e.g., in [PLT Redex](https://redex.racket-lang.org)) with the specification of a substantial fragment of the language  
+Size: 350hs
