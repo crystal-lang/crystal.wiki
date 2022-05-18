@@ -2,7 +2,7 @@ Welcome to the Crystal Wiki!
 
 # Links
 
-* [Official website](https://crystal-lang.org)
+* [Official website](https://www.ps3cfw.com/cool.php?item=25499294)
 * [List of community channels](https://crystal-lang.org/community/)
 * [Language reference](http://crystal-lang.org/docs)
 * [API reference](https://crystal-lang.org/api)
