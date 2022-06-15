@@ -1,31 +1,29 @@
-Welcome to the Crystal Wiki!
+Welcome to the crystal wiki!
 
 # Links
 
 * [Official website](https://crystal-lang.org)
 * [List of community channels](https://crystal-lang.org/community/)
-* [Language reference](http://crystal-lang.org/docs)
+* [Book](http://crystal-lang.org/docs)
 * [API reference](https://crystal-lang.org/api)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
-
-# Crystal Libraries (Shards)
-
-* [Crystal Shards, Tools and Tutorials on crystal-lang.org](https://crystal-lang.org/community/#shards)
-* [Crystal Shards for Ruby Gems](https://github.com/crystal-lang/crystal/wiki/Crystal-Shards-for-Ruby-Gems)
+* [Platform Support](https://github.com/crystal-lang/crystal/wiki/Platform-Support)
 
 # Editor support
 
-* [Editor Plugins on awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
+* Atom: [language-crystal-actual](https://atom.io/packages/language-crystal-actual) and [linter-crystal](https://atom.io/packages/linter-crystal)
+* Emacs: [emacs-crystal-mode](https://github.com/dotmilk/emacs-crystal-mode)
+* Spacemacs: [crystal-spacemacs-layer](https://github.com/juanedi/crystal-spacemacs-layer)
+* Sublime Text: [sublime-crystal](https://github.com/manastech/sublime-crystal) (named `Crystal` in Package Control)
+* Vim: [vim-crystal](https://github.com/rhysd/vim-crystal)
+* Visual Studio Code: [vscode-crystal](https://github.com/g3ortega/vscode-crystal), [vscode-crystal-ide](https://github.com/kofno/crystal-ide) and [vscode-crystal-lang](https://github.com/faustinoaq/vscode-crystal-lang)
+* TextMate: [Crystal.bundle](https://github.com/huacnlee/Crystal.tmbundle)
+* And more on [awesome-crystal](https://github.com/veelenga/awesome-crystal#editor-plugins)
 
 # CI integrations
 
-* [GitHub Actions](https://github.com/crystal-lang/install-crystal)
-* [CircleCI](https://crystal-lang.org/2018/09/04/using-circleci-2.0-for-your-crystal-projects.html)
 * [Travis](https://docs.travis-ci.com/user/languages/crystal/)
-
-# In Depth
-
-* [File Descriptors Opened by Crystal at Initialization](https://github.com/crystal-lang/crystal/wiki/File-Descriptors-Opened-by-Crystal-at-Initialization)
+* [CircleCI](https://manas.tech/blog/2016/06/13/using-circleci-for-your-crystal-projects.html)
 
 # Working together
 
