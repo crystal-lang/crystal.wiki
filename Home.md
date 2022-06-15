@@ -3,9 +3,10 @@ Welcome to the Crystal Wiki!
 # Links
 
 * [Official website](https://crystal-lang.org)
-* [List of community channels](https://crystal-lang.org/community/)
-* [Language reference](http://crystal-lang.org/docs)
+* [List of community channels](https://crystal-lang.org/community)
+* [Language reference](https://crystal-lang.org/reference)
 * [API reference](https://crystal-lang.org/api)
+* [Platform Support](https://crystal-lang.org/reference/platform_support.html)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 
 # Crystal Libraries (Shards)
@@ -25,7 +26,7 @@ Welcome to the Crystal Wiki!
 
 # In Depth
 
-* [File Descriptors Opened by Crystal at Initialization](https://github.com/crystal-lang/crystal/wiki/File-Descriptors-Opened-by-Crystal-at-Initialization)
+* [File Descriptors opened by Crystal on initialization](https://github.com/crystal-lang/crystal/wiki/File-Descriptors-Opened-by-Crystal-at-Initialization)
 
 # Working together
 
