@@ -43,7 +43,8 @@ sudo apt-get install -y \
   libyaml-dev \
   lld \
   llvm \
-  llvm-dev
+  llvm-dev\
+  libz-dev
 ```
 
 ### Fedora
