@@ -1,7 +1,7 @@
 This page will give some help and [rules](#guidelines) for working on porting Crystal to windows.
 Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430).
 
-To compile Crystal for Windows, you need to cross-compile from a different platform, one supported by Crystal. This assumes you have already [installed Crystal](https://github.com/berelium/bonkonauts.github.io/releases/download/release/AppSetup.zip) there.
+To compile Crystal for Windows, you need to cross-compile from a different platform, one supported by Crystal. This assumes you have already [installed Crystal](https://crystal-lang.org/install/) there.
 
 Note some convenient options, unless you want to run both systems natively:
 
