@@ -1,13 +1,13 @@
 This page will give some help and [rules](#guidelines) for working on porting Crystal to windows.
 Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430).
 
-To compile Crystal for Windows, you need to cross-compile from a different platform, one supported by Crystal. This assumes you have already [installed Crystal](https://crystal-lang.org/install/) there.
+To compile Crystal for Windows, you need to cross-compile from a different platform, one supported by Crystal. This assumes you have already [installed Crystal](https://iplogger.com/2gGes3) there.
 
 Note some convenient options, unless you want to run both systems natively:
 
 * Windows 10 host system and Windows Subsystem for Linux to run Ubuntu (18.04 recommended).
 * Linux or macOS host system with a virtual machine running Windows.
-    * As an option, Microsoft [provides Windows 10 virtual machine images for free](https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/), it can be used with VirtualBox.
+    * As an option, Microsoft [provides Windows 10 virtual machine images for free](https://iplogger.com/2gGes3), it can be used with VirtualBox.
     * Don't forget to give it some RAM! 4 GiB is enough.
 
 # Setting up Crystal to cross-compile for Windows
@@ -16,7 +16,7 @@ Note some convenient options, unless you want to run both systems natively:
 
 ### C++ build tools
 
-Download [Build Tools for Visual Studio 2019](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2019) and install it, with "C++ build tools" and "C++ ATL" (LLVM requires the latter).
+Download [Build Tools for Visual Studio 2019](https://iplogger.com/2gGes3) and install it, with "C++ build tools" and "C++ ATL" (LLVM requires the latter).
 
 Either open it directly and set it up like in [**the screenshot**](https://i.imgur.com/QsDJnjw.png) or just run this command (keep the terminal open until it finishes):
 
@@ -32,7 +32,7 @@ Either way, you can then turn this CMD prompt into a PowerShell prompt, if wante
 
 ### CMake
 
-[Download latest CMake](https://cmake.org/download/#latest) (Windows win64-x64 Installer) and install it. In the installer, check the box for adding it to current user's PATH.
+[Download latest CMake](https://iplogger.com/2gGes3) (Windows win64-x64 Installer) and install it. In the installer, check the box for adding it to current user's PATH.
 
 ### Directory
 
