@@ -1,4 +1,4 @@
-This wiki page lists some Ruby gems that have an equivalent [Crystal Shard](http://crystalshards.xyz/).
+This wiki page lists some Ruby gems that have an equivalent [Crystal Shard](https://crystalshards.org/).
 (Some crystal shards are a 1:1 port, while others are only inspired by Ruby gems or frameworks.)
 
 <!--
@@ -84,6 +84,6 @@ will be automatically aligned.
 
 # More Crystal Resources
 
-* [CrystalShards.xyz](http://crystalshards.xyz/)
+* [CrystalShards.org](https://crystalshards.org/)
 * https://github.com/veelenga/awesome-crystal
 * https://github.com/andrewmcodes/awesome-lucky
