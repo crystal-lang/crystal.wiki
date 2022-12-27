@@ -9,6 +9,8 @@ Welcome to the Crystal Wiki!
 * [Platform Support](https://crystal-lang.org/reference/platform_support.html)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 
+This wiki also has some information not contained in the official documentation above, and serves as a kind of internal developer documentation for more internal or detailed aspects of the compiler and language.
+
 # Crystal Libraries (Shards)
 
 * [Crystal Shards, Tools and Tutorials on crystal-lang.org](https://crystal-lang.org/community/#shards)
