@@ -9,7 +9,7 @@ Welcome to the Crystal Programming Language Wiki!
 * [Platform Support](https://crystal-lang.org/reference/platform_support.html)
 * [Roadmap](https://github.com/crystal-lang/crystal/wiki/Roadmap)
 
-This wiki also has some information not contained in the official documentation above, and serves as a kind of internal developer documentation for more internal or detailed aspects of the compiler and language.
+This wiki also has some information not contained in the official documentation above, and serves as a kind of internal developer documentation for more internal or detailed aspects of the language and compiler.
 
 # Crystal Libraries (Shards)
 
@@ -33,3 +33,5 @@ This wiki also has some information not contained in the official documentation 
 # Working together
 
 * [Merging PRs](https://github.com/crystal-lang/crystal/wiki/Merging-PRs)
+
+And many more, see the complete list of children pages.
