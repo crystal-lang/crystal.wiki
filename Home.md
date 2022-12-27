@@ -1,4 +1,4 @@
-Welcome to the Crystal Wiki!
+Welcome to the Crystal Programming Language Wiki!
 
 # Links
 
