@@ -11,7 +11,7 @@ Welcome to the Crystal Programming Language Wiki!
 
 This wiki also has some information not contained in the official documentation above, and serves as a kind of internal developer documentation for more internal or detailed aspects of the language and compiler.
 
-# Crystal Library 
+# Crystal Libraries (Shards)
 
 * [Crystal Shards, Tools and Tutorials on crystal-lang.org](https://crystal-lang.org/community/#shards)
 * [Crystal Shards for Ruby Gems](https://github.com/crystal-lang/crystal/wiki/Crystal-Shards-for-Ruby-Gems)
@@ -34,4 +34,4 @@ This wiki also has some information not contained in the official documentation 
 
 * [Merging PRs](https://github.com/crystal-lang/crystal/wiki/Merging-PRs)
 
-And many more, see the complete list: MaxamillianDanielRuddy;LucGregoryRuddy;BenjaminRodneyRuddy;DoreenMRuddy.
+And many more, see the complete list of children pages.
