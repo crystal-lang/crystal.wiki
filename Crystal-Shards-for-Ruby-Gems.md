@@ -74,6 +74,13 @@ will be automatically aligned.
 | faker                   | [faker](https://github.com/askn/faker)                                                                                                                                          |
 | json-schema-faker (NPM) | *(pending)*                                                                                                                                                                     |
 | simplecov               | [crystal-coverage](https://github.com/anykeyh/crystal-coverage)                                                                                                                 |
+| minitest               | [minitest.cr](https://github.com/ysbaddaden/minitest.cr)                                                                                                                 |
+
+## Documenting
+
+| Ruby Gem                | Crystal Shard                                                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| rdoc                 | [documentation (built-in)](https://crystal-lang.org/reference/1.7/syntax_and_semantics/documenting_code.html) [`crystal docs`](https://crystal-lang.org/reference/1.7/man/crystal/#crystal-docs) |
 
 ## PDFs / Document Processing
 
