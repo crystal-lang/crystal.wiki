@@ -61,7 +61,7 @@ will be automatically aligned.
 
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| rubocop                 | [ameba](https://github.com/crystal-ameba/ameba), [`crystal tool format --check` (built-in)](https://crystal-lang.org/reference/1.7/guides/writing_shards.html#coding-style)                                                                                                                                |
+| rubocop                 | [ameba](https://github.com/crystal-ameba/ameba), [`crystal tool format --check` (built-in)](https://crystal-lang.org/reference/guides/writing_shards.html#coding-style)                                                                                                                                |
 | rspec                   | [Spec (built-in)](https://crystal-lang.org/api/0.31.1/Spec.html), [spectator](https://github.com/icy-arctic-fox/spectator), [extend-spec](https://github.com/clouw/extend_spec) |
 | rspec-mock, mocha       | [mocks.cr](https://github.com/waterlink/mocks.cr)                                                                                                                               |
 | vcr                     | [vcr.cr](https://github.com/spoved/vcr.cr)                                                                                                                                      |
@@ -80,7 +80,7 @@ will be automatically aligned.
 
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| rdoc                 | [documentation (built-in)](https://crystal-lang.org/reference/1.7/syntax_and_semantics/documenting_code.html) [`crystal docs`](https://crystal-lang.org/reference/1.7/man/crystal/#crystal-docs) |
+| rdoc                 | [documentation (built-in)](https://crystal-lang.org/reference/syntax_and_semantics/documenting_code.html) [`crystal docs`](https://crystal-lang.org/reference/man/crystal/#crystal-docs) |
 | yard                 | [crodoc](https://github.com/watzon/crodoc) |
 
 ## CLI app
@@ -89,7 +89,7 @@ will be automatically aligned.
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | docopt.rb | [docopt.cr](https://github.com/chenkovsky/docopt.cr) |
-| paint | [Colorize (built-in)](https://crystal-lang.org/api/1.7.2/Colorize.html)
+| paint | [Colorize (built-in)](https://crystal-lang.org/api/Colorize.html)
 
 ## PDFs / Document Processing
 
