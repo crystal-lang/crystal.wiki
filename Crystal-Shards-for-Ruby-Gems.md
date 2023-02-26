@@ -81,6 +81,7 @@ will be automatically aligned.
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | rdoc                 | [documentation (built-in)](https://crystal-lang.org/reference/1.7/syntax_and_semantics/documenting_code.html) [`crystal docs`](https://crystal-lang.org/reference/1.7/man/crystal/#crystal-docs) |
+| yard                 | [crodoc](https://github.com/watzon/crodoc)
 
 ## PDFs / Document Processing
 
