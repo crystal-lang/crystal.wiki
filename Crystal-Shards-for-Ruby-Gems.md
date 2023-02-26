@@ -61,7 +61,7 @@ will be automatically aligned.
 
 | Ruby Gem                | Crystal Shard                                                                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| rubocop                 | [ameba](https://github.com/crystal-ameba/ameba)                                                                                                                                 |
+| rubocop                 | [ameba](https://github.com/crystal-ameba/ameba), [`crystal tool format --check` (built-in)](https://crystal-lang.org/reference/1.7/guides/writing_shards.html#coding-style)                                                                                                                                |
 | rspec                   | [Spec (built-in)](https://crystal-lang.org/api/0.31.1/Spec.html), [spectator](https://github.com/icy-arctic-fox/spectator), [extend-spec](https://github.com/clouw/extend_spec) |
 | rspec-mock, mocha       | [mocks.cr](https://github.com/waterlink/mocks.cr)                                                                                                                               |
 | vcr                     | [vcr.cr](https://github.com/spoved/vcr.cr)                                                                                                                                      |
