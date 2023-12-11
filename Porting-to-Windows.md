@@ -112,6 +112,6 @@ _(TODO)_
 
 # Guidelines
 
-* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 functions, `flag?(:windows)` for any code on the Windows platform (potentially including non-MSVC toolchains in the future), and `flag?(:msvc)` for code exclusive to MSVC. When in doubt, `flag?(:win32)` will usually do.
+* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 functions, `flag?(:windows)` for any code on the Windows platform (potentially including non-MSVC toolchains in the future), and `flag?(:msvc)` for code directly related to the MSVC tools. When in doubt, `flag?(:win32)` will usually do.
 * Bindings for Win32 and C runtime APIs should be placed under `src/lib_c/x86_64-windows-msvc/c`. They should use `LibC` and their filenames should follow the original C headers where they are defined. (The bindings make no distinction between the `shared`, `ucrt`, and `um` subdirectories in the Windows SDK.)
 * All bindings should follow their original names as closely as possible. In particular, fun names _should not_ be snakecased.
