@@ -14,13 +14,15 @@ To rebuild Crystal, you need an existing installation of Crystal. Any installer 
 
 ## Microsoft Visual Studio
 
-Visual Studio can be found on its [download page](https://visualstudio.microsoft.com/downloads/). The **Desktop development with C++** workload should be enabled during installation. Also the following individual components should be checked:
+Microsoft Visual C++ is currently the only toolchain supported by Crystal on Windows. The **Desktop development with C++** workload should be enabled in Visual Studio Installer. Also the following individual components should be checked:
 
-* MSVC v14x - VS 20xx C++ x64/x86 build tools
-* Windows 10 / 11 SDK
+* MSVC v14x - VS 20xx C++ x64/x86 build tools (also available [individually](https://aka.ms/vs/17/release/vs_BuildTools.exe))
+* Windows 10 / 11 SDK (also available [individually](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/))
 * C++ ATL for latest v14x build tools (x86 & x64) (required for building LLVM)
 
-The [build tools](https://aka.ms/vs/17/release/vs_BuildTools.exe) and the [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) may also be installed individually, without the Visual Studio IDE.
+The file `%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe` should be available after a successful installation. The Crystal compiler relies on its existence to be able to build executables outside the Developer Command Prompt.
+
+* Website: https://visualstudio.microsoft.com/downloads/
 
 ## GNU Make
 
@@ -86,13 +88,13 @@ Same as above, Strawberry Perl is only required to build OpenSSL from source. Si
 * Website: https://strawberryperl.com/
 * WinGet package: `StrawberryPerl.StrawberryPerl`
 
-# Cross-compilation
+# Cross-compilation to Windows
 
 _(TODO)_
 
 # Development
 
-All commands in this section should be run inside an **x64 Native Tools Command Prompt for VS 20xx**.
+All commands in this section should be run inside an **x64 Native Tools Command Prompt for VS 20xx**. (This is necessary for building `llvm_ext.obj` and running the MSVC resource compiler.)
 
 ## Rebuilding Crystal
 
@@ -101,6 +103,10 @@ make -fMakefile.win crystal
 ```
 
 ## Building an installer
+
+_(TODO)_
+
+## Dynamic linking
 
 _(TODO)_
 
