@@ -4,9 +4,9 @@
 This page will give some help and [rules](#guidelines) for developing Crystal on Windows.
 Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430) and the [Windows Support project](https://github.com/orgs/crystal-lang/projects/11).
 
-# Native compilation
+# Building Crystal natively
 
-The following development tools are needed. Unless otherwise noted, they should all be accessible in your current user's `%PATH%` environment variable.
+The following development tools are needed if you want to rebuild Crystal entirely on Windows. Unless otherwise noted, they should all be accessible in your current user's `%PATH%` environment variable.
 
 ## Crystal
 
@@ -98,7 +98,9 @@ Crystal's Windows installers are built using Inno Setup 6.
 * Website: https://jrsoftware.org/isinfo.php
 * WinGet package: `JRSoftware.InnoSetup`
 
-# Cross-compilation to Windows
+# Cross-compiling Crystal
+
+It is possible to cross-compile Crystal for Windows from a non-Windows system. Note that the Crystal repository has no provisions for cross-compiling Crystal's third-party dependencies.
 
 _(TODO)_
 
@@ -106,9 +108,9 @@ _(TODO)_
 
 All commands in this section should be run inside an **x64 Native Tools Command Prompt for VS 20xx**.
 
-## Rebuilding Crystal
+## Building a local development compiler
 
-This is more or less the same as Linux, except the Makefile is always `Makefile.win`. The batch script `bin/crystal.bat` or PowerShell script `bin/crystal.ps1` will use the development standard library and pick up the local compiler if it exists.
+This is more or less the same as Linux, except the Makefile is always `Makefile.win`. The batch script `bin/crystal.bat` or PowerShell script `bin/crystal.ps1` will use the standard library at the repository itself and pick up the local compiler if it exists.
 
 ```
 git clone -c core.autocrlf=false https://github.com/crystal-lang/crystal.git
