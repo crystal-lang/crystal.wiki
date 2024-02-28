@@ -4,7 +4,7 @@
 This page will give some help and [rules](#guidelines) for developing Crystal on Windows.
 Ongoing efforts will be tracked and coordinated in [#5430](https://github.com/crystal-lang/crystal/issues/5430) and the [Windows Support project](https://github.com/orgs/crystal-lang/projects/11).
 
-# Building Crystal natively
+# Prerequisites
 
 The following development tools are needed if you want to rebuild Crystal entirely on Windows. Unless otherwise noted, they should all be accessible in your current user's `%PATH%` environment variable.
 
@@ -23,6 +23,7 @@ Microsoft Visual C++ is currently the only toolchain supported by Crystal on Win
 The file `%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe` should be available after a successful installation. The Crystal compiler relies on its existence to be able to build executables outside the Developer Command Prompt.
 
 * Website: https://visualstudio.microsoft.com/downloads/
+* WinGet package: `Microsoft.VisualStudio.2022.Community` or `Microsoft.VisualStudio.2022.BuildTools`
 
 ## GNU Make
 
@@ -39,43 +40,13 @@ Crystal and its third-party dependencies use Git as the version control system.
 * WinGet package: `Git.Git`
 * Visual Studio Installer component: `Git for Windows`
 
-## CMake
+## CMake (optional)
 
-CMake is needed to build LLVM and some of Crystal's dependencies.
+CMake is needed to build LLVM and most of Crystal's third-party dependencies.
 
 * Website: https://cmake.org/
 * WinGet package: `Kitware.CMake`
 * Visual Studio Installer component: `C++ CMake tools for Windows`
-
-## LLVM
-
-Crystal uses LLVM as its code generation backend. **LLVM must be built from source, never installed using their release packages**, because `llvm-config.exe` is only available via the former. The following build instructions, which should work on the stock PowerShell console that comes with Windows, are taken from [`.github/workflows/win.yml`](https://github.com/crystal-lang/crystal/blob/master/.github/workflows/win.yml):
-
-```powershell
-iwr https://github.com/llvm/llvm-project/releases/download/llvmorg-x.y.z/llvm-x.y.z.src.tar.xz -OutFile llvm.tar.xz
-7z x llvm.tar.xz
-7z x llvm.tar
-mv llvm-* llvm-src
-
-iwr https://github.com/llvm/llvm-project/releases/download/llvmorg-x.y.z/cmake-x.y.z.src.tar.xz -OutFile cmake.tar.xz
-7z x cmake.tar.xz
-7z x cmake.tar
-mv cmake-* cmake
-
-mkdir llvm-build
-cd llvm-build
-cmake ..\llvm-src -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86;AArch64" -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DBUILD_SHARED_LIBS=OFF -DCMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF -DLLVM_ENABLE_ZSTD=OFF
-cmake --build . --config Release -j8
-cmake "-DCMAKE_INSTALL_PREFIX=$(pwd)\..\llvm" "-DCMAKE_INSTALL_CONFIG_NAME=Release" -P cmake_install.cmake
-```
-
-where `x.y.z` is the LLVM version number, e.g. `17.0.6`. It assumes that [7-Zip](https://www.7-zip.org/) is installed and available in `%PATH%`; very new versions of Windows 11 can decompress those archives natively on the Windows Explorer without external tools. A successful build should produce a file called `...\llvm\bin\llvm-config.exe`. The `%LLVM_CONFIG%` environment variable should point to this executable, so that Crystal knows which version of LLVM it is building against.
-
-> [!WARNING]
-> The `%LLVM_CONFIG%` environment variable must be defined. There are no plans to support `src/llvm/ext/find-llvm-config` on Windows.
-
-* Website: https://llvm.org/
-* GitHub: https://github.com/llvm/llvm-project
 
 ## Netwide Assembler (optional)
 
@@ -98,17 +69,11 @@ Crystal's Windows installers are built using Inno Setup 6.
 * Website: https://jrsoftware.org/isinfo.php
 * WinGet package: `JRSoftware.InnoSetup`
 
-# Cross-compiling Crystal
-
-It is possible to cross-compile Crystal for Windows from a non-Windows system. Note that the Crystal repository has no provisions for cross-compiling Crystal's third-party dependencies.
-
-_(TODO)_
-
 # Development
 
-All commands in this section should be run inside an **x64 Native Tools Command Prompt for VS 20xx**.
+All commands in this section should be run inside an **x64 Native Tools Command Prompt for VS 20xx**, unless otherwise noted.
 
-## Building a local development compiler
+## Building a local development compiler natively
 
 This is more or less the same as Linux, except the Makefile is always `Makefile.win`. The batch script `bin/crystal.bat` or PowerShell script `bin/crystal.ps1` will use the standard library at the repository itself and pick up the local compiler if it exists.
 
@@ -120,6 +85,9 @@ make -fMakefile.win crystal format release=1
 
 > [!WARNING]
 > The `%CRYSTAL_PATH%` environment variable should never be set, because `Makefile.win` populates the freshly built compiler with the same defaults as other platforms. If you have defined it system-wide in order to make previous compiler versions work, now is the time to unset it.
+
+> [!WARNING]
+> When building a 1.12.0-dev or higher compiler with [crystal-lang/crystal#14292](https://github.com/crystal-lang/crystal/pull/14292) applied, using a base compiler without it, either `FLAGS=-Dpreview_dll` or `static=1` must be specified, otherwise the build will be confused about whether it is linking dynamically or statically.
 
 ## Building third-party dependencies
 
@@ -136,12 +104,19 @@ These steps are also taken from `.github/workflows/win.yml`. Start a PowerShell 
 .\etc\win-ci\build-yaml.ps1 -BuildTree deps\yaml -Version 0.2.5
 .\etc\win-ci\build-xml2.ps1 -BuildTree deps\xml2 -Version 2.11.3
 .\etc\win-ci\build-openssl.ps1 -BuildTree deps\openssl -Version 3.1.0
+.\etc\win-ci\build-llvm.ps1 -BuildTree deps\llvm -Version 18.1.0 -Dynamic
 ```
 
-Dynamic libraries are produced if `-Dynamic` is also supplied, otherwise static libraries are produced. The above will place the static or import libraries under `libs/`, and DLLs under `dlls/`.
+Dynamic libraries are produced if `-Dynamic` is also supplied, otherwise static libraries are produced. The above will place the static or import libraries under `libs/`, and DLLs under `dlls/`. Since Windows doesn't have a `pkg-config` equivalent to detect library version at compilation time, some additional files are also part of the builds:
+
+* `libs/openssl_VERSION` contains the OpenSSL version number determined at build time.
+* `libs/llvm_VERSION` contains the LLVM version number, targets built, and required Win32 libraries, all determined at build time.
 
 > [!NOTE]
-> As mentioned above, NASM and Strawberry Perl are needed to build OpenSSL. Additionally the file `libs/openssl_VERSION` will contain the OpenSSL version number determined at build time. This file is required on Windows because there isn't a `pkg-config` equivalent to obtain this information.
+> Building LLVM statically isn't supported yet (but see [Static linking](#static-linking) below).
+
+> [!NOTE]
+> Currently, [libffi](https://github.com/winlibs/libffi), [libiconv](https://github.com/pffang/libiconv-for-Windows), and [MPIR](https://github.com/BrianGladman/mpir) rely on third-party GitHub repositories.
 
 ## Building an installer
 
@@ -149,20 +124,68 @@ To build the Windows installer, all the necessary files should be prepared under
 
 * `docs/*`: standard library documentation
 * `examples/*`: sample programs
-* `lib/*`: static or import libraries
+* `lib/*`: static or import libraries, plus version files
 * `src/*`: standard library
 * `crystal.exe`: the compiler
 * `crystal.pdb`: the compiler's debug symbols
 * `LICENSE.txt`: compiler license
 * `README.md`: compiler readme
 * `shards.exe`: the dependency manager
+* `shards.pdb`: the dependency manager's debug symbols
 * `*.dll`: dynamic libraries
 
 Then run `iscc.exe crystal.iss` inside `etc/win-ci/`. Refer to the GitHub workflow jobs for details.
 
-## Dynamic linking
+## Static linking
 
-_(TODO)_
+All third-party dependencies can be statically linked by passing `static=1` to `make`. However, because LLVM's static libraries are extremely huge, they are not distributed with the Windows packages and must be built from source. The following build instructions, which should work on the stock PowerShell console that comes with Windows, are taken from [`.github/workflows/win.yml`](https://github.com/crystal-lang/crystal/blob/master/.github/workflows/win.yml):
+
+```powershell
+git clone --config core.autocrlf=false -b llvmorg-x.y.z --depth 1 https://github.com/llvm/llvm-project.git
+mkdir llvm-build
+cd llvm-build
+cmake ..\llvm-project\llvm -Thost=x64 -DLLVM_TARGETS_TO_BUILD="X86;AArch64" -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DBUILD_SHARED_LIBS=OFF -DCMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF -DLLVM_ENABLE_ZSTD=OFF
+cmake --build . --config Release -j8
+cmake "-DCMAKE_INSTALL_PREFIX=$(pwd)\..\llvm" "-DCMAKE_INSTALL_CONFIG_NAME=Release" -P cmake_install.cmake
+```
+
+where `x.y.z` is the LLVM version number, e.g. `17.0.6`. A successful build should produce a file called `...\llvm\bin\llvm-config.exe`. The `%LLVM_CONFIG%` environment variable should point to this executable, so that Crystal knows which version of LLVM it is building against.
+
+> [!NOTE]
+> `%LLVM_CONFIG%` is entirely ignored during dynamic linking. There are no plans to support the `find-llvm-config` script on Windows.
+
+## Updating the LLVM DLL
+
+[`scripts/generate_llvm_version_info.cr`](https://github.com/crystal-lang/crystal/blob/master/scripts/generate_llvm_version_info.cr) accepts an LLVM DLL path or locates it from `%PATH%`, and then prints output that can be used as `libs/llvm_VERSION`. If LLVM is installed using e.g. their volunteer-built Windows installers, this allows replacing the `LLVM-C.dll` and `libs/llvm_VERSION` files in a Crystal package without obtaining the LLVM source code.
+
+## Cross-compiling Crystal
+
+It is still possible to cross-compile Crystal for Windows from a non-Windows system. Note that the Crystal repository has no provisions for cross-compiling Crystal's third-party dependencies, so you still need an existing Crystal package to obtain those libraries. First, build `crystal.obj` from the non-Windows host using:
+
+```
+CRYSTAL_LIBRARY_PATH=... make target=x86_64-windows-msvc FLAGS=-Dpreview_dll
+```
+
+`CRYSTAL_LIBRARY_PATH` must include the same `lib` directory as a Windows Crystal package, since the standard library currently uses the version file there to determine the LLVM version at cross-compilation time. The resulting linker command is _not_ directly usable; the `/LIBPATH`s should be updated, and the static libraries should be replaced with their import library equivalents. Now link `crystal.obj` on Windows:
+
+```
+cl.exe /nologo crystal.obj /Fecrystal /link /DEBUG:FULL /PDBALTPATH:%_PDB% /INCREMENTAL:NO /STACK:0x800000 \
+  /LIBPATH:... psapi.lib shell32.lib ole32.lib uuid.lib advapi32.lib \
+  llvm-dynamic.lib pcre2-8-dynamic.lib gc-dynamic.lib \
+  /ENTRY:wmainCRTStartup msvcrt.lib iconv.lib mswsock.lib advapi32.lib vcruntime.lib shell32.lib ole32.lib WS2_32.lib kernel32.lib Kernel32.lib legacy_stdio_definitions.lib DbgHelp.lib ucrt.lib
+```
+
+Alternatively, if the host platform is WSL, it is also possible to invoke `lld-link` on WSL itself while using the Windows libraries directly: (the syntax is slightly different as `lld-link` doesn't support compiler flags)
+
+```
+lld-link /nologo crystal.obj /out:crystal.exe /DEBUG:FULL /PDBALTPATH:%_PDB% /INCREMENTAL:NO /STACK:0x800000 \
+  /LIBPATH:... psapi.lib shell32.lib ole32.lib uuid.lib advapi32.lib \
+  llvm-dynamic.lib pcre2-8-dynamic.lib gc-dynamic.lib \
+  /ENTRY:wmainCRTStartup msvcrt.lib iconv.lib mswsock.lib advapi32.lib vcruntime.lib shell32.lib ole32.lib WS2_32.lib kernel32.lib Kernel32.lib legacy_stdio_definitions.lib DbgHelp.lib ucrt.lib \
+  "/LIBPATH:/mnt/c/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.38.33130/lib/x64" \
+  "/LIBPATH:/mnt/c/Program Files (x86)/Windows Kits/10/lib/10.0.22621.0/ucrt/x64" \
+  "/LIBPATH:/mnt/c/Program Files (x86)/Windows Kits/10/lib/10.0.22621.0/um/x64"
+```
 
 # Guidelines
 
