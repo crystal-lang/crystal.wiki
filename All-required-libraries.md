@@ -12,15 +12,15 @@ This is a list of known required libraries needed to build Crystal from source, 
   ```shell
   git clone https://github.com/ivmai/bdwgc.git
   cd bdwgc
-  git clone https://github.com/ivmai/libatomic_ops.git
-  autoreconf -vif
-  ./configure --enable-static --disable-shared
-  make -j
+  ./autogen.sh
+  ./configure --enable-static --disable-shared --enable-large-config
+  make -j CFLAGS=-DNO_GETCONTEXT
   make check
   sudo make install
   ```
 
-  Note: For experimental multi-thread, an [upstream patch](https://github.com/ivmai/bdwgc/commit/5668de71107022a316ee967162bc16c10754b9ce) from bdw git `master` is needed unless you're using version 8.2.0+. The compiler ships with an embedded GC with this patch already.
+> [!NOTE]
+> For experimental multi-threading, an [upstream patch](https://github.com/ivmai/bdwgc/commit/5668de71107022a316ee967162bc16c10754b9ce) from bdw git `master` is needed unless you're using version 8.2.0+. The compiler ships with an embedded GC with this patch already.
 
 To build Crystal, a requirement is to have a working version of Crystal itself already installed, see one of the non "from sources" options, or use [cross compilation](https://crystal-lang.org/docs/syntax_and_semantics/cross-compilation.html) to bootstrap a compiler for your current OS.
 
@@ -32,11 +32,10 @@ sudo apt-get install -y \
   build-essential \
   git \
   libbsd-dev \
-  libedit-dev \
   libevent-dev \
   libgmp-dev \
   libgmpxx4ldbl \
-  libpcre3-dev \
+  libpcre2-dev \
   libssl-dev \
   libtool \
   libxml2-dev \
@@ -55,7 +54,6 @@ sudo dnf -y install \
   gcc-c++ \
   gmp-devel \
   libbsd-devel \
-  libedit-devel \
   libevent-devel \
   libxml2-devel \
   libyaml-devel \
@@ -64,7 +62,7 @@ sudo dnf -y install \
   libstdc++-static \
   make \
   openssl-devel \
-  pcre-devel \
+  pcre2-devel \
   redhat-rpm-config
 ```
 
@@ -82,11 +80,10 @@ brew install \
   libevent \
   libxml2 \
   libyaml \
-  llvm@11 \
+  llvm \
   openssl \
-  pcre \
+  pcre2 \
   pkg-config
-brew link --force llvm@11 # it'll fail and give you instructions for adding llvm your PATH, do it and restart the terminal
 ```
 
 No Boehm GC from source installation is needed, as the `bdw-gc` brew package works well.
