@@ -94,17 +94,17 @@ make -fMakefile.win crystal format release=1
 These steps are also taken from `.github/workflows/win.yml`. Start a PowerShell session within the Developer Command Prompt, then run the following at the repository's root directory:
 
 ```powershell
-.\etc\win-ci\build-gc.ps1 -BuildTree deps\gc -Version 8.2.4 -AtomicOpsVersion 7.8.0
+.\etc\win-ci\build-gc.ps1 -BuildTree deps\gc -Version 8.2.6 -AtomicOpsVersion 7.8.2
 .\etc\win-ci\build-pcre.ps1 -BuildTree deps\pcre -Version 8.45
-.\etc\win-ci\build-pcre2.ps1 -BuildTree deps\pcre2 -Version 10.42
+.\etc\win-ci\build-pcre2.ps1 -BuildTree deps\pcre2 -Version 10.43
 .\etc\win-ci\build-iconv.ps1 -BuildTree deps\iconv
 .\etc\win-ci\build-ffi.ps1 -BuildTree deps\ffi -Version 3.3
-.\etc\win-ci\build-z.ps1 -BuildTree deps\z -Version 1.2.13
+.\etc\win-ci\build-z.ps1 -BuildTree deps\z -Version 1.3.1
 .\etc\win-ci\build-mpir.ps1 -BuildTree deps\mpir
 .\etc\win-ci\build-yaml.ps1 -BuildTree deps\yaml -Version 0.2.5
-.\etc\win-ci\build-xml2.ps1 -BuildTree deps\xml2 -Version 2.11.3
+.\etc\win-ci\build-xml2.ps1 -BuildTree deps\xml2 -Version 2.12.5
 .\etc\win-ci\build-openssl.ps1 -BuildTree deps\openssl -Version 3.1.0
-.\etc\win-ci\build-llvm.ps1 -BuildTree deps\llvm -Version 18.1.0 -Dynamic
+.\etc\win-ci\build-llvm.ps1 -BuildTree deps\llvm -Version 18.1.1 -Dynamic
 ```
 
 Dynamic libraries are produced if `-Dynamic` is also supplied, otherwise static libraries are produced. The above will place the static or import libraries under `libs/`, and DLLs under `dlls/`. Since Windows doesn't have a `pkg-config` equivalent to detect library version at compilation time, some additional files are also part of the builds:
