@@ -189,7 +189,7 @@ lld-link /nologo crystal.obj /out:crystal.exe /DEBUG:FULL /PDBALTPATH:%_PDB% /IN
 
 # Guidelines
 
-* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 functions, `flag?(:windows)` for any code on the Windows platform (potentially including non-MSVC toolchains in the future), and `flag?(:msvc)` for code directly related to the MSVC tools. When in doubt, `flag?(:win32)` will usually do.
+* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 API, `flag?(:windows)` for any code on the Windows platform (including potential [non-MSVC toolchains](https://github.com/crystal-lang/crystal/issues/6170#issuecomment-1976480700) in the future), and `flag?(:msvc)` for code directly related to the MSVC tools. When in doubt, `flag?(:win32)` will usually do.
 * Bindings for Win32 and C runtime APIs should be placed under `src/lib_c/x86_64-windows-msvc/c`. They should use `LibC` and their filenames should follow the original C headers where they are defined. (The bindings make no distinction between the `shared`, `ucrt`, and `um` subdirectories in the Windows SDK.)
 * All bindings should follow their original names as closely as possible. In particular, fun names _should not_ be snakecased.
 * Specs should be marked with `pending_win32` if they are supposed to work on Windows, but do not yet for reasons. Specs that aren't supposed to work at all should be disabled with `{% unless flag?(:win32) %}` instead. (There are only very few of these remaining in the whole repository.)
