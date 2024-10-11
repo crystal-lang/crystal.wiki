@@ -116,7 +116,7 @@ Dynamic libraries are produced if `-Dynamic` is also supplied, otherwise static 
 > Building LLVM statically isn't supported yet (but see [Static linking](#static-linking) below).
 
 > [!NOTE]
-> Currently, [libffi](https://github.com/winlibs/libffi), [libiconv](https://github.com/pffang/libiconv-for-Windows), and [MPIR](https://github.com/BrianGladman/mpir) rely on third-party GitHub repositories.
+> Currently, [MPIR](https://github.com/BrianGladman/mpir) relies on a third-party GitHub repository.
 
 ## Building an installer
 
@@ -152,7 +152,7 @@ cmake "-DCMAKE_INSTALL_PREFIX=$(pwd)\..\llvm" "-DCMAKE_INSTALL_CONFIG_NAME=Relea
 where `x.y.z` is the LLVM version number, e.g. `17.0.6`. A successful build should produce a file called `...\llvm\bin\llvm-config.exe`. The `%LLVM_CONFIG%` environment variable should point to this executable, so that Crystal knows which version of LLVM it is building against.
 
 > [!NOTE]
-> `%LLVM_CONFIG%` is entirely ignored during dynamic linking. There are no plans to support the `find-llvm-config` script on Windows.
+> `%LLVM_CONFIG%` is entirely ignored during dynamic linking. There are no plans to support the `find-llvm-config` script with the MSVC toolchain.
 
 ## Updating the LLVM DLL
 
@@ -189,7 +189,7 @@ lld-link /nologo crystal.obj /out:crystal.exe /DEBUG:FULL /PDBALTPATH:%_PDB% /IN
 
 # Guidelines
 
-* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 API, `flag?(:windows)` for any code on the Windows platform (including potential [non-MSVC toolchains](https://github.com/crystal-lang/crystal/issues/6170#issuecomment-1976480700) in the future), and `flag?(:msvc)` for code directly related to the MSVC tools. When in doubt, `flag?(:win32)` will usually do.
+* Conditionally compiled code should use `flag?(:win32)` for code using the Win32 API, `flag?(:windows)` for any code on the Windows platform (including [MinGW-w64](https://github.com/crystal-lang/crystal/issues/6170#issuecomment-1976480700) in the future), and `flag?(:msvc)` for code directly related to the MSVC tools (or the Microsoft C++ ABI). When in doubt, `flag?(:win32)` will usually do.
 * Bindings for Win32 and C runtime APIs should be placed under `src/lib_c/x86_64-windows-msvc/c`. They should use `LibC` and their filenames should follow the original C headers where they are defined. (The bindings make no distinction between the `shared`, `ucrt`, and `um` subdirectories in the Windows SDK.)
 * All bindings should follow their original names as closely as possible. In particular, fun names _should not_ be snakecased.
 * Specs should be marked with `pending_win32` if they are supposed to work on Windows, but do not yet for reasons. Specs that aren't supposed to work at all should be disabled with `{% unless flag?(:win32) %}` instead. (There are only very few of these remaining in the whole repository.)
