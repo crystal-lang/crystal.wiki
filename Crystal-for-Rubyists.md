@@ -1,1 +1,1 @@
-This page hase moved to https://crystal-lang.org/reference/master/crystal_for_rubyists/index.html
+This page has moved to https://crystal-lang.org/reference/master/crystal_for_rubyists/index.html
